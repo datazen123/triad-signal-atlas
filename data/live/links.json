@@ -2,7 +2,7 @@
  "name": "links",
  "title": "Evidence link health",
  "source_url": "https://archive.org/help/wayback_api.php",
- "collected_at": "2026-11-24T17:45:36+00:00",
+ "collected_at": "2026-12-02T02:24:07+00:00",
  "payload": {
   "status": {
    "http://council.gov.ru/events/news/130890/": {
@@ -126,48 +126,48 @@
     "dead_streak": 0
    },
    "https://2001-2009.state.gov/e/eeb/rls/fs/30937.htm": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2009-2017.state.gov/t/avc/trty/102360.htm": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2009-2017.state.gov/t/avc/trty/187150.htm": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2009-2017.state.gov/t/isn/4785.htm": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2009-2017.state.gov/t/isn/4791.htm": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2017-2021.state.gov/cuba-sanctions/": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2021-2025.state.gov/amendment-and-extension-of-the-u-s-prc-science-and-technology-agreement-sta/": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2021-2025.state.gov/history-of-the-national-and-nuclear-risk-reduction-center/": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://2021-2025.state.gov/u-s-countermeasures-in-response-to-russias-violations-of-the-new-start-treaty": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://acleddata.com": {
@@ -326,8 +326,8 @@
     "dead_streak": 0
    },
    "https://cup.columbia.edu/book/why-civil-resistance-works/9780231156837": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 523,
     "dead_streak": 0
    },
    "https://curia.europa.eu/site/upload/docs/application/pdf/2025-09/cp250106en.pdf": {
@@ -821,8 +821,8 @@
     "dead_streak": 0
    },
    "https://journal.juilliard.edu/journal/van-cliburn-1934-2013": {
-    "state": "error",
-    "code": 522,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://kokkai.ndl.go.jp": {
@@ -1381,7 +1381,7 @@
     "dead_streak": 0
    },
    "https://www.caea.gov.cn/n6760338/n6760342/c10768957/content.html": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1423,7 +1423,7 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 3
+    "dead_streak": 4
    },
    "https://www.civilnet.am/en/news/691652/": {
     "state": "ok",
@@ -1441,12 +1441,12 @@
     "dead_streak": 0
    },
    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6812150/content.html": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
    "https://www.cnsa.gov.cn/english/n6465668/n6465670/c6811967/content.html": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1551,8 +1551,8 @@
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/delegations/china/25th-eu-china-summit-eu-press-release_en": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/eeas/press-material_en": {
@@ -1581,7 +1581,7 @@
     "dead_streak": 0
    },
    "https://www.environmentalpeacebuilding.org/": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1926,7 +1926,7 @@
     "dead_streak": 0
    },
    "https://www.jcs.mil.kr": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1991,8 +1991,8 @@
     "dead_streak": 0
    },
    "https://www.mea.gov.in": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk09/202608/t20260813_1163971.html": {
@@ -2531,8 +2531,8 @@
     "dead_streak": 0
    },
    "https://www.theglobeandmail.com/news/world/india-pakistan-thaw-in-quakes-aftermath/article1030003/": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.theparentscircle.org/en/about_eng-2/": {
@@ -2723,7 +2723,7 @@
    "https://www.worldjournal.com/wj/story/121220/8884050": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 6
+    "dead_streak": 7
    },
    "https://www.wto.org": {
     "state": "ok",
@@ -2747,10 +2747,10 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": "https://web.archive.org/web/20250823125427/https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html"
   },
   "counts": {
-   "ok": 458,
-   "unverifiable": 64,
+   "ok": 450,
+   "unverifiable": 77,
    "error": 11,
-   "unreachable": 12,
+   "unreachable": 7,
    "dead": 2
   },
   "checked": 547
