@@ -2,17 +2,13 @@
  "name": "portwatch",
  "title": "Chokepoint ship transits (IMF PortWatch)",
  "source_url": "https://portwatch.imf.org",
- "collected_at": "2026-11-27T16:37:05+00:00",
+ "collected_at": "2026-12-04T14:46:55+00:00",
  "payload": {
   "chokepoints": {
    "Taiwan Strait": {
-    "2026-05-25": {
-     "total": 307,
-     "tanker": 62
-    },
     "2026-06-01": {
-     "total": 1892,
-     "tanker": 384
+     "total": 238,
+     "tanker": 49
     },
     "2026-06-08": {
      "total": 1711,
@@ -109,16 +105,16 @@
     "2026-11-16": {
      "total": 1564,
      "tanker": 312
+    },
+    "2026-11-23": {
+     "total": 1561,
+     "tanker": 334
     }
    },
    "Malacca Strait": {
-    "2026-05-25": {
-     "total": 207,
-     "tanker": 68
-    },
     "2026-06-01": {
-     "total": 1445,
-     "tanker": 502
+     "total": 196,
+     "tanker": 70
     },
     "2026-06-08": {
      "total": 1576,
@@ -215,16 +211,16 @@
     "2026-11-16": {
      "total": 1533,
      "tanker": 531
+    },
+    "2026-11-23": {
+     "total": 1500,
+     "tanker": 498
     }
    },
    "Korea Strait": {
-    "2026-05-25": {
-     "total": 263,
-     "tanker": 57
-    },
     "2026-06-01": {
-     "total": 1586,
-     "tanker": 401
+     "total": 209,
+     "tanker": 52
     },
     "2026-06-08": {
      "total": 1535,
@@ -321,16 +317,16 @@
     "2026-11-16": {
      "total": 1313,
      "tanker": 338
+    },
+    "2026-11-23": {
+     "total": 1309,
+     "tanker": 365
     }
    },
    "Dover Strait": {
-    "2026-05-25": {
-     "total": 165,
-     "tanker": 47
-    },
     "2026-06-01": {
-     "total": 1126,
-     "tanker": 403
+     "total": 165,
+     "tanker": 59
     },
     "2026-06-08": {
      "total": 1170,
@@ -427,16 +423,16 @@
     "2026-11-16": {
      "total": 1030,
      "tanker": 366
+    },
+    "2026-11-23": {
+     "total": 1218,
+     "tanker": 409
     }
    },
    "Bohai Strait": {
-    "2026-05-25": {
-     "total": 163,
-     "tanker": 26
-    },
     "2026-06-01": {
-     "total": 1179,
-     "tanker": 215
+     "total": 171,
+     "tanker": 29
     },
     "2026-06-08": {
      "total": 1175,
@@ -533,16 +529,16 @@
     "2026-11-16": {
      "total": 1100,
      "tanker": 222
+    },
+    "2026-11-23": {
+     "total": 1072,
+     "tanker": 239
     }
    },
    "Gibraltar Strait": {
-    "2026-05-25": {
-     "total": 151,
-     "tanker": 49
-    },
     "2026-06-01": {
-     "total": 878,
-     "tanker": 282
+     "total": 120,
+     "tanker": 34
     },
     "2026-06-08": {
      "total": 938,
@@ -639,16 +635,16 @@
     "2026-11-16": {
      "total": 880,
      "tanker": 258
+    },
+    "2026-11-23": {
+     "total": 951,
+     "tanker": 272
     }
    },
    "Luzon Strait": {
-    "2026-05-25": {
-     "total": 60,
-     "tanker": 28
-    },
     "2026-06-01": {
-     "total": 567,
-     "tanker": 147
+     "total": 75,
+     "tanker": 18
     },
     "2026-06-08": {
      "total": 633,
@@ -745,16 +741,16 @@
     "2026-11-16": {
      "total": 651,
      "tanker": 212
+    },
+    "2026-11-23": {
+     "total": 655,
+     "tanker": 211
     }
    },
    "Cape of Good Hope": {
-    "2026-05-25": {
-     "total": 100,
-     "tanker": 17
-    },
     "2026-06-01": {
-     "total": 641,
-     "tanker": 149
+     "total": 100,
+     "tanker": 30
     },
     "2026-06-08": {
      "total": 638,
@@ -851,16 +847,16 @@
     "2026-11-16": {
      "total": 480,
      "tanker": 127
+    },
+    "2026-11-23": {
+     "total": 500,
+     "tanker": 104
     }
    },
    "Bosporus Strait": {
-    "2026-05-25": {
-     "total": 66,
-     "tanker": 18
-    },
     "2026-06-01": {
-     "total": 555,
-     "tanker": 131
+     "total": 71,
+     "tanker": 17
     },
     "2026-06-08": {
      "total": 592,
@@ -957,16 +953,16 @@
     "2026-11-16": {
      "total": 343,
      "tanker": 106
+    },
+    "2026-11-23": {
+     "total": 304,
+     "tanker": 94
     }
    },
    "Makassar Strait": {
-    "2026-05-25": {
-     "total": 44,
-     "tanker": 0
-    },
     "2026-06-01": {
-     "total": 426,
-     "tanker": 41
+     "total": 77,
+     "tanker": 6
     },
     "2026-06-08": {
      "total": 375,
@@ -1063,9 +1059,13 @@
     "2026-11-16": {
      "total": 409,
      "tanker": 43
+    },
+    "2026-11-23": {
+     "total": 364,
+     "tanker": 49
     }
    }
   },
-  "latest_week": "2026-11-16"
+  "latest_week": "2026-11-23"
  }
 }
