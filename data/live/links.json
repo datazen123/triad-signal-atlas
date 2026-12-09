@@ -2,7 +2,7 @@
  "name": "links",
  "title": "Evidence link health",
  "source_url": "https://archive.org/help/wayback_api.php",
- "collected_at": "2026-12-02T02:24:07+00:00",
+ "collected_at": "2026-12-09T20:57:42+00:00",
  "payload": {
   "status": {
    "http://council.gov.ru/events/news/130890/": {
@@ -291,9 +291,9 @@
     "dead_streak": 0
    },
    "https://combinedmaritimeforces.com/2016/05/01/combined-maritime-forces-in-bahrain-lead-the-shade-counter-piracy-conference/": {
-    "state": "ok",
-    "code": null,
-    "dead_streak": 0
+    "state": "dead",
+    "code": 410,
+    "dead_streak": 1
    },
    "https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en": {
     "state": "unverifiable",
@@ -326,8 +326,8 @@
     "dead_streak": 0
    },
    "https://cup.columbia.edu/book/why-civil-resistance-works/9780231156837": {
-    "state": "error",
-    "code": 523,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://curia.europa.eu/site/upload/docs/application/pdf/2025-09/cp250106en.pdf": {
@@ -636,8 +636,8 @@
     "dead_streak": 0
    },
    "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en": {
@@ -741,8 +741,8 @@
     "dead_streak": 0
    },
    "https://home-affairs.ec.europa.eu/policies/international-affairs/engagement-partner-countries/russia_en": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://home.cern/": {
@@ -1423,7 +1423,7 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 4
+    "dead_streak": 5
    },
    "https://www.civilnet.am/en/news/691652/": {
     "state": "ok",
@@ -1551,8 +1551,8 @@
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/delegations/china/25th-eu-china-summit-eu-press-release_en": {
-    "state": "unverifiable",
-    "code": 429,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/eeas/press-material_en": {
@@ -1561,13 +1561,13 @@
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/russia/european-union-and-russian-federation_en": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/sites/default/files/2025/documents/250723_EU-Japan-2025-07_FINAL_0.pdf": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/sites/default/files/documents/2024/EU-Japan%20Security%20and%20Defence%20Partnership.pdf": {
@@ -1846,8 +1846,8 @@
     "dead_streak": 0
    },
    "https://www.gutenberg.org/ebooks/50922": {
-    "state": "error",
-    "code": 503,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/201101/t20110106_1679287.htm": {
@@ -2723,7 +2723,7 @@
    "https://www.worldjournal.com/wj/story/121220/8884050": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 7
+    "dead_streak": 8
    },
    "https://www.wto.org": {
     "state": "ok",
@@ -2747,11 +2747,11 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": "https://web.archive.org/web/20250823125427/https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html"
   },
   "counts": {
-   "ok": 450,
-   "unverifiable": 77,
-   "error": 11,
-   "unreachable": 7,
-   "dead": 2
+   "ok": 448,
+   "unverifiable": 80,
+   "error": 9,
+   "dead": 3,
+   "unreachable": 7
   },
   "checked": 547
  }
