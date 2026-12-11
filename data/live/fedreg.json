@@ -2,7 +2,7 @@
  "name": "fedreg",
  "title": "US Entity List actions (Federal Register)",
  "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
- "collected_at": "2026-12-08T18:17:33+00:00",
+ "collected_at": "2026-12-11T23:23:57+00:00",
  "payload": {
   "series": {
    "CN": {
