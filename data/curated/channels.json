@@ -10,16 +10,28 @@
     "url": "https://www.mfa.gov.cn/web/wjdt_674879/gjldrhd_674881/202510/t20251030_11743847.shtml"
    },
    {
+    "label": "White House fact sheet on the deal reached with Xi in the Republic of Korea (1 Nov 2025)",
+    "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/"
+   },
+   {
     "label": "PRC MFA (EN): President Xi Jinping Holds Talks with U.S. President Donald J. Trump, Beijing (14 May 2026)",
     "url": "https://www.fmprc.gov.cn/mfa_eng/xw/zyxw/202605/t20260514_11910330.html"
    },
    {
+    "label": "White House fact sheet on the Beijing visit: 'constructive relationship of strategic stability' (17 May 2026)",
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/05/fact-sheet-president-donald-j-trump-secures-historic-deals-with-china-delivering-for-american-workers-farmers-and-industry/"
+   },
+   {
     "label": "PRC MFA readout: Xi–Trump talks, White House (24 Sep 2026)",
     "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/bmz_679954/1206_680528/xgxw_680534/202609/t20260925_12031134.shtml"
+   },
+   {
+    "label": "White House fact sheet on Xi's state visit to Washington (25 Sep 2026)",
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
    }
   ],
   "asof": "2026-09-25",
-  "note": "All three meetings confirmed via PRC MFA readouts. No whitehouse.gov readout fetched. H200/Boeing details from Wikipedia not used."
+  "note": "Each meeting is sourced to both governments: PRC MFA readouts and White House fact sheets (the US fact sheets fetched 2026-12-16). H200/Boeing details from Wikipedia not used."
  },
  "uscn_mmca": {
   "title": "Military Maritime Consultative Agreement (MMCA) talks",
@@ -61,7 +73,7 @@
   "title": "Counternarcotics working group / fentanyl cooperation",
   "dyad": "US–CN",
   "status": "active",
-  "desc": "A bilateral counternarcotics working group was launched after the Nov 2023 Woodside summit. Under the Busan deal, China committed to halt precursor flows. In exchange, the US cut the fentanyl-related IEEPA tariff on Chinese goods from 20% to 10%, effective 10 Nov 2025. Fentanyl precursors were raised again at the May 2026 Beijing summit.",
+  "desc": "A bilateral counternarcotics working group was launched after the Nov 2023 Woodside summit. Under the Busan deal, according to the White House, China committed to halt precursor flows, and the US cut the fentanyl-related IEEPA tariff on Chinese goods from 20% to 10%, effective 10 Nov 2025. The White House fact sheet of 25 Sep 2026 said China had scheduled orphines, placed export controls on two fentanyl precursor chemicals and, in August 2026, arrested 21 people on information from US law enforcement.",
   "links": [
    {
     "label": "White House fact sheet: Trump strikes deal on economic and trade relations with China (Nov 2025)",
@@ -70,24 +82,32 @@
    {
     "label": "GovInfo DCPD-202501078: Trump remarks on fentanyl tariff cut to 10% (30 Oct 2025)",
     "url": "https://www.govinfo.gov/content/pkg/DCPD-202501078/html/DCPD-202501078.htm"
+   },
+   {
+    "label": "White House fact sheet on Xi's state visit (25 Sep 2026): precursor controls and arrests",
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
    }
   ],
-  "asof": "2025-11 / 2026-05",
-  "note": "No 2026 working-group meeting confirmed."
+  "asof": "2026-09-25",
+  "note": "All statements here come from US sources; no PRC-side readout mentioning fentanyl was found (the PRC MFA readouts of 30 Oct 2025 and 14 May 2026 checked on 2026-12-16 do not mention it). No 2026 working-group meeting confirmed. An earlier claim that precursors were raised at the May 2026 summit was removed: neither side's readout fetched states it."
  },
  "uscn_ai": {
   "title": "US–China intergovernmental AI dialogue",
   "dyad": "US–CN",
   "status": "limited",
-  "desc": "The first intergovernmental talks on AI risk and safety were held in Geneva on 14 May 2024. In the 24 Sep 2026 White House talks, Xi and Trump agreed to continue an AI dialogue on risks and benefits and to cooperate against misuse.",
+  "desc": "The first intergovernmental talks on AI risk and safety were held in Geneva on 14 May 2024. After the 24 Sep 2026 White House talks, China's foreign ministry said the two leaders agreed to continue an AI dialogue on risks and benefits; the White House fact sheet said the two sides agreed to use the term 'super intelligence', established a 'U.S.-China Super Intelligence (SI) Dialogue' with the next exchange due by November 2026, and agreed to set up a bilateral communication channel for SI incidents.",
   "links": [
    {
     "label": "PRC MFA readout of 24 Sep 2026 talks (AI dialogue commitment)",
     "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/bmz_679954/1206_680528/xgxw_680534/202609/t20260925_12031134.shtml"
+   },
+   {
+    "label": "White House fact sheet on Xi's state visit (25 Sep 2026): 'U.S.-China Super Intelligence (SI) Dialogue'",
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
    }
   ],
   "asof": "2026-09-25",
-  "note": "No primary page for the Geneva May 2024 round was confirmed, and no second formal round is confirmed."
+  "note": "No primary page for the Geneva May 2024 round was confirmed. Whether the exchange planned for November 2026 took place is unconfirmed."
  },
  "uscn_nc2": {
   "title": "Biden–Xi Lima statement on human control of nuclear-use decisions",
@@ -126,7 +146,8 @@
     "url": "https://www.tid.gov.hk/en/tradecircular/files/2025/ci2025318a.pdf"
    }
   ],
-  "asof": "2025-11 (suspensions run to ~Nov 2026)",
+  "asof": "2025-11-01",
+  "asof_note": "One-year suspensions announced from 10 Nov 2025; whether they were extended is unconfirmed.",
   "note": "MOFCOM's own suspension notice (number and end date, believed to be 10 Nov 2026) was not fetched. Whether the one-year suspensions were extended at the Sep 2026 summit is unconfirmed. Wikipedia reports that in May 2026 Commerce cleared 10 Chinese firms to buy Nvidia H200 chips; this is not confirmed from a primary source."
  },
  "uscn_sta": {
@@ -158,8 +179,12 @@
     "url": "https://india.un.org/en/311310-un-secretary-general-statement-expiration-treaty-measures-further-reduction-and-limitation"
    },
    {
-    "label": "US State Dept (archived): U.S. countermeasures in response to Russia's violations of New START (Russia's purported suspension, 28 Feb 2023)",
+    "label": "US State Dept (archived): U.S. countermeasures in response to Russia's violations of New START (State's account of Russia's suspension, 28 Feb 2023)",
     "url": "https://2021-2025.state.gov/u-s-countermeasures-in-response-to-russias-violations-of-the-new-start-treaty"
+   },
+   {
+    "label": "Kremlin: Putin at a meeting with permanent members of the Security Council, 22 Sep 2025 (offer to observe central limits for one year after 5 Feb 2026)",
+    "url": "http://en.kremlin.ru/events/president/news/78051"
    },
    {
     "label": "Xinhua (secondary): Russian MFA statement on New START expiry (5 Feb 2026)",
@@ -167,7 +192,7 @@
    }
   ],
   "asof": "2026-02-05",
-  "note": "Expiry on 5 Feb 2026 is confirmed by the UN Secretary-General's statement, and Russia's Feb 2023 suspension by State Dept. The Russian MFA statement (no formal US reply to Putin's offer; both sides free of obligations) is still sourced only to Xinhua, because mid.ru and kremlin.ru time out from this location (geo-blocking). No state.gov statement on the expiry was found. Developments after Feb 2026 are not confirmed."
+  "note": "Expiry on 5 Feb 2026 is confirmed by the UN Secretary-General's statement, Russia's Feb 2023 suspension by State Dept, and Putin's one-year offer by the Kremlin transcript (fetched 2026-12-16). The Russian MFA statement (no formal US reply; both sides free of obligations) is still sourced only to Xinhua: mid.ru dropped connections from this location on 2026-12-16. No state.gov statement on the expiry was found. Developments after Feb 2026 are not confirmed."
  },
  "usru_bmlna": {
   "title": "1988 Ballistic Missile Launch Notification Agreement / Nuclear Risk Reduction Centers",
@@ -188,7 +213,8 @@
     "url": "https://2021-2025.state.gov/u-s-countermeasures-in-response-to-russias-violations-of-the-new-start-treaty"
    }
   ],
-  "asof": "2023 (US practice confirmed); post-Feb 2026 unconfirmed",
+  "asof": "2023",
+  "asof_note": "Most recent confirmed fact is the 2023 US statement; practice after Feb 2026 unconfirmed.",
   "note": "The agreement text, the NRRC history and the 2023 US statement are confirmed from State Dept pages. Russia's 2023 pledge to continue and any practice after New START's Feb 2026 expiry are unconfirmed (no primary page reachable; kremlin.ru and mid.ru are geo-blocked from here)."
  },
  "usru_incsea": {
@@ -202,7 +228,8 @@
     "url": "https://2009-2017.state.gov/t/isn/4791.htm"
    }
   ],
-  "asof": "1972 text confirmed; recent meetings unconfirmed",
+  "asof": "1973",
+  "asof_note": "1972 text and 1973 protocol confirmed; recent meetings unconfirmed.",
   "note": "The agreement, the annual-review clause and the 1973 protocol are confirmed from the State Dept page. Whether annual meetings have lapsed since 2022 is unconfirmed; the US Navy INCSEA statement page (navy.mil) returned 403."
  },
  "usru_iss": {
@@ -234,6 +261,10 @@
     "url": "https://www.govinfo.gov/app/details/DCPD-202500855"
    },
    {
+    "label": "Kremlin: Russia-US talks, Anchorage, Alaska (15 Aug 2025)",
+    "url": "http://en.kremlin.ru/events/president/news/77791"
+   },
+   {
     "label": "UAE MOFA: trilateral Russia-Ukraine-US talks open in Abu Dhabi (23 Jan 2026)",
     "url": "https://www.mofa.gov.ae/en/MediaHub/News/2026/1/23/UAE-Russia-Ukraine-United-States"
    },
@@ -255,7 +286,7 @@
    }
   ],
   "asof": "2026-09-25",
-  "note": "All events above are confirmed from official pages (GovInfo, UAE MOFA, Swiss FDFA, PRC MFA), replacing the Xinhua link. A further Abu Dhabi round reportedly floated for March 2026, rounds after Feb 2026, and any ceasefire or settlement status are unconfirmed. president.gov.ua and press.un.org returned 403 or a bot challenge."
+  "note": "All events above are confirmed from official pages (GovInfo, the Kremlin, UAE MOFA, Swiss FDFA, PRC MFA). A further Abu Dhabi round reportedly floated for March 2026, and rounds after Feb 2026 are unconfirmed. White House pages dated Oct and Nov 2026 refer to a localized ceasefire; these were not reviewed for this entry, so the status is unchanged pending review. president.gov.ua and press.un.org returned 403 or a bot challenge."
  },
  "usru_embassy": {
   "title": "Embassy operations talks (Istanbul 2025)",
@@ -286,7 +317,8 @@
     "url": "https://www.govinfo.gov/app/details/PLAW-118publ62"
    }
   ],
-  "asof": "2024–2027 (background)",
+  "asof": "2024-05-13",
+  "asof_note": "Enactment date; the 2024-2027 waiver window is background, not confirmed.",
   "note": "Enactment date confirmed. The Aug 2024 effective date, the end-2027 waiver window and Russia's Nov 2024 counter-restriction are unconfirmed (energy.gov and congress.gov fetches failed)."
  },
  "cnru_airpatrol": {
@@ -358,7 +390,8 @@
     "url": "https://www.gazprom.com/projects/power-of-siberia/"
    }
   ],
-  "asof": "2025-09 (background)",
+  "asof": "2022-12-21",
+  "asof_note": "Most recent confirmed fact: full Power of Siberia 1 route operating. The 2 Sep 2025 PoS-2 memorandum is unconfirmed.",
   "note": "PoS-1 confirmed: 38 bcm/yr, deliveries from 2 Dec 2019, full route operating since 21 Dec 2022. No primary source for the 2 Sep 2025 PoS-2 memorandum was found (Gazprom/Kremlin pages blocked or not located)."
  },
  "cnru_nuclear": {
@@ -398,7 +431,8 @@
     "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6812150/content.html"
    }
   ],
-  "asof": "background",
+  "asof": "2021",
+  "asof_note": "2021 founding documents confirmed; later milestones unconfirmed.",
   "note": "The 2021 founding documents are confirmed. The current partner count, the ~2035 roadmap and the lunar nuclear power plant concept are unconfirmed."
  },
  "cnru_currency": {
@@ -472,7 +506,8 @@
     "url": "https://futurium.ec.europa.eu/en/node/5315"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-10",
+  "asof_note": "Commission page fetched in Oct 2026; a re-fetch on 2026-12-16 was refused (HTTP 403).",
   "note": "Status taken from the Commission's own community page. No formal termination act was found, so this is marked dormant rather than ended. The last ministerial (Leuven, Apr 2024) is from background knowledge."
  },
  "useu_dpf": {
@@ -772,7 +807,8 @@
     "url": "https://home-affairs.ec.europa.eu/policies/international-affairs/engagement-partner-countries/russia_en"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-12-16",
+  "asof_note": "Suspension re-checked on the Commission page on 2026-12-16.",
   "note": "Suspension confirmed from the Commission page. The decision text on EUR-Lex (eli/dec/2022/1500) returned an HTTP 202 bot challenge to automated fetches and was not read."
  },
  "euru_sanctions": {
@@ -808,7 +844,8 @@
     "url": "https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en"
    }
   ],
-  "asof": "2026-10 (fetched)"
+  "asof": "2026-12-16",
+  "asof_note": "Re-checked 2026-12-16: the Commission page says negotiations concluded in January 2026 and the Commission proposed signature to the Council in September 2026."
  },
  "euin_ttc": {
   "title": "EU–India Trade and Technology Council",
@@ -1138,7 +1175,8 @@
     "url": "https://main.un.org/securitycouncil/en/content/current-members"
    }
   ],
-  "asof": "background",
+  "asof": "2026-10",
+  "asof_note": "Membership checked Oct 2026; veto details unconfirmed.",
   "note": "The veto-list page exists, but the list loads via JavaScript and could not be read. Recent veto details come from background knowledge and are unconfirmed. Membership across all seven powers checked on the linked page (Oct 2026).",
   "members": [
    "US",
@@ -1162,7 +1200,8 @@
     "url": "https://www.mfa.gov.cn/web/zyxw/202201/t20220103_10478507.shtml"
    }
   ],
-  "asof": "background",
+  "asof": "2022-01-03",
+  "asof_note": "Most recent confirmed fact is the 2022 joint statement.",
   "note": "The 2022 statement is confirmed. The current state of the P5 Process (2025–2026 meetings, chair) is unconfirmed. Membership across the seven (US, UK, Russia, China; not the EU, India or Japan) is background knowledge, not checked against a P5 Process page.",
   "members": [
    "US",
@@ -1186,7 +1225,8 @@
     "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-4&chapter=26&clang=_en"
    }
   ],
-  "asof": "background",
+  "asof": "2026-10",
+  "asof_note": "CTBTO page fetched Oct 2026; a re-fetch on 2026-12-16 was blocked (HTTP 403).",
   "note": "The CTBTO page confirms all three signed on 24 Sep 1996 and lists no ratification date for any of them, consistent with Russia's 2023 revocation. Russia's revocation and Trump's Oct 2025 testing directive are not confirmed from a primary page. Membership across all seven powers checked on the linked page (Oct 2026).",
   "members": [
    "US",
@@ -1207,7 +1247,8 @@
     "url": "https://www.iaea.org/about/governance/board-of-governors"
    }
   ],
-  "asof": "background",
+  "asof": "2024",
+  "asof_note": "The fetched page showed the 2023-2024 Board composition; a re-fetch on 2026-12-16 was blocked (HTTP 403).",
   "note": "The fetched page showed the 2023–2024 composition, which includes China, Russia and the US. Current 2025–2026 membership was not shown but is near-certain as all three are designated members. Membership of the UK, India and Japan is background knowledge: iaea.org returned HTTP 403/402 to automated fetches, so it was not confirmed from an IAEA page.",
   "members": [
    "US",
@@ -1229,7 +1270,8 @@
     "url": "https://www.iter.org/about/iter-members"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-12-16",
+  "asof_note": "ITER members page re-checked 2026-12-16.",
   "members": [
    "US",
    "EU",
@@ -1251,7 +1293,8 @@
     "url": "https://www.ats.aq/devAS/Parties?lang=e"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-12-16",
+  "asof_note": "Consultative Parties list re-checked 2026-12-16 (China, India, Japan, Russia, UK, US listed).",
   "members": [
    "US",
    "UK",
@@ -1273,7 +1316,8 @@
     "url": "https://www.npfc.int/"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-10",
+  "asof_note": "Membership checked Oct 2026.",
   "members": [
    "US",
    "EU",
@@ -1298,7 +1342,8 @@
     "url": "https://wmo.int/media/news/wmo-overhauls-data-exchange-policy"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-10",
+  "asof_note": "Membership checked Oct 2026.",
   "note": "Membership and data-exchange roles confirmed from WMO pages. The WMO members directory loads its list via JavaScript and could not be read. Membership across all seven powers checked on the linked page (Oct 2026).",
   "members": [
    "US",
@@ -1320,7 +1365,8 @@
     "url": "https://www.cospas-sarsat.int/en/about-us/participants"
    }
   ],
-  "asof": "2026-10 (fetched)",
+  "asof": "2026-10",
+  "asof_note": "Participants page checked Oct 2026.",
   "note": "Confirmed from the Cospas-Sarsat participants page. The page lists 45 participants but does not label each one's category, so China's role as a ground segment provider is not confirmed there. Membership across all seven powers checked on the linked page (Oct 2026).",
   "members": [
    "US",
