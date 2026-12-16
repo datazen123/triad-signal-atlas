@@ -1,0 +1,39 @@
+name: Build demo
+
+# Builds the Cloudflare Pages demo from site/index.html and keeps it as a workflow artifact.
+# Nothing is deployed and no Cloudflare credentials are used. To publish by hand:
+#   npx wrangler pages deploy dist-demo --project-name <your-project>
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "demo-cloudflare/**", ".github/workflows/demo.yml"]
+  workflow_run:
+    workflows: ["Update atlas"]   # after the daily refresh, whose bot push does not trigger "push"
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build demo directory
+        run: python demo-cloudflare/build.py dist-demo
+        env:
+          DEMO_BANNER: ${{ vars.DEMO_BANNER }}
+          DEMO_BANNER_LINK: ${{ vars.DEMO_BANNER_LINK }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-site
+          path: dist-demo
+          retention-days: 14

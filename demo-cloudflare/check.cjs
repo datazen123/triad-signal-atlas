@@ -1,4 +1,4 @@
-const { chromium, devices } = require(process.env.HOME + '/Documents/project-world-all-v1/common-ground/apps/home/node_modules/playwright');
+const { chromium, devices } = require('playwright');
 (async () => {
   const url = process.argv[2];
   const b = await chromium.launch();
