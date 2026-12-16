@@ -94,8 +94,16 @@ def main(argv=None) -> int:
         entries[mod.NAME] = entry
         print(f"[{entry['status']:>4}] {mod.NAME} {entry.get('error') or ''}")
 
+    # Paused collectors (licensing): keep a visible status, never count them as stale or failing.
+    for name, reason in collectors.PAUSED.items():
+        e = entries.setdefault(name, {})
+        e.update(status="paused", paused_reason=reason, consecutive_failures=0, error=None)
+
     # Staleness: data older than 3x its cadence is flagged even if nothing 'failed'.
     for name, e in entries.items():
+        if name in collectors.PAUSED:
+            e["stale"] = False
+            continue
         last = parse_iso(e.get("last_success"))
         e["stale"] = bool(last and now - last > dt.timedelta(days=3 * e.get("every_days", 7) + 1))
 

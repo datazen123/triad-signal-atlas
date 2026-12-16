@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.tmp
 .DS_Store
+
+# UN Comtrade: not redistributed until the UN Statistics Division grants permission (see collectors/PAUSED)
+data/live/comtrade.json

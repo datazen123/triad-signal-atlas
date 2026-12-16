@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ATLAS_NAME, CURATED, DATA, LIVE, ROOT, now_iso, read_json  # noqa: E402
+from collectors import PAUSED  # noqa: E402
 
 TEMPLATE = ROOT / "template" / "atlas.html"
 OUT = ROOT / "site" / "index.html"
@@ -165,6 +166,8 @@ def compose() -> dict:
     channels = read_json(CURATED / "channels.json", {}) or {}
     live = {}
     for key in LIVE_KEYS:
+        if key in PAUSED:
+            continue  # licensing pause: never embed this source's data in the page
         doc = read_json(LIVE / f"{key}.json")
         if doc and doc.get("payload"):
             live[key] = {k: doc.get(k) for k in ("title", "source_url", "collected_at", "payload")}
