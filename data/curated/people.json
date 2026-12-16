@@ -1330,10 +1330,10 @@
   "type": "resident",
   "cat": "arts",
   "years": "1904–1906",
-  "did": "Studied medicine at Sendai Medical College (now Tohoku University) under Fujino Genkurō, a friendship that became a symbol of China–Japan ties, marked by a Lu Xun memorial in Sendai since 1960.",
-  "url": "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html",
-  "src": "Sendai City",
-  "caveat": "Lived in Japan 1902–1909 overall; the Sendai period was 1904–1906.",
+  "did": "Studied medicine at Sendai Medical College (now Tohoku University) from autumn 1904 under Fujino Genkurō, a friendship that became a symbol of China–Japan ties; Tohoku University keeps a Lu Xun memorial exhibition room.",
+  "url": "https://www.archives.tohoku.ac.jp/luxun/cn/",
+  "src": "Tohoku University Archives",
+  "caveat": "Lived in Japan 1902–1909 overall; the Sendai period was 1904–1906 (about a year and a half, per Tohoku University). The Sendai City page cited earlier (HTTP 404 since 2026) also mentioned a 1960 memorial, which is not confirmed on the current source.",
   "confidence": "high"
  },
  {

@@ -20,12 +20,12 @@
       "why_it_matters": "Even at a low point in relations (weeks after Lee Teng-hui's 'special state-to-state' remark and PLA exercises), humanitarian channels opened and money crossed the Strait.",
       "src": [
         {
-          "label": "MAC Vice Chairman Sheu Ke-sheng, press conference 1 Oct 1999 (transcript mirrored by GlobalSecurity.org)",
+          "label": "MAC Vice Chairman Sheu Ke-sheng, press conference 1 Oct 1999 (non-primary mirror: GlobalSecurity.org)",
           "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/1999/991001.htm",
           "lang": "en"
         },
         {
-          "label": "VOA, 'China-Taiwan quake', 21 Sep 1999 (mirrored by GlobalSecurity.org)",
+          "label": "VOA, 'China-Taiwan quake', 21 Sep 1999 (non-primary mirror: GlobalSecurity.org)",
           "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/1999/990921-prc.htm",
           "lang": "en"
         },
@@ -319,7 +319,7 @@
           "lang": "en"
         },
         {
-          "label": "CNA via GlobalSecurity.org, 12 May 2009: delegation plans and Yeh–Chen Zhu protocol",
+          "label": "CNA, 12 May 2009: delegation plans and Yeh–Chen Zhu protocol (non-primary mirror: GlobalSecurity.org)",
           "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2009/taiwan-090512-cna01.htm",
           "lang": "en"
         },
@@ -386,7 +386,7 @@
           "lang": "zh"
         },
         {
-          "label": "CNA via GlobalSecurity.org, 30 Dec 2015: 'Hsia, Zhang launch new cross-strait hotline'",
+          "label": "CNA, 30 Dec 2015: 'Hsia, Zhang launch new cross-strait hotline' (non-primary mirror: GlobalSecurity.org)",
           "url": "https://www.globalsecurity.org/wmd/library/news/taiwan/2015/taiwan-151230-cna02.htm",
           "lang": "en"
         },
@@ -562,7 +562,7 @@
       "why_it_matters": "If accurate, it is the most accommodating one-China formulation attributed to a senior PRC negotiator.",
       "src": [
         {
-          "label": "World Journal, 20 Jul 2025, Huang Nian column '大屋頂中國就是一個中國' (quotes Wang)",
+          "label": "World Journal, 20 Jul 2025, Huang Nian column '大屋頂中國就是一個中國' (quotes Wang; page removed by the publisher, HTTP 404 since Oct 2026, no archived copy found)",
           "url": "https://www.worldjournal.com/wj/story/121220/8884050",
           "lang": "zh"
         }
@@ -753,8 +753,8 @@
       "why_it_matters": "The militarised de facto border was opened for humanitarian traffic within weeks of a disaster.",
       "src": [
         {
-          "label": "VOA via GlobalSecurity.org, 16 Nov 2005: 'Pakistan, India Open Final Crossing Point in Kashmir for Quake Aid'",
-          "url": "https://www.globalsecurity.org/wmd/library/news/pakistan/2005/pakistan-051116-voa02.htm",
+          "label": "VOA, 16 Nov 2005: 'Pakistan, India Open Final Crossing Point in Kashmir for Quake Aid'",
+          "url": "https://www.voanews.com/a/a-13-2005-11-16-voa76/308954.html",
           "lang": "en"
         },
         {
@@ -935,12 +935,12 @@
       "kind": "disaster-aid",
       "who": "US Deputy Secretary of State Richard Armitage; USAID DART; US Air Force; Iranian government (President Mohammad Khatami)",
       "title": "Bam earthquake: the first US aircraft and officials in Iran since 1979–81",
-      "what": "After the 26 December 2003 Bam earthquake, Washington offered help directly to Iran's government. US C-130s flew in medical supplies (the first US aircraft to land in Iran since the hostage crisis) and an 80-strong US team set up a field hospital.",
+      "what": "After the 26 December 2003 Bam earthquake, an 80-strong US medical team set up a field hospital in the centre of the city. VOA described them as the first official US representatives to enter Iran in more than 20 years.",
       "why_it_matters": "Two governments without relations let a rescue mission land, and Iran publicly welcomed it.",
       "src": [
         {
-          "label": "American Forces Press Service via GlobalSecurity.org, 29 Dec 2003",
-          "url": "https://www.globalsecurity.org/military/library/news/2003/12/mil-031229-afps01.htm",
+          "label": "VOA, 1 Jan 2004: 80 US medical specialists set up a field hospital in Bam",
+          "url": "https://www.voanews.com/a/a-13-a-2004-01-01-21-new/395872.html",
           "lang": "en"
         },
         {
@@ -949,8 +949,8 @@
           "lang": "en"
         }
       ],
-      "conf": "ok",
-      "note": "Khatami welcomed US participation but stressed it did not change relations between the two countries (reported via BBC)."
+      "conf": "check",
+      "note": "Khatami welcomed US participation but stressed it did not change relations between the two countries (reported via BBC). Earlier versions cited an American Forces Press Service article through a GlobalSecurity.org mirror (HTTP 402 to automated checks), including a claim about US C-130 flights; that claim is not stated in the sources now cited and was removed. Press sources only, so marked 'check' until a primary US or Iranian government page is found."
     },
     {
       "id": "jp-cn-2008-sichuan-rescue-team",
