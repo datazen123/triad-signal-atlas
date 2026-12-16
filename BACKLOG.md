@@ -2,6 +2,70 @@
 
 Future versions, roughly in order. Nothing here is built yet. Data sources listed below are **unverified candidates**: check each one's own site, licence and method before any of it enters `data/curated/`, and follow the usual rule (every entry has a primary source URL; nothing is invented).
 
+## Sourcing balance TODO (from the 2026-12-16 review)
+
+50 of 66 bilateral channels cite only one government. For each, add the other side's official readout, but only a URL that was fetched and states the fact. Access from the review session on 2026-12-16: whitehouse.gov and kremlin.ru (site search) worked; state.gov, defense.gov, pacom.mil, mfa.gr, imf.org returned 403; mid.ru, roscosmos.ru and celestrak.org dropped connections; mac.gov.tw returned 403. Try these from GitHub Actions or a browser.
+
+Other open items from the same review:
+- `usru_ukraine`: White House pages dated Oct and Nov 2026 refer to a localized Russia–Ukraine ceasefire, and a White House statement of 19 Nov 2026 records a US–Russia–China leaders' meeting in Shenzhen (Kremlin: "Meeting with President of China and President of the United States", 19 Nov 2026). Neither was reviewed for the channel entries; review before changing status.
+- `uscn_cn`: no PRC-side page on the fentanyl commitments was found (MOFCOM or MPS).
+- `uscn_mmca`: the INDOPACOM release returned 403.
+- Bridge stories marked `check` (13) or `unconfirmed` (1): promote only with a primary or scholarly source. GlobalSecurity.org mirrors remain on `cn-tw-1999-chichi-quake-offer`, `cn-tw-2009-wha-observer` and `cn-tw-2015-ma-xi-meeting` (labelled as non-primary mirrors).
+- UN Comtrade: ask UNSD for written permission to publish the annual totals (see `pipeline/API_NOTES.md`).
+
+| Channel | Pair | Label now | Missing side |
+|---|---|---|---|
+| `uscn_mmca` | US–CN | One side only: CN | US |
+| `uscn_cn` | US–CN | One side only: US | CN |
+| `usru_bmlna` | US–RU | One side only: US | RU |
+| `usru_incsea` | US–RU | One side only: US | RU |
+| `usru_iss` | US–RU | One side only: US | RU |
+| `usru_embassy` | US–RU | One side only: US | RU |
+| `usru_uranium` | US–RU | One side only: US | RU |
+| `cnru_airpatrol` | CN–RU | One side only: CN | RU |
+| `cnru_naval` | CN–RU | One side only: CN | RU |
+| `cnru_bmln` | CN–RU | One side only: RU | CN |
+| `cnru_pos` | CN–RU | One side only: RU | CN |
+| `cnru_nuclear` | CN–RU | One side only: CN | RU |
+| `cnru_ilrs` | CN–RU | One side only: CN | RU |
+| `cnru_currency` | CN–RU | One side only: RU | CN |
+| `usuk_mda` | US–UK | One side only: UK | US |
+| `usuk_tpd` | US–UK | One side only: US | UK |
+| `useu_ttc` | US–EU | One side only: EU | US |
+| `useu_dpf` | US–EU | One side only: EU | US |
+| `usin_defense` | US–IN | One side only: IN | US |
+| `usin_trade` | US–IN | One side only: US | IN |
+| `usjp_trade` | US–JP | One side only: US | JP |
+| `usjp_minerals` | US–JP | One side only: US | JP |
+| `ukeu_tca` | UK–EU | One side only: UK | EU |
+| `ukru_diplomatic` | UK–RU | One side only: UK | RU |
+| `ukru_incsea` | UK–RU | One side only: UK | RU |
+| `ukru_sanctions` | UK–RU | One side only: UK | RU |
+| `ukin_tsi` | UK–IN | One side only: UK | IN |
+| `ukcn_efd` | UK–CN | One side only: UK | CN |
+| `ukjp_raa` | UK–JP | One side only: UK | JP |
+| `ukjp_gcap` | UK–JP | One side only: UK | JP |
+| `euru_relations` | EU–RU | One side only: EU | RU |
+| `euru_visa` | EU–RU | One side only: EU | RU |
+| `euru_sanctions` | EU–RU | One side only: EU | RU |
+| `euin_fta` | EU–IN | One side only: EU | IN |
+| `euin_ttc` | EU–IN | One side only: EU | IN |
+| `eucn_summit` | EU–CN | One side only: EU | CN |
+| `eucn_hsd` | EU–CN | One side only: CN | EU |
+| `eujp_sdp` | EU–JP | One side only: EU | JP |
+| `ruin_summit` | RU–IN | One side only: RU | IN |
+| `ruin_relos` | RU–IN | One side only: RU | IN |
+| `rujp_peace` | RU–JP | One side only: JP | RU |
+| `rujp_fisheries` | RU–JP | One side only: JP | RU |
+| `incn_sr` | IN–CN | One side only: CN | IN |
+| `incn_wmcc` | IN–CN | One side only: CN | IN |
+| `injp_summit` | IN–JP | One side only: IN | JP |
+| `injp_defence` | IN–JP | One side only: IN | JP |
+| `cnjp_mamc` | CN–JP | One side only: JP | CN |
+| `cnjp_maritime` | CN–JP | One side only: JP | CN |
+| `cnjp_leaders` | CN–JP | One side only: CN | JP |
+| `cnjp_seafood` | CN–JP | One side only: CN | JP |
+
 ## Primary-source acquisition (started 2026-11-19)
 
 The shared registry now lives in `datazen123/gather-primary-sources` (branch `claude/primary-sources-acquisition-deryx9`): 38 ranked sources, 12 insider books, a co-browse recorder and Claude Code prompts. All entries stay **unverified** until its `fetch/verify.py` reaches them, and nothing enters `data/curated/` without the usual source URL.

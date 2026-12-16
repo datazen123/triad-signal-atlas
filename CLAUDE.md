@@ -17,7 +17,7 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
 ## Layout
 - `data/curated/`: hand-checked evidence, 116 sources, 76 channels, 55 projects and 80 people.
   - `sources.json`: evidence class A–F, `cov` = countries covered, `topics`.
-  - `channels.json`: a dict keyed by id, holding dyad, status, desc, links, asof and note.
+  - `channels.json`: a dict keyed by id, holding dyad, status, desc, links, asof (ISO: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; the date of the latest confirmed fact or re-check), optional asof_note, and note. `build.py` adds a computed `balance` (sourcing balance by link domain, `SIDE_DOMAINS`).
   - `projects.json`: start, end, members (US/CN/RU/EU/IN/JP/UK), achieved, url, confidence.
   - `people.json`: from, to, type (resident or envoy), cat, years, did, url, caveat, confidence.
   - `peace.json`: the Peace Lab. Approach nodes (domain, scale, phase, horizon, tags, what/why/mvp/q, play.engine, src, url, conf `ok` or `check`), the 16-card deck, the creation loop, practices by cadence, words for peace and shared problems. Nodes marked `check` show a "check source" flag until verified.
@@ -37,16 +37,20 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
   - `API_NOTES.md`: what was verified about each upstream API.
 - `.github/workflows/update.yml`: daily cron (06:17 UTC). It runs the tests, then doctor, build, commit, Pages deploy and notify.
 
-## Current state (as of 2026-10-14)
-- Live on Pages: https://datazen123.github.io/triad-signal-atlas/ (deployed by the workflow; all 8 collectors ok).
-- Merged: Peace Lab (#2), bridges (#3), Peace Lab v2 dome + rename (#5), seven-power channels/sources (#6, includes #1 and #4).
-- Curated data: 116 sources, 76 channels across all 21 pairs of the seven powers plus Multilateral, 49 bridge stories, 75 Peace Lab nodes, all verified (ok).
+## Current state (as of 2026-12-16)
+- Live on Pages: https://datazen123.github.io/triad-signal-atlas/ (deployed by the workflow).
+- Merged: Peace Lab (#2), bridges (#3), Peace Lab v2 dome + rename (#5), seven-power channels/sources (#6, includes #1 and #4), and the primary-source acquisition plan (BACKLOG).
+- Curated data: 116 sources, 76 channels, 55 projects and 80 people; 49 bridge stories (35 ok, 13 check, 1 unconfirmed); 75 Peace Lab nodes. `pipeline/tests/test_publication_standards.py` fails if these doc counts drift.
+- Sourcing balance: 16 of 66 bilateral channels cite both governments, 50 cite one side only; 10 multilateral. Adding the other side's readout is the main open task (TODO list in BACKLOG.md).
+- Publication standards (2026-12-16): Methods section (evidence ladder, sourcing balance, "as of", no recognition claims, corrections), as-of age badges, the no-recognition note on sensitive bridge pairs, unverified stories kept out of the dome, a 25% pair cap in the dome, LICENSE (MIT) and LICENSE-DATA (CC BY 4.0 for curated data), credits footer, mobile fixes checked by `tools/mobile_check.cjs`.
+- Workflows on Node 24 actions (checkout v6, setup-python v6, configure-pages v6, upload-pages-artifact v5, deploy-pages v5). `demo.yml` builds the Cloudflare demo as an artifact only.
 - The artifact declares `downloads` and `sample` ("Deepen with Claude" appears when the viewer grants it).
 
 ## Next steps
 1. (done 2026-10-14) All Peace Lab nodes verified.
 2. Integration with Record Field, Agora, News Engine and Left Behind Ledger: see the owner's launch answers before starting.
-3. Optional: SMTP and `CONTACT_EMAIL` secrets; move Actions off Node 20; a light theme.
+3. Optional: SMTP and `CONTACT_EMAIL` secrets; a light theme.
+4. Add the other government's readout to one-sided channels (BACKLOG.md, "Sourcing balance TODO").
 
 ## Conventions
 - After editing the template or data, run `python pipeline/build.py`, then syntax-check the embedded script before committing:
@@ -55,4 +59,6 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
   sed -n '/<script>/,/<\/script>/p' site/index.html | sed '1d;$d' > /tmp/c.js && node --check /tmp/c.js
   ```
 
+- Run `node tools/mobile_check.cjs site/index.html` after layout changes (390px and 360px, light and dark).
+- Write attributively and neutrally ("China's foreign ministry said..."), with absolute dates.
 - Commit messages end with the co-author lines used in the git history.
