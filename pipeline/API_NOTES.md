@@ -1,5 +1,22 @@
 # API endpoint verification
 
+## Attribution and terms per source (checked 2026-12-16)
+
+Each live dataset stays under its owner's terms. "Fetched" means the terms text was read on 2026-12-16; anything else is marked.
+
+| Collector | Owner and credit line | Terms | How the atlas uses it |
+|---|---|---|---|
+| `openalex` | OpenAlex (OurResearch) | CC0. Fetched: the API root (`api.openalex.org`) describes the data as "(CC0)". | Yearly co-authored paper counts per pair. |
+| `nobel` | Nobel Prize Outreach, Nobel Prize API v2.1 | CC0. Fetched: nobelprize.org API terms of use, "free to use according to the Creative Commons Zero (CC0) license"; applications should not alter the data or mislead users. | Laureates born in one power who did the prize work in another, linked to nobelprize.org. |
+| `fedreg` | US Office of the Federal Register (National Archives) | US government work: not subject to copyright in the US (17 U.S.C. 105). Fetched: GovInfo's "Public Domain & Copyright Notice" quoting 17 U.S.C. 105. federalregister.gov's own pages served a bot challenge. | Yearly counts of Entity List documents. |
+| `comtrade` | UN Comtrade, UN Statistics Division (UNSD), UN DESA | © United Nations. Fetched: the UN Comtrade licence agreement prohibits "redistribution, publication, or commercial exploitation" without the UN's prior written permission, and UNSD's data-use policy allows sharing beyond internal use only with permission. | **Restricted.** The page shows only annual totals (one TOTAL row per reporter, partner, flow and year, 32 figures) with attribution, and links to Comtrade. The same totals are stored in `data/live/comtrade.json` in this public repository. Owner to-do: ask UNSD (comtrade@un.org) for written permission, or stop committing the file and show totals only. |
+| `portwatch` | IMF PortWatch (International Monetary Fund) | IMF terms. Fetched: the ArcGIS item for `Daily_Chokepoints_Data` sets its licence to https://www.imf.org/external/terms.htm; that page returned HTTP 403 here, so its wording was not read. | Weekly chokepoint transit counts, credited to IMF PortWatch. |
+| `satcat` | CelesTrak (T.S. Kelso) | CelesTrak usage policy (https://celestrak.org/usage-policy.php). Not read: celestrak.org dropped connections from this location on 2026-12-16. | Counts of active satellites and launches by owner, credited to CelesTrak. |
+| `migrants` | UN DESA, Population Division, International Migrant Stock 2024 | © United Nations. Fetched: the un.org terms of use permit downloading and copying for personal, non-commercial use; the dataset page gives no separate licence. | Bilateral migrant stock for the seven powers, credited to UN DESA. |
+| `links` | Internet Archive Wayback Machine | Archived copies are linked, not copied. | "Archived copy" links for dead pages. |
+
+The page footer and the Methods section carry the same credits. `LICENSE-DATA` covers the project's own curated data (CC BY 4.0).
+
 ## Live run, 2026-10-13 (plain urllib, `doctor.py --force`)
 
 All eight collectors returned `ok` against the real APIs. Response shapes were checked against the
