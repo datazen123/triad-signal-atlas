@@ -1,5 +1,9 @@
 # Common Ground Atlas
 
+> **Mission.** Common Ground Atlas is a free, open evidence board on how seven powers cooperate and compete, built from primary sources, labelled for sourcing balance, refreshed daily without AI, and released under CC BY.
+>
+> Not affiliated with Search for Common Ground or the Common Ground Committee. Positioning and name-risk notes: `docs/positioning-2026-12.md`.
+
 An evidence board for how the world's leaders and powers actually relate, and a lab for building peace between them. It started with the United States, China and Russia, now adds the EU, India, Japan and the UK, and is growing toward every power and, later, every people (see `BACKLOG.md`). The board brings together:
 
 - **116 primary sources** in a rotatable 3D constellation, ranked on an evidence ladder from physical sensors down to state media.
