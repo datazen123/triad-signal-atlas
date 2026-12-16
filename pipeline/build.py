@@ -35,6 +35,63 @@ MAX_BYTES = 15 * 1024 * 1024
 BRIDGES = CURATED / "bridges.json"
 BRIDGE_KINDS = {"disaster-aid", "rescue", "statement", "cultural", "humanitarian", "economic", "personal", "institutional"}
 BRIDGE_CONF = {"ok", "check", "unconfirmed"}
+# Pairs where a pairing could be read as a claim about recognition or sovereignty. Stories for these pairs
+# carry a standing note on the page (order and spelling of the codes do not matter).
+SENSITIVE_PAIRS = {frozenset(p) for p in [("CN", "TW"), ("IL", "PS"), ("RU", "UA"), ("KR", "KP"), ("IN", "PK"),
+                                           ("CY-GC", "CY-TC"), ("UK", "AR"), ("AM", "AZ"), ("RS", "XK")]}
+SENSITIVE_NOTE = "Pairings describe people and projects, not recognition or sovereignty claims."
+
+# Sourcing balance: which side's government a channel's evidence comes from, judged by each link's web domain.
+# A government, state agency, state company or state media site counts as that side; anything else
+# (intergovernmental bodies, third governments, universities, press) counts as third-party.
+SIDE_DOMAINS = {
+    "US": ("whitehouse.gov", "state.gov", "archives.gov", "govinfo.gov", "nasa.gov", "usembassy.gov", "defense.gov",
+           "war.gov", "energy.gov", "congress.gov", "federalregister.gov", "commerce.gov", "treasury.gov", "ustr.gov",
+           "dtra.mil", "navy.mil", "pacom.mil", "army.mil", "af.mil"),
+    "UK": ("gov.uk", "parliament.uk", "mod.uk", "royal.uk"),
+    "EU": ("europa.eu",),
+    "JP": ("go.jp",),
+    "IN": ("gov.in", "nic.in", "pmindia.gov.in"),
+    "CN": ("gov.cn", "news.cn", "xinhuanet.com", "people.com.cn", "taiwan.cn", "gov.hk", "cctv.com", "chinadaily.com.cn"),
+    "RU": ("gov.ru", "kremlin.ru", "mid.ru", "government.ru", "gazprom.com", "rosatom.ru", "roscosmos.ru", "tass.ru",
+           "tass.com", "ria.ru"),
+}
+
+
+def side_of(url: str) -> str | None:
+    """The power whose government (or state body) publishes this URL, or None for a third party."""
+    from urllib.parse import urlparse
+    host = (urlparse(url).hostname or "").lower()
+    for side, suffixes in SIDE_DOMAINS.items():
+        if any(host == s or host.endswith("." + s) for s in suffixes):
+            return side
+    return None
+
+
+def sourcing_balance(channel: dict) -> dict:
+    """Classifies a channel's evidence: both sides, one side (and which), third-party only, or none.
+
+    Multilateral channels report which member governments are cited and whether an intergovernmental
+    or other third-party source is present."""
+    urls = [l.get("url", "") for l in channel.get("links") or [] if isinstance(l, dict)]
+    sides = [side_of(u) for u in urls]
+    present = sorted({s for s in sides if s})
+    third = any(s is None for s in sides)
+    if not urls:
+        return {"kind": "none", "sides": [], "third": False, "label": "No source yet"}
+    dyad = [p.strip() for p in str(channel.get("dyad", "")).replace("-", "–").split("–")]
+    if len(dyad) != 2:
+        label = "Intergovernmental source" if third else "Member-government sources only"
+        if present:
+            label += ": " + ", ".join(present) if not third else " + " + ", ".join(present)
+        return {"kind": "multi", "sides": present, "third": third, "label": label}
+    own = [s for s in dyad if s in present]
+    if len(own) == 2:
+        return {"kind": "both", "sides": own, "third": third, "label": "Both sides' sources"}
+    if len(own) == 1:
+        return {"kind": "one", "sides": own, "third": third,
+                "label": f"One side only: {own[0]}" + (" + third party" if third else "")}
+    return {"kind": "third", "sides": [], "third": True, "label": "Third-party sources only"}
 
 
 def repo_urls():
@@ -98,8 +155,10 @@ def load_bridges(path=None, warn=print) -> dict:
             "src": src,
             "conf": st.get("conf") if st.get("conf") in BRIDGE_CONF else "unconfirmed",
             "note": _text(st.get("note")),
+            "sensitive": frozenset(_text(p).upper() for p in pair) in SENSITIVE_PAIRS,
         })
-    return {"about": _text(doc.get("about")), "verified": _text(doc.get("verified")), "stories": stories}
+    return {"about": _text(doc.get("about")), "verified": _text(doc.get("verified")), "stories": stories,
+            "sensitive_note": SENSITIVE_NOTE}
 
 
 def compose() -> dict:
@@ -120,7 +179,7 @@ def compose() -> dict:
         "live_url": live_url,
         "repo_url": repo_url,
         "sources": read_json(CURATED / "sources.json", []),
-        "channels": [{"id": k, **v} for k, v in channels.items()],
+        "channels": [{"id": k, **v, "balance": sourcing_balance(v)} for k, v in channels.items()],
         "projects": read_json(CURATED / "projects.json", []),
         "people": read_json(CURATED / "people.json", []),
         "live": live,

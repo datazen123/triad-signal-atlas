@@ -189,6 +189,40 @@ table.mx td.self{background:transparent}
 @media (max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
 .health-wrap{overflow-x:auto}
 footer{color:var(--faint);font-size:13px;max-width:78ch;display:grid;gap:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--f-mono);font-size:12px}
+.foot-links a{display:inline-flex;align-items:center;min-height:32px}
+.credits{font-size:12px;line-height:1.5}
+/* methods */
+.methods{display:grid;gap:18px;max-width:78ch}
+.methods h3{font-size:18px}
+.methods p,.methods li{color:var(--muted);font-size:14px;margin:0}
+.methods ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.methods .ev-k{font-family:var(--f-mono);font-weight:600}
+/* channel labels: sourcing balance and as-of age */
+.ch .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 6px}
+.bal,.age{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.bal.both{color:var(--ok);border-color:rgba(111,211,154,.45)}
+.bal.one,.bal.third,.bal.none{color:var(--warn);border-color:rgba(242,193,78,.45)}
+.bal.multi{color:var(--all);border-color:rgba(159,230,214,.4)}
+.age.old{color:#1a1300;background:var(--warn);border-color:var(--warn)}
+.standing{font-size:12px;color:var(--muted);border-left:2px solid var(--rule);padding-left:8px;margin:0}
+/* Phones (390px and below): ported from demo-cloudflare/build.py */
+@media (max-width:600px){
+ header.top .eyebrow{display:none}
+ header.top .lede,#sec-web .sec-head p,#sec-ch .sec-head p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+ header.top .lede.open,#sec-web .sec-head p.open,#sec-ch .sec-head p.open{display:block}
+ #sec-web{display:flex;flex-direction:column}
+ #sec-web>.sec-head{order:0} #sec-web>.observatory{order:1} #sec-web>.timebar{order:2;margin-top:10px} #sec-web>#layerChips{order:3} #sec-web>#webLegend{order:4}
+ nav.jump{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ nav.jump a{flex:none}
+}
+/* Tap targets: at least 24px everywhere (WCAG 2.5.8), roomier on touch screens */
+.links a{padding-block:5px}
+.status-line a,.cat .nm a,.pcard .src a,.mx-note a,.side .mono a{display:inline-block;padding-block:5px}
+.locate{min-height:24px}
+input[type=range]{min-height:24px}
+details>summary{padding-block:4px}
+@media (pointer:coarse){nav.jump a{padding:9px 12px}.chip{padding:8px 12px}.btn{padding:9px 12px}.locate{padding:8px 12px}.wrap a{padding-block:4px}input[type=range]{min-height:32px}}
 
 /* Peace Lab */
 .lab{grid-template-columns:minmax(0,1fr) 400px}
@@ -323,7 +357,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <p class="lede">Primary evidence on how the world's leaders and powers actually relate, starting with the US, China and Russia and the EU, India, Japan and the UK: the channels they keep open, the projects they build together, the people who carry ideas between them, and live data that refreshes itself. Every claim links to its source. Hover or tap anything to see the evidence.</p>
     <div class="status-line" id="statusLine"></div>
     <nav class="jump" aria-label="Sections">
-      <a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-cat">Catalog</a><a href="#sec-health">Data health</a>
+      <a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-cat">Catalog</a><a href="#sec-health">Data health</a><a href="#sec-methods">Methods</a>
     </nav>
   </header>
 
@@ -373,7 +407,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-ch" aria-labelledby="h-ch">
     <div class="sec-head">
       <h2 id="h-ch">Where the channels stand</h2>
-      <p>Working channels between each pair of the seven powers, and the multilateral bodies where they still sit together. Each line in the ring is a pair, thicker with more channels and coloured by their most common status; tap a line or a tab. Hover a row for its evidence card, or tap to open it in place. Rows marked "unconfirmed" are not yet backed by a primary page we could open, so treat them as leads.</p>
+      <p>Working channels between each pair of the seven powers, and the multilateral bodies where they still sit together. Each line in the ring is a pair, thicker with more channels and coloured by their most common status; tap a line or a tab. Hover a row for its evidence card, or tap to open it in place. Rows marked "unconfirmed" are not yet backed by a primary page we could open, so treat them as leads. Each row shows whose sources back it (both sides, one side, or third parties) and how old its "as of" date is; see <a href="#sec-methods">Methods</a>.</p>
     </div>
     <div class="dyads">
       <svg class="tri" id="tri" viewBox="-70 0 560 392" role="img" aria-label="Ring of the seven powers; each line is a pair with working channels, coloured by their most common status"></svg>
@@ -459,7 +493,22 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <div id="health"></div>
   </section>
 
+  <section id="sec-methods" aria-labelledby="h-methods">
+    <div class="sec-head"><h2 id="h-methods">Methods, corrections and credits</h2><p>How entries are sourced and dated, what the labels mean, and how to report an error.</p></div>
+    <div class="methods">
+      <div><h3>Evidence ladder (A–F)</h3><p>Each source is ranked by how hard its evidence is to fake. When two rungs disagree, the higher rung is given more weight. Details are in <a href="#sec-ladder">the evidence ladder</a>.</p><ul id="mLadder"></ul></div>
+      <div><h3>Sourcing balance</h3><p>Every bilateral channel is labelled by whose sources back it, worked out at build time from the web domain of each link: a government, state agency, state company or state media site counts as that side; intergovernmental bodies, third governments, universities and press count as third parties. "Both sides" means each government's own account is linked. "One side only" means the entry currently rests on one government's account and should be read as that government's version until the other side's is added. Multilateral channels show whether an intergovernmental source is linked.</p><p id="mBalance" class="mono" style="font-size:12px"></p></div>
+      <div><h3>What "as of" means</h3><p>The "as of" date is the date of the most recent fact the cited sources confirm, or the day a status page was fetched and re-checked, whichever is later. It is written in ISO form (year, year-month or full date). It is not the date the entry was last edited, and nothing newer is implied. Dates older than 12 months are shown in amber. The date itself is absolute; only the age shown next to it is counted from the day the page is viewed.</p></div>
+      <div><h3>No recognition claims</h3><p>Pairings describe people and projects, not recognition or sovereignty claims. Naming a government, territory or people, or placing two of them side by side, does not state a view on its legal status. Where status is disputed, the entry attributes each position to the party that holds it.</p></div>
+      <div><h3>Verification levels for bridge stories</h3><p>"Sourced" means a primary or scholarly source confirms the core claim. "Unverified" covers stories backed only by press reports, by a primary page that blocks automated checks, or by no confirming source at all. Unverified stories stay listed with their notes but are left out of the Peace Lab dome, and no single pair may take more than about a quarter of the bridge prompts the dome shows.</p></div>
+      <div><h3>Corrections</h3><p>To report an error, a missing side's readout or a broken link, <a id="mIssue" href="https://github.com/datazen123/triad-signal-atlas/issues/new?labels=correction&amp;title=Correction%3A%20" target="_blank" rel="noopener">open a correction request ↗</a> (a public GitHub issue; a GitHub account is needed). Please include the entry name and a primary source. Corrections are made in the curated data and recorded in the repository's commit history, which shows what changed and when.</p></div>
+      <div><h3>Licences and credits</h3><p>Code: MIT. Curated data written for this project (<span class="mono">data/curated/</span>): CC BY 4.0. Third-party data stays under its owners' terms: OpenAlex (CC0), Nobel Prize API (CC0, Nobel Prize Outreach), Federal Register (US government work, public domain), UN Comtrade (© United Nations; only annual totals are shown), IMF PortWatch (IMF terms), CelesTrak SATCAT (CelesTrak usage policy), UN DESA International Migrant Stock 2024 (© United Nations). Each linked page belongs to its publisher. Fonts: Google Fonts (SIL Open Font License).</p></div>
+    </div>
+  </section>
+
   <footer>
+    <nav class="foot-links" aria-label="About this atlas"><a href="#sec-methods">Methods</a><a id="footCorr" href="https://github.com/datazen123/triad-signal-atlas/issues/new?labels=correction&amp;title=Correction%3A%20" target="_blank" rel="noopener">Corrections ↗</a><a id="footSrc" href="https://github.com/datazen123/triad-signal-atlas" target="_blank" rel="noopener">Source code ↗</a><a id="footLic" href="https://github.com/datazen123/triad-signal-atlas/blob/main/LICENSE-DATA" target="_blank" rel="noopener">Licences ↗</a></nav>
+    <span class="credits">Data credits: OpenAlex · Nobel Prize Outreach · US Federal Register · UN Comtrade (UN Statistics Division) · IMF PortWatch · CelesTrak · UN DESA Population Division · Internet Archive (archived copies). Curated entries cite their own sources.</span>
     <span>Method: triangulate. Compare each side's readout of the same meeting, compare what trading partners report about each other, and check claims against physical traces.</span>
     <span>"Bridges" covers documented, sourced contributions only. Inclusion records a specific cross-border act. It is not an endorsement of a person's wider record; caveats are on each card. Birthplaces follow the source, and the card notes when a place is now in another country.</span>
     <span id="footBuild"></span>
@@ -523,7 +572,7 @@ addEventListener('scroll',()=>{ if(!pinned||Math.abs(scrollY-pinY)>80) hideCard(
 const CARD={
  src(s){const e=EV[s.ev];return `<h4>${esc(s.name)}</h4><div class="meta"><span class="ev" style="background:${e.hex}">${s.ev} · ${e.name}</span>${covHTML(s.cov)}</div><p>${esc(s.watch)}</p><p class="muted">${esc(s.cav)}</p><div class="links">${link(s.url)}</div>`;},
  ch(c){const flag=(c.links||[]).length?'':'<span class="flag">Unconfirmed: no primary page verified yet</span>';
-   return `<h4>${esc(c.title)}</h4><div class="meta"><span class="pill ${c.status}">${esc(c.status)}</span><span class="tag">${esc(c.dyad)}</span>${/\d/.test(c.asof||'')?`<span class="tag">as of ${esc(c.asof)}</span>`:''}</div><p>${esc(c.desc)}</p>${flag}<div class="links">${(c.links||[]).map(l=>link(l.url,l.label)).join('')}</div>${c.note&&(c.links||[]).length?`<p class="muted">${esc(c.note)}</p>`:''}`;},
+   return `<h4>${esc(c.title)}</h4><div class="meta"><span class="pill ${c.status}">${esc(c.status)}</span><span class="tag">${esc(c.dyad)}</span></div><div class="meta">${balHTML(c)}${asofHTML(c)}</div><p>${esc(c.desc)}</p>${flag}<div class="links">${(c.links||[]).map(l=>link(l.url,l.label)).join('')}</div>${c.note&&(c.links||[]).length?`<p class="muted">${esc(c.note)}</p>`:''}`;},
  project(p){return `<h4>${esc(p.name)}</h4><div class="meta"><span class="tag" style="color:${DOMAINS[p.domain]||'#ccc'}">${esc(p.domain)}</span><span class="tag">${p.start}–${p.end??'now'}</span><span class="pill ${p.status==='active'?'active':p.status==='completed'?'dormant':'ended'}">${esc(p.status)}</span></div><div class="meta">${(p.members||[]).map(m=>`<span class="tag" style="color:${PW[m].hex}">${m}</span>`).join('')}${p.others?`<span class="tag">+${p.others} others</span>`:''}</div><p>${esc(p.achieved)}</p>${p.caveat?`<p class="muted">${esc(p.caveat)}</p>`:''}<div class="links">${link(p.url,p.src)}</div>${p.confidence==='medium'?'<span class="flag">Medium confidence: secondary or partial source</span>':''}`;},
  person(x){return `<h4>${esc(x.name)}${x.native?` <span class="muted">${esc(x.native)}</span>`:''}</h4><div class="meta"><span class="tag" style="color:${CATS[x.cat]}">${esc(x.cat)}</span><span class="tag">${esc(x.years)}</span><span class="tag">${x.type==='resident'?'lived across':'envoy'}</span></div><div class="meta">${pdot(x.from)} ${esc(x.from)} → ${(x.to||[]).map(t=>pdot(t)+' '+esc(t)).join(' ')}</div><p>${esc(x.did)}</p>${x.caveat?`<p class="muted">${esc(x.caveat)}</p>`:''}<div class="links">${link(x.url,x.src)}</div>${x.confidence==='medium'?'<span class="flag">Medium confidence</span>':''}`;},
  power(k){const p=PW[k];const proj=PROJECTS.filter(x=>x.members.includes(k));const out=PEOPLE.filter(x=>x.from===k).length, inn=PEOPLE.filter(x=>(x.to||[]).includes(k)).length;
@@ -608,13 +657,18 @@ const MULTI='Multilateral';
 const dyadKey=(a,b)=>{const k1=a+'–'+b,k2=b+'–'+a;return CHANNELS.some(c=>c.dyad===k1)?k1:CHANNELS.some(c=>c.dyad===k2)?k2:null;};
 const DYADS=[MULTI,...[...new Set(CHANNELS.map(c=>c.dyad).filter(k=>k!==MULTI))].sort((a,b)=>CHANNELS.filter(c=>c.dyad===b).length-CHANNELS.filter(c=>c.dyad===a).length)];
 let dyad=MULTI;
+const ageMonths=a=>{const m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(a||'');if(!m)return null;return (Date.now()-Date.UTC(+m[1],(+m[2]||1)-1,+m[3]||1))/864e5/30.44;};
+const ageTxt=mo=>mo<1?'under a month':mo<12?Math.floor(mo)+' mo':(mo<24?'1 yr':Math.floor(mo/12)+' yrs');
+const asofHTML=c=>{const mo=ageMonths(c.asof);if(mo==null)return '';const old=mo>12;return `<span class="age${old?' old':''}" title="${old?'Older than 12 months. ':''}Date of the latest confirmed fact or check">as of ${esc(c.asof)} · ${ageTxt(mo)}${old?' old':''}</span>`;};
+const balHTML=c=>c.balance?`<span class="bal ${esc(c.balance.kind)}" title="Whose sources back this entry, judged by link domain">${esc(c.balance.label)}</span>`:'';
 const memHTML=c=>(c.members||[]).length?`<span class="cov">${PK.map(k=>`<i style="color:${PW[k].hex}" class="${c.members.includes(k)?'':'off'}">${k}</i>`).join('')}</span>`:'';
 function renderDyad(){
   $('#dyadTabs').innerHTML=DYADS.map(k=>`<button class="chip" role="tab" aria-selected="${k===dyad}" aria-pressed="${k===dyad}" data-k="${k}">${k}<span class="n">${CHANNELS.filter(c=>c.dyad===k).length}</span></button>`).join('');
   $('#dyadTabs').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{dyad=b.dataset.k;renderDyad();});
   $('#channels').innerHTML=CHANNELS.filter(c=>c.dyad===dyad).map(c=>`<div class="ch" tabindex="0" role="button" aria-expanded="false" data-card="ch:${c.id}">
      <h4>${esc(c.title)}${(c.links||[]).length?'':' <span class="flag">unconfirmed</span>'}</h4><span class="pill ${c.status}">${esc(c.status)}</span>
-     <div class="more"><span>${esc(c.desc)}</span>${memHTML(c)}<div class="links">${(c.links||[]).map(l=>link(l.url,l.label)).join('')||'<span class="flag">No primary page verified yet</span>'}</div>${/\d/.test(c.asof||'')?`<span class="mono" style="font-size:11px">as of ${esc(c.asof)}</span>`:''}</div></div>`).join('');
+     <div class="tags">${balHTML(c)}${asofHTML(c)}</div>
+     <div class="more"><span>${esc(c.desc)}</span>${memHTML(c)}<div class="links">${(c.links||[]).map(l=>link(l.url,l.label)).join('')||'<span class="flag">No primary page verified yet</span>'}</div>${c.asof_note?`<span class="note">As of: ${esc(c.asof_note)}</span>`:''}</div></div>`).join('');
   $('#channels').querySelectorAll('.ch').forEach(r=>{const t=()=>{r.classList.toggle('open');r.setAttribute('aria-expanded',r.classList.contains('open'));hideCard();};r.addEventListener('click',e=>{if(e.target.closest('a'))return;t();});r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});
   drawTri(); }
 function drawTri(){ const cx=210,cy=200,R=135,P={};POWERS.forEach((p,i)=>{const a=i/POWERS.length*Math.PI*2-Math.PI/2;P[p.k]=[cx+Math.cos(a)*R,cy+Math.sin(a)*R,a];});
@@ -624,7 +678,7 @@ function drawTri(){ const cx=210,cy=200,R=135,P={};POWERS.forEach((p,i)=>{const 
   edges.sort((x,y)=>(x[2]===dyad)-(y[2]===dyad)).forEach(([a,b,k])=>{const on=dyad===k,dim=dyad!==MULTI&&!on;const ch=CHANNELS.filter(c=>c.dyad===k);
     const cnt={};ch.forEach(c=>cnt[c.status]=(cnt[c.status]||0)+1);const top=Object.keys(SC).sort((x,y)=>(cnt[y]||0)-(cnt[x]||0))[0];
     const [x1,y1]=P[a],[x2,y2]=P[b];const sum=Object.entries(cnt).map(([t,n])=>`${n} ${t}`).join(', ');
-    h+=`<g class="edge" data-k="${k}" tabindex="0" role="button" aria-label="${k}: ${ch.length} channels (${sum})"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="14"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#e7ebf5':SC[top]}" stroke-opacity="${on?1:dim?.18:.55}" stroke-width="${on?3.5:1+ch.length*.6}"/></g>`;});
+    h+=`<g class="edge" data-k="${k}" tabindex="0" role="button" aria-label="${k}: ${ch.length} channels (${sum})"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="34"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#e7ebf5':SC[top]}" stroke-opacity="${on?1:dim?.18:.55}" stroke-width="${on?3.5:1+ch.length*.6}"/></g>`;});
   const multi=dyad===MULTI;
   h+=`<circle cx="${cx}" cy="${cy}" r="${multi?27:22}" fill="#111a2e" stroke="${multi?'#9fe6d6':'#3a4868'}" stroke-width="1.5" class="edge" data-k="${MULTI}" tabindex="0" role="button" aria-label="Multilateral channels"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10" fill="#9fe6d6" pointer-events="none">MULTI</text>`;
   POWERS.forEach(p=>{const [x,y,a]=P[p.k];const on=sel.includes(p.k);const lx=cx+Math.cos(a)*(R+30),ly=cy+Math.sin(a)*(R+30)+4;
@@ -915,14 +969,20 @@ function schedPick(items,seen,active,now,rnd){
     const bal=Math.min(3,Math.max(1/3,(mean+1)/(g.s/g.n+1)))/(1+2*g.a);
     const w=(it.w==null?1:it.w)*fresh*unopened*(.03+.97*age*age)*bal; tot+=w; return w;});
   let r=rnd()*tot; for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i];} return pool[pool.length-1]; }
+// Pair cap for the bridge slot: a group is eligible only while its share of everything shown so far is at or
+// below cap, so no single pair dominates over time. Falls back to all items if every group is over the cap.
+function capGroups(items,seen,cap){
+  const G={}; let tot=0; items.forEach(it=>{const s=(seen[it.id]||{}).s||0; G[it.group]=(G[it.group]||0)+s; tot+=s;});
+  const ok=items.filter(it=>G[it.group]<=cap*tot); return ok.length?ok:items; }
 /*SCHED:END*/
 
 const BR=A.bridges||{}, BST=Array.isArray(BR.stories)?BR.stories:[], BBY=Object.fromEntries(BST.map(b=>[b.id,b]));
 const shortT=(t,n)=>t.length<=n?t:t.slice(0,t.lastIndexOf(' ',n-1)>n*.6?t.lastIndexOf(' ',n-1):n-1).replace(/[,;:.\s]+$/,'')+'…';
-const BITEMS=BST.map(b=>({id:'b:'+b.id,group:b.pair.join('-'),w:1,kind:'b',text:shortT(b.title,64),story:b.id}));
+// Only sourced ("ok") stories are featured in the dome; unverified ones stay in the list below with their flags.
+const BITEMS=BST.filter(b=>b.conf==='ok').map(b=>({id:'b:'+b.id,group:[...b.pair].sort().join('-'),w:1,kind:'b',text:shortT(b.title,64),story:b.id}));
 const AITEMS=PN.map(n=>({id:'a:'+n.id,group:n.domain,w:1,kind:'a',text:n.name,node:n.id}));
 // Bridge stories get a lower-weight slot of their own: about one prompt in seven, never two at once, picked by the same scheduler.
-const BRIDGE_SHARE=.15;
+const BRIDGE_SHARE=.15, PAIR_CAP=.25;
 const QS=(()=>{const seen=new Set(),out=[];const add=(id,group,text)=>{if(text&&!seen.has(text)){seen.add(text);out.push({id,group,w:1,kind:'q',text});}};
   PN.forEach(n=>add('q:n:'+n.id,n.domain,n.q)); DECK.forEach(d=>(d.qs||[]).forEach((t,i)=>add(`q:d:${d.id}:${i}`,'deck',t))); return out;})();
 
@@ -948,7 +1008,7 @@ function domeLeave(ph,fast){ if(ph.leaving) return; ph.leaving=true; const inn=p
   setTimeout(()=>{ ph.el.remove(); DOME.ph=DOME.ph.filter(x=>x!==ph); },fast?380:930); }
 function domeSpawn(o,now,mode){
   const useB=BITEMS.length&&!DOME.ph.some(p=>p.it.kind==='b')&&Math.random()<BRIDGE_SHARE;
-  const it=schedPick(useB?BITEMS:mode==='q'?QS:AITEMS,SEEN.items,DOME.ph.map(p=>p.id),Date.now(),Math.random); if(!it) return;
+  const it=schedPick(useB?capGroups(BITEMS,SEEN.items,PAIR_CAP):mode==='q'?QS:AITEMS,SEEN.items,DOME.ph.map(p=>p.id),Date.now(),Math.random); if(!it) return;
   const el=document.createElement('button'); el.type='button'; el.tabIndex=-1; el.className='ph '+it.kind;
   const used=new Set(DOME.ph.map(p=>p.col)), col=DOME_COL.filter(c=>!used.has(c)); const pc=pick(col.length?col:DOME_COL);
   const styles=reduce?['ph-fade']:it.kind==='a'?['ph-fade','ph-drift','ph-swell','ph-space','ph-rise']:['ph-fade','ph-drift','ph-swell','ph-rise','words'];
@@ -1410,24 +1470,31 @@ function renderDeck(){ if(!DECK.length) return; const d=DECK[deckI];
 
 /* ---------- Bridges across divides (optional: data/curated/bridges.json; hidden when empty) ---------- */
 const pairKey=b=>b.pair.join('–');
-const CONF_B={ok:['ok','sourced',''],check:['pending','check source','Check source: details not yet fully verified against the source.'],unconfirmed:['fail','unconfirmed','Unconfirmed: treat as a lead, not a fact.']};
+const CONF_B={ok:['ok','sourced',''],check:['pending','unverified · check source','Unverified: not yet confirmed by a primary or scholarly source. Not featured in the Peace Lab dome.'],unconfirmed:['fail','unverified · unconfirmed','Unverified and unconfirmed: treat as a lead, not a fact. Not featured in the Peace Lab dome.']};
+const SENS_NOTE=BR.sensitive_note||'Pairings describe people and projects, not recognition or sovereignty claims.';
+const standing=b=>b.sensitive?`<p class="standing">${esc(SENS_NOTE)}</p>`:'';
 const confOf=c=>CONF_B[c]||CONF_B.unconfirmed;
 const srcB=b=>(b.src||[]).map(x=>`<span>${link(x.url,x.label)}${x.lang?`<span class="lang">${esc(x.lang)}</span>`:''}</span>`).join('');
 const bMeta=b=>{const [cls,lab]=confOf(b.conf);return `<div class="meta">${b.year?`<span class="tag">${esc(b.year)}</span>`:''}<span class="tag">${esc(b.kind)}</span><span class="tag">${esc(b.sides[0])} – ${esc(b.sides[1])}</span><span class="pill ${cls}">${lab}</span></div>`;};
-CARD.bridge=b=>{const fl=confOf(b.conf)[2];return `<h4>${esc(b.title)}</h4>${bMeta(b)}<p>${esc(b.what)}</p>${b.why_it_matters?`<p class="muted">${esc(b.why_it_matters)}</p>`:''}${fl?`<span class="flag">${fl}</span>`:''}<div class="links">${srcB(b)}</div><a href="#story-${esc(b.id)}" class="note">All bridges across divides</a>`;};
+CARD.bridge=b=>{const fl=confOf(b.conf)[2];return `<h4>${esc(b.title)}</h4>${bMeta(b)}${standing(b)}<p>${esc(b.what)}</p>${b.why_it_matters?`<p class="muted">${esc(b.why_it_matters)}</p>`:''}${fl?`<span class="flag">${fl}</span>`:''}<div class="links">${srcB(b)}</div><a href="#story-${esc(b.id)}" class="note">All bridges across divides</a>`;};
 let divPair='all';
 function renderDivides(){ if(!BST.length) return; $('#sec-divides').hidden=false; $('#navDiv').hidden=false;
-  $('#divAbout').textContent=(BR.about||'Documented moments when people reached across a political divide.')+(BR.verified?` Checked as of ${BR.verified}. Stories marked "check source" or "unconfirmed" are leads, not established facts.`:'');
+  $('#divAbout').textContent=(BR.about||'Documented moments when people reached across a political divide.')+(BR.verified?` Checked as of ${BR.verified}.`:'')+' Stories marked "unverified" are leads, not established facts, and are not featured in the Peace Lab dome. '+SENS_NOTE;
   const pairs=[...new Map(BST.map(b=>[pairKey(b),b.sides])).entries()];
   $('#divPairs').innerHTML=[['all',null],...pairs].map(([k,sd])=>`<button class="chip" data-pair="${esc(k)}" aria-pressed="${divPair===k}">${k==='all'?'All pairs':esc(sd[0]+' – '+sd[1])}<span class="n">${k==='all'?BST.length:BST.filter(b=>pairKey(b)===k).length}</span></button>`).join('');
   $('#divStories').innerHTML=BST.filter(b=>divPair==='all'||pairKey(b)===divPair).map(b=>{const fl=confOf(b.conf)[2];
-    return `<article class="story conf-${esc(b.conf)}" id="story-${esc(b.id)}">${bMeta(b)}<h3>${esc(b.title)}</h3>${b.who?`<p class="who">${esc(b.who)}</p>`:''}<p>${esc(b.what)}</p>${b.why_it_matters?`<p class="muted"><span class="lbl">Why it matters</span>${esc(b.why_it_matters)}</p>`:''}${b.note?`<p class="note">${esc(b.note)}</p>`:''}${fl?`<span class="flag">${fl}</span>`:''}<div class="links">${srcB(b)}</div></article>`;}).join(''); }
+    return `<article class="story conf-${esc(b.conf)}" id="story-${esc(b.id)}">${bMeta(b)}<h3>${esc(b.title)}</h3>${standing(b)}${b.who?`<p class="who">${esc(b.who)}</p>`:''}<p>${esc(b.what)}</p>${b.why_it_matters?`<p class="muted"><span class="lbl">Why it matters</span>${esc(b.why_it_matters)}</p>`:''}${b.note?`<p class="note">${esc(b.note)}</p>`:''}${fl?`<span class="flag">${fl}</span>`:''}<div class="links">${srcB(b)}</div></article>`;}).join(''); }
 $('#divPairs').addEventListener('click',e=>{ const b=e.target.closest('[data-pair]'); if(b){ divPair=b.dataset.pair; renderDivides(); } });
 card.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#story-"]'); if(!a) return; e.preventDefault(); divPair='all'; renderDivides(); hideCard();
   const el=document.getElementById(a.getAttribute('href').slice(1)); if(el){ el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2400); } });
 
 /* ---------- boot ---------- */
 $('#statusLine').innerHTML=`<span>Built ${fmtDate(A.built_at)}</span>${A.live_url?`<span class="live">● ${link(A.live_url,'Live, auto-updating version')}</span>`:''}${A.repo_url?`<span>${link(A.repo_url,'Pipeline source')}</span>`:''}<span>${S.length} sources · ${PROJECTS.length} joint projects · ${PEOPLE.length} bridge people · ${CHANNELS.length} channels · ${PN.length} peace approaches${BST.length?` · ${BST.length} bridges across divides`:''}</span>`;
+$('#mLadder').innerHTML=Object.entries(EV).map(([k,e])=>`<li><span class="ev-k" style="color:${e.hex}">${k}</span> ${esc(e.name)}: ${esc(e.desc)}</li>`).join('');
+{const bc={};CHANNELS.forEach(c=>{const k=(c.balance||{}).kind||'none';bc[k]=(bc[k]||0)+1;});const bi=CHANNELS.filter(c=>c.dyad!==MULTI).length;
+ $('#mBalance').textContent=`Now: ${bc.both||0} of ${bi} bilateral channels cite both sides; ${bc.one||0} cite one side only; ${bc.third||0} cite third parties only; ${bc.none||0} have no source yet. ${bc.multi||0} multilateral channels.`;}
+if(A.repo_url){const iss=A.repo_url+'/issues/new?labels=correction&title='+encodeURIComponent('Correction: ');$('#mIssue').href=iss;$('#footCorr').href=iss;$('#footSrc').href=A.repo_url;$('#footLic').href=A.repo_url+'/blob/main/LICENSE-DATA';}
+document.addEventListener('click',e=>{const p=e.target.closest('header.top .lede,#sec-web .sec-head p,#sec-ch .sec-head p');if(p&&!e.target.closest('a'))p.classList.toggle('open');});
 $('#footBuild').textContent=`Snapshot built ${A.built_at||'—'}.`;
 renderChips(); renderCat(); renderDyad(); select(selected); renderBridges(); renderPulse(); renderHealth(); setYear(NOW_YEAR,true);
 renderLensChips(); renderLab(); renderDivides(); if(typeof renderDeck==='function') renderDeck();
