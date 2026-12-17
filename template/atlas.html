@@ -84,6 +84,8 @@ dl.kv dd{margin:2px 0 0}
 
 /* floating evidence card */
 [hidden]{display:none!important}
+#card.beside{background:rgba(22,33,58,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(159,230,214,.45)}
+#lead{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:49}
 #card{position:fixed;z-index:50;max-width:min(360px,calc(100vw - 24px));background:var(--panel-2);border:1px solid var(--muted);border-radius:6px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:grid;gap:8px;font-size:14px}
 #card h4{margin:0;font-family:var(--f-display);font-size:17px;line-height:1.2;padding-right:22px}
 #card p{margin:0}
@@ -465,6 +467,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <span id="footBuild"></span>
   </footer>
 </div>
+<svg id="lead" hidden aria-hidden="true"><line id="leadLine" stroke="rgba(159,230,214,.45)" stroke-width="1" stroke-dasharray="3 4"/><circle id="leadDot" r="3" fill="none" stroke="rgba(159,230,214,.45)"/></svg>
 <div id="card" hidden role="dialog" aria-live="polite"></div>
 
 <script>
@@ -508,12 +511,24 @@ const card=$('#card'); let hideT=null, pinned=false;
 function placeCard(x,y){ const r=card.getBoundingClientRect(); let L=x+16,T=y+16;
   if(L+r.width>innerWidth-8) L=x-r.width-16; if(L<8) L=8; if(T+r.height>innerHeight-8) T=Math.max(8,y-r.height-16);
   card.style.left=L+'px'; card.style.top=T+'px'; }
+/* Beside a 3D canvas: the card sits outside the structure (right, else left, else below) and a faint leader joins it to the node. */
+let lead=null; const leadSvg=$('#lead'), leadLine=$('#leadLine'), leadDot=$('#leadDot');
+function placeBeside(cv,x,y){ const cr=cv.getBoundingClientRect(), r=card.getBoundingClientRect(); let L,T;
+  if(cr.right+r.width+16<innerWidth) L=cr.right+12; else if(cr.left-r.width-16>0) L=cr.left-r.width-12; else L=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2));
+  T=(L===cr.right+12||L===cr.left-r.width-12)?clamp(y-r.height/2,8,innerHeight-r.height-8):Math.min(cr.bottom+10,innerHeight-r.height-8);
+  card.style.left=L+'px'; card.style.top=T+'px'; }
+function drawLead(x,y){ if(!lead||card.hidden) return; const r=card.getBoundingClientRect();
+  const ex=x<r.left?r.left:x>r.right?r.right:x, ey=y<r.top?r.top:y>r.bottom?r.bottom:y;
+  leadSvg.hidden=false; leadLine.setAttribute('x1',x);leadLine.setAttribute('y1',y);leadLine.setAttribute('x2',ex);leadLine.setAttribute('y2',ey);leadDot.setAttribute('cx',x);leadDot.setAttribute('cy',y); }
+function clearLead(){ lead=null; leadSvg.hidden=true; }
 let pinY=0;
-function showCard(html,x,y,pin){ clearTimeout(hideT); pinned=!!pin; pinY=scrollY;
-  card.innerHTML=html+(pin?'<button class="x" aria-label="Close evidence card">×</button>':''); card.hidden=false; placeCard(x,y);
+function showCard(html,x,y,pin,anchor){ clearTimeout(hideT); pinned=!!pin; pinY=scrollY;
+  card.innerHTML=html+(pin?'<button class="x" aria-label="Close evidence card">×</button>':''); card.hidden=false;
+  card.classList.toggle('beside',!!anchor);
+  if(anchor){ lead=anchor; placeBeside(anchor.canvas,x,y); drawLead(x,y); } else { clearLead(); placeCard(x,y); }
   const b=card.querySelector('.x'); if(b) b.onclick=hideCard; }
-function hideCard(){ pinned=false; card.hidden=true; }
-function softHide(){ if(pinned) return; clearTimeout(hideT); hideT=setTimeout(()=>{ if(!pinned) card.hidden=true; },300); }
+function hideCard(){ pinned=false; card.hidden=true; clearLead(); }
+function softHide(){ if(pinned) return; clearTimeout(hideT); hideT=setTimeout(()=>{ if(!pinned){ card.hidden=true; clearLead(); } },300); }
 card.addEventListener('pointerenter',()=>clearTimeout(hideT));
 card.addEventListener('pointerleave',softHide);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') hideCard(); });
@@ -546,8 +561,8 @@ class Orbit{
     c.addEventListener('pointerdown',e=>{this.drag=true;this.moved=0;this.lx=e.clientX;this.ly=e.clientY;c.setPointerCapture(e.pointerId);c.classList.add('dragging');});
     c.addEventListener('pointermove',e=>{ if(this.drag){const dx=e.clientX-this.lx,dy=e.clientY-this.ly;this.moved+=Math.abs(dx)+Math.abs(dy);this.yaw+=dx*.008;if(e.pointerType==='mouse')this.pitch=clamp(this.pitch+dy*.006,-1.1,1.3);this.lx=e.clientX;this.ly=e.clientY;}
       else if(e.pointerType==='mouse'){const it=this.hit(e);this.hover=it?it.key:null;c.style.cursor=it?'pointer':'grab';
-        if(it&&!pinned){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,false);} else if(!it) softHide();}});
-    c.addEventListener('pointerup',e=>{this.drag=false;c.classList.remove('dragging');if(this.moved<6){const it=this.hit(e);if(it){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,true);this.onPick&&this.onPick(it);}else hideCard();}});
+        if(it&&!pinned){ if(!(lead&&lead.key===it.key&&!card.hidden)){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,false,{canvas:c,key:it.key,orbit:this});} } else if(!it) softHide();}});
+    c.addEventListener('pointerup',e=>{this.drag=false;c.classList.remove('dragging');if(this.moved<6){const it=this.hit(e);if(it){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,true,{canvas:c,key:it.key,orbit:this});this.onPick&&this.onPick(it);}else hideCard();}});
     c.addEventListener('pointerleave',()=>{this.hover=null;softHide();});
     new ResizeObserver(()=>this.resize()).observe(c);
     new IntersectionObserver(es=>{this.visible=es[0].isIntersecting;}).observe(c);
@@ -557,7 +572,8 @@ class Orbit{
   get fit(){return Math.min(this.W*1.1,this.H)*this.k*this.zoom;}
   proj(p){const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw);const x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;const cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);const y=p.y*cp-z*sp,z2=p.y*sp+z*cp;const s=this.fit/(this.dist-z2);return {x:this.W/2+x*s,y:this.H/2-y*s+this.y0,z:z2,sc:s/(this.fit/this.dist)};}
   hit(e){const r=this.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=22;for(const it of this.items){const d=Math.hypot(it.x-x,it.y-y);if(d<bd){bd=d;best=it;}}return best;}
-  frame(){ if(!this.visible||!this.W) return; if(this.spin&&!this.drag) this.yaw+=.0022; this.ctx.clearRect(0,0,this.W,this.H); this.items=[]; this.stars(); this.draw(this); }
+  frame(){ if(!this.visible||!this.W) return; if(this.spin&&!this.drag) this.yaw+=.0007; this.ctx.clearRect(0,0,this.W,this.H); this.items=[]; this.stars(); this.draw(this);
+    if(lead&&lead.orbit===this&&!card.hidden){ const it=this.items.find(i=>i.key===lead.key); if(it){ const r=this.canvas.getBoundingClientRect(); drawLead(r.left+it.x,r.top+it.y); } } }
   stars(){const c=this.ctx;for(let i=0;i<110;i++){c.fillStyle=`rgba(200,215,255,${.08+hash('a'+i)*.18})`;c.fillRect(hash('x'+i)*this.W,hash('y'+i)*this.H,1.2,1.2);}}
   line(a,b,col,w){const c=this.ctx;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
   controls(box){ const mk=(t,f,lab)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;if(lab)b.setAttribute('aria-label',lab);b.onclick=f;box.appendChild(b);return b;};
@@ -866,7 +882,7 @@ function guide(o,al){ const c=o.ctx; c.save(); c.globalAlpha=al; c.font='500 10p
   c.restore(); }
 const peace=new Orbit($("#peace"),{yaw:.5,pitch:.28,k:1.5,y0:0,draw(o){
   const c=o.ctx,now=performance.now(),g=stepMorph(now),bk=breathK(now);
-  if(LAB.breath&&!o.drag) o.yaw+=o.spin?-.0013:.0009; // slower, steadier turn while breathing
+  if(LAB.breath&&!o.drag) o.yaw+=o.spin?-.0005:.0003; // slower, steadier turn while breathing
   domeGrid(o);
   if(g>.02) guide(o,g);
   const P=new Map(); PN.forEach(n=>{const p=n.cur;P.set(n.id,{n,...o.proj({x:p.x*bk,y:p.y*bk,z:p.z*bk})});});
