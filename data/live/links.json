@@ -2,7 +2,7 @@
  "name": "links",
  "title": "Evidence link health",
  "source_url": "https://archive.org/help/wayback_api.php",
- "collected_at": "2026-12-09T20:57:42+00:00",
+ "collected_at": "2026-12-17T03:54:42+00:00",
  "payload": {
   "status": {
    "http://council.gov.ru/events/news/130890/": {
@@ -266,7 +266,7 @@
     "dead_streak": 0
    },
    "https://celestrak.org": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -291,9 +291,9 @@
     "dead_streak": 0
    },
    "https://combinedmaritimeforces.com/2016/05/01/combined-maritime-forces-in-bahrain-lead-the-shade-counter-piracy-conference/": {
-    "state": "dead",
-    "code": 410,
-    "dead_streak": 1
+    "state": "ok",
+    "code": null,
+    "dead_streak": 0
    },
    "https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en": {
     "state": "unverifiable",
@@ -606,7 +606,7 @@
     "dead_streak": 0
    },
    "https://esa.int/Enabling_Support/Operations/ESA_ground_stations_support_Chandrayaan-3_Moon_mission": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -636,8 +636,8 @@
     "dead_streak": 0
    },
    "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en": {
-    "state": "unverifiable",
-    "code": 429,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en": {
@@ -667,7 +667,7 @@
    },
    "https://futurium.ec.europa.eu/en/node/5315": {
     "state": "unverifiable",
-    "code": 403,
+    "code": 429,
     "dead_streak": 0
    },
    "https://gardnermuseum.emuseum.com/people/1281/okakura-kakuzo": {
@@ -741,8 +741,8 @@
     "dead_streak": 0
    },
    "https://home-affairs.ec.europa.eu/policies/international-affairs/engagement-partner-countries/russia_en": {
-    "state": "unverifiable",
-    "code": 429,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://home.cern/": {
@@ -766,7 +766,7 @@
     "dead_streak": 0
    },
    "https://iawn.net/": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -821,8 +821,8 @@
     "dead_streak": 0
    },
    "https://journal.juilliard.edu/journal/van-cliburn-1934-2013": {
-    "state": "unverifiable",
-    "code": 403,
+    "state": "error",
+    "code": 522,
     "dead_streak": 0
    },
    "https://kokkai.ndl.go.jp": {
@@ -836,7 +836,7 @@
     "dead_streak": 0
    },
    "https://lemelson.mit.edu/resources/vladimir-zworykin": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1111,7 +1111,7 @@
     "dead_streak": 0
    },
    "https://relstud-hist.spbu.ru/en/articles/alekseev-vasily": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1236,8 +1236,8 @@
     "dead_streak": 0
    },
    "https://unikorea.go.kr/web/eng_unikorea/bbs/bbs_0000000000000034/54268": {
-    "state": "unverifiable",
-    "code": 403,
+    "state": "unreachable",
+    "code": null,
     "dead_streak": 0
    },
    "https://usbelleii.bnl.gov/": {
@@ -1381,7 +1381,7 @@
     "dead_streak": 0
    },
    "https://www.caea.gov.cn/n6760338/n6760342/c10768957/content.html": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1423,7 +1423,7 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 5
+    "dead_streak": 6
    },
    "https://www.civilnet.am/en/news/691652/": {
     "state": "ok",
@@ -1441,12 +1441,12 @@
     "dead_streak": 0
    },
    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6812150/content.html": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
    "https://www.cnsa.gov.cn/english/n6465668/n6465670/c6811967/content.html": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1561,13 +1561,13 @@
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/russia/european-union-and-russian-federation_en": {
-    "state": "unverifiable",
-    "code": 429,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/sites/default/files/2025/documents/250723_EU-Japan-2025-07_FINAL_0.pdf": {
-    "state": "unverifiable",
-    "code": 429,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/sites/default/files/documents/2024/EU-Japan%20Security%20and%20Defence%20Partnership.pdf": {
@@ -1926,7 +1926,7 @@
     "dead_streak": 0
    },
    "https://www.jcs.mil.kr": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1981,7 +1981,7 @@
     "dead_streak": 0
    },
    "https://www.levada.ru/en/": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1991,8 +1991,8 @@
     "dead_streak": 0
    },
    "https://www.mea.gov.in": {
-    "state": "unverifiable",
-    "code": 403,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk09/202608/t20260813_1163971.html": {
@@ -2336,7 +2336,7 @@
     "dead_streak": 0
    },
    "https://www.orientalstudies.ru/eng/images/pdf/a_popova_2014.pdf": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -2346,8 +2346,8 @@
     "dead_streak": 0
    },
    "https://www.peaceagreements.org/agreements/2097/": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 503,
     "dead_streak": 0
    },
    "https://www.peaceparks.org/": {
@@ -2596,7 +2596,7 @@
     "dead_streak": 0
    },
    "https://www.unddr.org/": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -2723,7 +2723,7 @@
    "https://www.worldjournal.com/wj/story/121220/8884050": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 8
+    "dead_streak": 9
    },
    "https://www.wto.org": {
     "state": "ok",
@@ -2747,11 +2747,11 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": "https://web.archive.org/web/20250823125427/https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html"
   },
   "counts": {
-   "ok": 448,
-   "unverifiable": 80,
-   "error": 9,
-   "dead": 3,
-   "unreachable": 7
+   "ok": 441,
+   "unverifiable": 73,
+   "error": 11,
+   "unreachable": 20,
+   "dead": 2
   },
   "checked": 547
  }

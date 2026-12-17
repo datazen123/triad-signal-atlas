@@ -1,17 +1,17 @@
 {
- "last_run": "2026-12-16T17:10:53+00:00",
+ "last_run": "2026-12-17T03:54:42+00:00",
  "collectors": {
   "openalex": {
    "title": "Research co-authorship (OpenAlex)",
    "every_days": 7,
    "source_url": "https://openalex.org",
-   "last_attempt": "2026-12-09T20:52:06+00:00",
-   "seconds": 3.1,
+   "last_attempt": "2026-12-17T03:26:56+00:00",
+   "seconds": 5.4,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-09T20:52:09+00:00",
+   "last_success": "2026-12-17T03:27:01+00:00",
    "stale": false
   },
   "nobel": {
@@ -70,12 +70,12 @@
    "title": "Satellites in orbit (CelesTrak SATCAT)",
    "every_days": 7,
    "source_url": "https://celestrak.org/satcat/search.php",
-   "last_attempt": "2026-12-09T20:52:09+00:00",
+   "last_attempt": "2026-12-17T03:27:01+00:00",
    "seconds": 1.5,
-   "status": "ok",
-   "error": null,
-   "trace": null,
-   "consecutive_failures": 0,
+   "status": "fail",
+   "error": "RuntimeError: all variants failed -> pub-csv: network: timed out <https://celestrak.org/pub/satcat.csv> | query-csv: network: timed out <https://celestrak.org/satcat/records.php?GROUP=active&FORMAT=csv>",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/triad-signal-atlas/triad-signal-atlas/pipeline/doctor.py\", line 53, in run_one\n    payload = mod.collect(prev)\n              ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/triad-signal-atlas/triad-signal-atlas/pipeline/collectors/celestrak_satcat.py\", line 31, in collect\n    _, raw = try_variants([\n             ^^^^^^^^^^^^^^\n  File \"/home/runner/work/triad-signal-atlas/triad-signal-atlas/pipeline/common.py\", line 145, in try_variants\n    raise RuntimeError(\"all variants failed -> \" + \" | \".join(errors))\nRuntimeError: all variants failed -> pub-csv: network: timed out <https://celestrak.org/pub/satcat.csv> | query-csv: network: timed out <https://celestrak.org/satcat/records.php?GROUP=active&FORMAT=csv>\n",
+   "consecutive_failures": 1,
    "last_success": "2026-12-09T20:52:11+00:00",
    "stale": false
   },
@@ -96,13 +96,13 @@
    "title": "Evidence link health",
    "every_days": 7,
    "source_url": "https://archive.org/help/wayback_api.php",
-   "last_attempt": "2026-12-09T20:52:11+00:00",
-   "seconds": 331.1,
+   "last_attempt": "2026-12-17T03:48:07+00:00",
+   "seconds": 394.9,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-09T20:57:42+00:00",
+   "last_success": "2026-12-17T03:54:42+00:00",
    "stale": false
   }
  },
