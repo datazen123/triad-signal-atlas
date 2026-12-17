@@ -383,3 +383,29 @@ class PeaceLabDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CopyStyleTests(unittest.TestCase):
+    """loop/STYLE.md hard limits R1 and R2, enforced on the template."""
+    TEMPLATE = (PIPE.parent / "template" / "atlas.html").read_text(encoding="utf-8")
+
+    def test_no_paragraph_over_200_chars(self):
+        import re
+        long = []
+        for m in re.finditer(r"<p(?: class=\"[^\"]*\")?>(.*?)</p>", self.TEMPLATE, re.S):
+            if "${" in m.group(1):
+                continue
+            text = re.sub("<[^>]+>", "", m.group(1)).strip()
+            if len(text) > 200:
+                long.append(text[:80])
+        self.assertEqual(long, [], "paragraphs over 200 chars (STYLE R1)")
+
+    def test_every_sec_head_lead_has_howto_or_is_short(self):
+        import re
+        heads = re.findall(r'<div class="sec-head">(.*?)</div>', self.TEMPLATE, re.S)
+        self.assertGreater(len(heads), 5)
+        for h in heads:
+            lead = re.sub("<[^>]+>", "", (re.search(r"<p>(.*?)</p>", h, re.S) or [None, ""])[1]).strip()
+            if len(lead) > 120:
+                self.assertIn('class="howto"', h, f"lead without howto strip (STYLE R2): {lead[:60]}")
+

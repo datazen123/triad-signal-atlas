@@ -48,6 +48,13 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
 2. Integration with Record Field, Agora, News Engine and Left Behind Ledger: see the owner's launch answers before starting.
 3. Optional: SMTP and `CONTACT_EMAIL` secrets; move Actions off Node 20; a light theme.
 
+## Copy loop (self-improving, human in the loop)
+- `loop/STYLE.md` is the rulebook (R1 ≤200 chars per paragraph, R2 howto glyph strip, D1–D6 diagrams). Tests enforce R1/R2.
+- Readers tap 👍/👎 on any panel → prefilled GitHub issue labelled `review`. `loop/digest.py` (daily, no AI) groups them into `loop/reviews.json` + `loop/DIGEST.md`; 3+ reports = `ripe`.
+- Weekly revise pass follows `loop/REVISE.md`: rewrites ripe panels, opens ONE PR, never merges. Owner merges or logs the rejection in `loop/rejected.md`. Merged rewrites go to `loop/examples.json` so the next pass imitates them.
+- Layout experiment L1 (swipe panels vs long scroll) is logged in STYLE.md; reviews carry a `layout: better|worse` vote.
+- The page is a panel deck: `#panels > section`, one shown at a time; `goTo(id)` switches; swipe, ← →, tabs and `#hash` all work.
+
 ## Conventions
 - After editing the template or data, run `python pipeline/build.py`, then syntax-check the embedded script before committing:
 

@@ -22,10 +22,32 @@ html,body{background:var(--void);color:var(--ink)}
 body{margin:0;font-family:var(--f-body);font-size:15px;line-height:1.55;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-block:0 max(64px,env(safe-area-inset-bottom))}
 a{color:var(--all)}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--all);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
-header.top{padding-top:36px;display:grid;gap:14px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.howto{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0!important;font-family:var(--f-mono);font-size:12px;color:var(--mint,#9fe6d6)}
+.howto span{white-space:nowrap}
+.panels{position:relative;overflow:hidden}
+.panels>section{display:none;animation:none}
+.panels>section.on{display:block;animation:slide .28s ease-out}
+.panels>section.on.back{animation:slideb .28s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideb{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panels>section.on,.panels>section.on.back{animation:none}}
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--void);padding:8px 0 8px;display:grid;gap:6px;box-shadow:0 10px 14px -10px #000}
+.panels>section{scroll-margin-top:110px}
+.tabbar .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tabbar .row::-webkit-scrollbar{display:none}
+.tabbar a{flex:none;font-family:var(--f-mono);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;background:var(--panel)}
+.tabbar a.on{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--mint,#9fe6d6);width:16px;border-radius:3px}
+.review{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+.review a,.review button{font:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.review a:hover,.review button:hover{color:var(--ink);border-color:var(--muted)}
+.review .thanks{color:var(--mint,#9fe6d6)}
+header.top{padding-top:22px;display:grid;gap:8px}
+.about summary{cursor:pointer;font-family:var(--f-mono);font-size:12px;color:var(--faint);list-style:none}.about summary::before{content:'▸ '}.about[open] summary::before{content:'▾ '}.about .status-line{margin-top:8px}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4.5vw,40px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
 h1.name{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 48%,#9fe6d6 72%,#b6a7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{max-width:70ch;margin:0;font-size:16px}
 .status-line{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--f-mono);font-size:12px;color:var(--muted);align-items:center}
@@ -321,19 +343,21 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">Open-source watch board · the world's leaders and powers · starting with the US, China and Russia</div>
+    <div class="eyebrow">Data before opinion</div>
     <h1 class="name">__ATLAS_NAME__</h1>
-    <p class="lede">Primary evidence on how the world's leaders and powers actually relate, starting with the US, China and Russia and the EU, India, Japan and the UK: the channels they keep open, the projects they build together, the people who carry ideas between them, and live data that refreshes itself. Every claim links to its source. Hover or tap anything to see the evidence.</p>
-    <div class="status-line" id="statusLine"></div>
-    <nav class="jump" aria-label="Sections">
-      <a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-cat">Catalog</a><a href="#sec-health">Data health</a>
-    </nav>
+    <p class="lede">How the world's powers actually relate, from primary evidence. Every claim links to its source.</p>
+    <details class="about"><summary>About this build</summary><div class="status-line" id="statusLine"></div></details>
   </header>
+  <nav class="tabbar" aria-label="Sections">
+    <div class="row" id="tabs"><a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-cat">Catalog</a><a href="#sec-health">Data health</a></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </nav>
+  <div class="panels" id="panels">
 
   <section id="sec-peace" aria-labelledby="h-peace">
     <div class="sec-head">
       <h2 id="h-peace">Peace Lab</h2>
-      <p>Every approach we could find to fostering, cultivating, sustaining and developing peace, as one shape you can turn, reshape and play with. Each point is an approach, coloured by domain; hollow points still need their source checked. Pick a lens to reshape the field, tap a point to play its mini-prototype, collide two ideas, compose an MVP, or sit with a question. Nothing leaves your browser.</p>
+      <p>75 ways people have built peace, as one shape you can turn and reshape. Each point is one approach; its colour is its field.</p><p class="howto"><span>✥ drag to turn</span><span>◐ lens reshapes</span><span>● tap to play</span><span>⇄ collide ideas</span><span>🔒 stays in your browser</span></p>
     </div>
     <div class="lab-tools" id="lensChips" role="group" aria-label="Lenses and actions"></div>
     <p class="lens-hint" id="lensHint"></p>
@@ -360,7 +384,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-sky" aria-labelledby="h-sky">
     <div class="sec-head">
       <h2 id="h-sky">The source constellation</h2>
-      <p>Seven pillars stand in a ring, one for each power (US, UK, EU, Russia, India, China, Japan), and each level is a topic. A star sits closer to the powers its source covers, so sources that cover everyone gather near the middle. Brighter stars are harder evidence. Drag sideways to rotate. Hover a star for its evidence card, or tap to pin it.</p>
+      <p>Seven pillars, one per power. Each level is a topic. A star sits near the powers it covers; brighter means harder evidence.</p><p class="howto"><span>✥ drag to turn</span><span>✦ hover for evidence</span><span>⊕ tap to pin</span></p>
     </div>
     <div class="chips" id="topicChips" role="group" aria-label="Filter by topic"></div>
     <div class="legend" id="evLegend" aria-label="Evidence classes"></div>
@@ -376,7 +400,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-ch" aria-labelledby="h-ch">
     <div class="sec-head">
       <h2 id="h-ch">Where the channels stand</h2>
-      <p>Working channels between each pair of the seven powers, and the multilateral bodies where they still sit together. Each line in the ring is a pair, thicker with more channels and coloured by their most common status; tap a line or a tab. Hover a row for its evidence card, or tap to open it in place. Rows marked "unconfirmed" are not yet backed by a primary page we could open, so treat them as leads.</p>
+      <p>Who still talks to whom. Each line is a pair of powers: thicker means more channels, colour is their usual status.</p><p class="howto"><span>— tap a line</span><span>✦ hover a row</span><span>▾ tap to open</span><span>⚑ unconfirmed = lead only</span></p>
     </div>
     <div class="dyads">
       <svg class="tri" id="tri" viewBox="-70 0 560 392" role="img" aria-label="Ring of the seven powers; each line is a pair with working channels, coloured by their most common status"></svg>
@@ -390,7 +414,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-web" aria-labelledby="h-web">
     <div class="sec-head">
       <h2 id="h-web">The powers web</h2>
-      <p>Seven powers around one ring. Joint projects float above the ring and rise higher the more powers take part, so projects shared by all seven sit at the top. The arcs below the ring are people who lived or worked across borders. Lines across the ring are co-authored research papers. Scrub the years or press Play to watch cooperation build and fade.</p>
+      <p>Above the ring: joint projects, higher when more powers join. Below: people who crossed borders. Across: co-authored papers.</p><p class="howto"><span>▶ play the years</span><span>◁▷ scrub</span><span>● tap a node</span></p>
     </div>
     <div class="timebar">
       <button class="btn" id="play" aria-pressed="false">▶ Play</button>
@@ -412,7 +436,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-bridges" aria-labelledby="h-br">
     <div class="sec-head">
       <h2 id="h-br">Bridges: people between powers</h2>
-      <p>The Bridge Index counts evidence of people carrying knowledge, care and trust across borders. Choose a measure, then tap a cell to see who is behind the number. Rows are where people came from and columns are where they worked.</p>
+      <p>People who carried knowledge and trust across borders. Rows: where they came from. Columns: where they worked.</p><p class="howto"><span>◫ pick a measure</span><span>▦ tap a cell</span><span>👤 see who</span></p>
     </div>
     <div class="index-strip" id="indexStrip"></div>
     <div class="chips" id="metricTabs" role="tablist" aria-label="Measure"></div>
@@ -435,7 +459,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-pulse" aria-labelledby="h-pulse">
     <div class="sec-head">
       <h2 id="h-pulse">Live pulse</h2>
-      <p>Numbers refreshed automatically from primary datasets by the update pipeline. Each card shows when it was last collected. If a source fails, the last good numbers stay up with their date.</p>
+      <p>Live numbers from primary datasets. If a source fails, the last good numbers stay up with their date.</p><p class="howto"><span>↻ refreshes itself</span><span>📅 date on every card</span><span>↗ tap a source</span></p>
     </div>
     <div class="pulse" id="pulse"></div>
   </section>
@@ -458,15 +482,16 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   </section>
 
   <section id="sec-health" aria-labelledby="h-health">
-    <div class="sec-head"><h2 id="h-health">Data health</h2><p>The update pipeline runs on a schedule with no AI involved. It retries, switches to backup endpoints, keeps last-good data, and swaps dead links for archived copies. When something stays broken, it opens a GitHub issue that emails the owner. It closes the issue again once the problem clears.</p></div>
+    <div class="sec-head"><h2 id="h-health">Data health</h2><p>Data refreshes daily with no AI in the loop.</p><p class="howto"><span>↻ retries</span><span>⇆ backup endpoints</span><span>🗄 keeps last good</span><span>🕸 archives dead links</span><span>✉ emails if stuck</span></p></div>
     <div id="health"></div>
   </section>
 
+  </div>
   <footer>
     <span>Method: triangulate. Compare each side's readout of the same meeting, compare what trading partners report about each other, and check claims against physical traces.</span>
     <span>"Bridges" covers documented, sourced contributions only. Inclusion records a specific cross-border act. It is not an endorsement of a person's wider record; caveats are on each card. Birthplaces follow the source, and the card notes when a place is now in another country.</span>
     <span id="footBuild"></span>
-    <details class="updates"><summary>NEW as of 2026-12-17 06:40 UTC</summary><ul><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
+    <details class="updates"><summary>NEW as of 2026-12-17 08:30 UTC</summary><ul><li>👆 Sections are now swipeable panels with tabs (← → keys too)</li><li>✂ Every lead cut under 200 characters, with a glyph how-to strip</li><li>👍👎 One-tap review on every panel feeds the copy loop</li><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
   </footer>
 </div>
 <svg id="lead" hidden aria-hidden="true"><line id="leadLine" stroke="rgba(159,230,214,.45)" stroke-width="1" stroke-dasharray="3 4"/><circle id="leadDot" r="3" fill="none" stroke="rgba(159,230,214,.45)"/></svg>
@@ -785,7 +810,7 @@ $('#cadence').innerHTML=[['DAILY','Taiwan MND counts, IMF PortWatch, NASA FIRMS,
 function renderCat(){ const rows=S.filter(matches).sort((a,b)=>'ABCDEF'.indexOf(a.ev)-'ABCDEF'.indexOf(b.ev));
   $('#countLine').textContent=`${rows.length} of ${S.length} sources`;
   $('#cat').innerHTML=rows.map(s=>`<div class="row"><div class="nm"><a href="${esc(healed[s.url]||s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${healed[s.url]?'<span class="arch">archived copy</span>':''}<span class="pub">${esc(s.pub)}</span></div><div class="w">${esc(s.watch)}<div class="cv">${esc(s.cav)}</div></div><div class="sidecol"><span class="ev" style="background:${EV[s.ev].hex}">${s.ev} · ${EV[s.ev].name}</span>${covHTML(s.cov)}<span class="pub">${esc(s.cad)}</span><button class="locate" data-id="${s.id}">Show in sky</button></div></div>`).join('')||'<p style="color:var(--muted);padding:16px 0">No sources match that search. Try a broader word.</p>';
-  $('#cat').querySelectorAll('.locate').forEach(b=>b.onclick=()=>{select(b.dataset.id);$('#sec-sky').scrollIntoView({behavior:reduce?'auto':'smooth'});}); }
+  $('#cat').querySelectorAll('.locate').forEach(b=>b.onclick=()=>{select(b.dataset.id);goTo('sec-sky');}); }
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderCat();});
 
 /* ---------- health ---------- */
@@ -1360,7 +1385,7 @@ PANELS.compose=box=>{ const m=mvpModel(J.tray);
   if(m){ q('#cSave').onclick=()=>{ say(box,'#cSt2',savedMsg(jadd('compose',null,mvpMD(m)))); renderTabsOnly(); }; q('#cCopy').onclick=()=>copyText(mvpMD(m),q('#cSt2')); q('#cClear').onclick=()=>{ J.tray=[]; jsave(); renderLab(); }; } };
 
 PANELS.contemplate=box=>{ const after=LAB.after&&LAB.after.id==='contemplate', cur=LAB.contQ;
-  box.innerHTML=`<div class="pl"><div class="eyebrow">Contemplate</div><h3>Sit with one question</h3><p class="note">Questions drift across the dome behind the shape. Tap the one that catches you: the shape slows and breathes at about 5.5 breaths a minute, with your question on screen. No answers needed until the end.</p>
+  box.innerHTML=`<div class="pl"><div class="eyebrow">Contemplate</div><h3>Sit with one question</h3><p class="note">Questions drift across the dome. Tap one: the shape slows to about 5.5 breaths a minute with your question on screen. Answer only at the end.</p>
     ${cur?`<blockquote class="chosen">${esc(cur)}</blockquote>`:''}
     <div class="row2" id="ctMin" role="group" aria-label="Length">${[3,5,10].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${m===LAB.ctMin}">${m} min</button>`).join('')}</div>
     <div class="row2"><button class="btn" id="ctGo">${LAB.breath?'Stop':cur?'Begin with this question':'Begin with a question for me'}</button><button class="btn" id="ctNext">Another question</button></div>
@@ -1423,7 +1448,7 @@ function renderDeck(){ if(!DECK.length) return; const d=DECK[deckI];
   const q=s=>$('#deck').querySelector(s);
   q('#dkPrev').onclick=()=>{deckI=(deckI-1+DECK.length)%DECK.length;renderDeck();}; q('#dkNext').onclick=()=>{deckI=(deckI+1)%DECK.length;renderDeck();};
   q('#dkShuf').onclick=()=>{ let i=deckI; if(DECK.length>1) while(i===deckI) i=Math.floor(Math.random()*DECK.length); deckI=i; renderDeck(); };
-  q('#dkCont').onclick=()=>{ LAB.contQ=d.qs[0]; LAB.tab='contemplate'; renderLab(); $('#sec-peace').scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+  q('#dkCont').onclick=()=>{ LAB.contQ=d.qs[0]; LAB.tab='contemplate'; renderLab(); goTo('sec-peace'); };
   q('#dkSave').onclick=()=>{ const v=q('#dkTxt').value; say($('#deck'),'#dkSt',savedMsg(jadd('deck',null,v.trim()?`${d.title}\n${d.setup}\n\n${v}`:''))); renderTabsOnly(); }; }
 
 /* ---------- Bridges across divides (optional: data/curated/bridges.json; hidden when empty) ---------- */
@@ -1442,7 +1467,39 @@ function renderDivides(){ if(!BST.length) return; $('#sec-divides').hidden=false
     return `<article class="story conf-${esc(b.conf)}" id="story-${esc(b.id)}">${bMeta(b)}<h3>${esc(b.title)}</h3>${b.who?`<p class="who">${esc(b.who)}</p>`:''}<p>${esc(b.what)}</p>${b.why_it_matters?`<p class="muted"><span class="lbl">Why it matters</span>${esc(b.why_it_matters)}</p>`:''}${b.note?`<p class="note">${esc(b.note)}</p>`:''}${fl?`<span class="flag">${fl}</span>`:''}<div class="links">${srcB(b)}</div></article>`;}).join(''); }
 $('#divPairs').addEventListener('click',e=>{ const b=e.target.closest('[data-pair]'); if(b){ divPair=b.dataset.pair; renderDivides(); } });
 card.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#story-"]'); if(!a) return; e.preventDefault(); divPair='all'; renderDivides(); hideCard();
-  const el=document.getElementById(a.getAttribute('href').slice(1)); if(el){ el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2400); } });
+  const el=document.getElementById(a.getAttribute('href').slice(1)); if(el){ const sec=el.closest('.panels>section'); if(sec) goTo(sec.id,true); el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2400); } });
+
+/* ---------- deck: one panel at a time ---------- */
+const deck=$('#panels'), tabs=$('#tabs');
+const panels=()=>[...deck.querySelectorAll(':scope>section')].filter(s=>!s.hidden);
+let cur=null;
+function goTo(id,keepScroll){ const list=panels(); const to=document.getElementById(id); if(!to||to.hidden) return;
+  const from=cur&&document.getElementById(cur); const back=from&&list.indexOf(to)<list.indexOf(from);
+  list.forEach(s=>{s.classList.remove('on','back');});
+  to.classList.add('on'); if(back) to.classList.add('back'); cur=id; hideCard&&hideCard();
+  tabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  const on=tabs.querySelector('a.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});
+  $('#dots').innerHTML=list.map(s=>`<i class="${s.id===id?'on':''}"></i>`).join('');
+  try{history.replaceState(null,'','#'+id);}catch(e){} if(!keepScroll) scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  try{localStorage.setItem('atlas.panel.v1',id);const k='atlas.switches.v1';localStorage.setItem(k,String(1+(+localStorage.getItem(k)||0)));}catch(e){} }
+function step(d){ const list=panels(); const i=list.findIndex(s=>s.id===cur); const n=list[(i+d+list.length)%list.length]; if(n) goTo(n.id); }
+tabs.addEventListener('click',e=>{ const a=e.target.closest('a'); if(!a) return; e.preventDefault(); goTo(a.getAttribute('href').slice(1)); });
+document.addEventListener('keydown',e=>{ if(e.target.matches('input,textarea,select,[contenteditable]')) return; if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+let tx=null,ty=null; const SWIPE=70;
+deck.addEventListener('touchstart',e=>{ if(e.target.closest('canvas,input,.mx-wrap,.cal-scroll,.health-wrap,.tabbar .row')) {tx=null;return;} tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+deck.addEventListener('touchend',e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null; if(Math.abs(dx)>SWIPE&&Math.abs(dx)>Math.abs(dy)*1.6) step(dx<0?1:-1); },{passive:true});
+addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(id&&document.getElementById(id)&&document.getElementById(id).closest('.panels')) goTo(id,true); });
+(function(){ let id=location.hash.slice(1); if(!id||!document.getElementById(id)){ try{id=localStorage.getItem('atlas.panel.v1')||'';}catch(e){} } const first=panels()[0]; goTo((id&&document.getElementById(id)&&document.getElementById(id).closest('.panels'))?(document.getElementById(id).closest('.panels>section').id):first.id,true); requestAnimationFrame(()=>scrollTo(0,0)); })();
+
+/* ---------- review loop: one tap, opens a prefilled issue; counts stay local ---------- */
+const REPO=A.repo_url||'https://github.com/datazen123/triad-signal-atlas';
+function issueUrl(panel,verdict,layout){ const body=`panel: ${panel}\nverdict: ${verdict}\nlayout: ${layout||''}\nrule: \nnote: (what was unclear, or what would make it clearer?)\n\nbuilt: ${A.built_at||''}`;
+  return `${REPO}/issues/new?labels=review&title=${encodeURIComponent(`[review] ${panel}: ${verdict}`)}&body=${encodeURIComponent(body)}`; }
+function mountReviews(){ panels().forEach(s=>{ if(s.querySelector('.review')) return; const name=(s.querySelector('h2')||{}).textContent||s.id;
+  const el=document.createElement('div'); el.className='review'; el.innerHTML=`<span>Was this panel clear?</span><a target="_blank" rel="noopener" href="${issueUrl(s.id,'clear')}">👍 yes</a><a target="_blank" rel="noopener" href="${issueUrl(s.id,'unclear')}">👎 tell us why</a><span>· swipe layout</span><a target="_blank" rel="noopener" href="${issueUrl(s.id,'layout','better')}">better</a><a target="_blank" rel="noopener" href="${issueUrl(s.id,'layout','worse')}">worse</a>`;
+  el.addEventListener('click',e=>{ if(e.target.tagName==='A'){ try{const k='atlas.reviews.v1';const m=JSON.parse(localStorage.getItem(k)||'{}');m[s.id]=(m[s.id]||0)+1;localStorage.setItem(k,JSON.stringify(m));}catch(x){} const th=document.createElement('span');th.className='thanks';th.textContent='thanks — it opens a short GitHub note';el.appendChild(th);} });
+  s.appendChild(el); }); }
+mountReviews();
 
 /* ---------- boot ---------- */
 $('#statusLine').innerHTML=`<span>Built ${fmtDate(A.built_at)}</span>${A.live_url?`<span class="live">● ${link(A.live_url,'Live, auto-updating version')}</span>`:''}${A.repo_url?`<span>${link(A.repo_url,'Pipeline source')}</span>`:''}<span>${S.length} sources · ${PROJECTS.length} joint projects · ${PEOPLE.length} bridge people · ${CHANNELS.length} channels · ${PN.length} peace approaches${BST.length?` · ${BST.length} bridges across divides`:''}</span>`;

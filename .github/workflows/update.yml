@@ -47,6 +47,11 @@ jobs:
         env:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
 
+      - name: Review digest (no AI)
+        run: python loop/digest.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build page
         run: python pipeline/build.py
 
@@ -54,7 +59,7 @@ jobs:
         run: |
           git config user.name "atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data site
+          git add data site loop/reviews.json loop/DIGEST.md
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "data: automated refresh $(date -u +%F)"
             git pull --rebase --autostash origin main || true
