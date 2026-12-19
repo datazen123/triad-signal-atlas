@@ -17,8 +17,12 @@ Rules learned from owner reviews. The weekly revise pass and every PR review run
 | U11 | Every text on the site is searchable as you type, with previews, from one floating search icon. Zero-result queries are logged locally and can be sent as a `search-gap` issue; synonyms grow in `data/curated/synonyms.json`. | owner, 2026-12-19 |
 | U12 | Updates arrive in the background and never reset the reader's place: new numbers slide in from `data.json`; a code change shows a one-line "reload" pill and waits. | owner, 2026-12-19 |
 | U13 | A live number is an info card: tap it for the list behind it (papers, categories), sortable, with a small map. | owner, 2026-12-19 (co-authored papers, satellites) |
+| U14 | Swipe-to-switch-panel must never fire from a gesture that starts inside anything that scrolls or pans sideways (tables, chip rows, tab bars, maps, canvases, inputs). Guard by ancestor check, require the gesture to be clearly horizontal (|dx| ≥ 2.5·|dy|, ≥ 80 px, < 700 ms), and test it with a synthetic drag inside the table. | owner, 2026-12-19 (business-model board: table + tab row toggled tabs) |
+| U15 | A tab/filter row must fit the viewport at 360 px without horizontal scrolling: icon-over-label tabs in a fixed grid, or wrap. A row that scrolls sideways is a swipe trap. | owner, 2026-12-19 |
+| U16 | A comparison matrix must fit 360 px: abbreviate column headers on phones with a legend underneath, keep marks (✓ ◐ —) only, move annotations to a `.note` shown on wide screens, let the first column wrap. | owner, 2026-12-19 |
 
 ## How to check before merging
 1. Phone (390 px) and desktop (1280 px) screenshots of every 3D view after a tap: no card over the canvas, panel updated.
+1b. Phone (360 px): no element wider than the viewport; a synthetic horizontal drag inside each table, chip row and the tab bar leaves the active panel unchanged (U14–U16).
 2. `python -m unittest discover -s pipeline/tests` passes (R1/R2 copy rules).
 3. Record the change in `CHANGELOG.md` and tag the release.

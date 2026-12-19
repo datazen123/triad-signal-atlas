@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Common Ground · Business model board</title>
+<style>
+:root{--bg:#0b0f14;--s1:#121923;--s2:#1a2431;--tx:#e8eef5;--mut:#8fa1b5;--line:#243040;
+--l:#4f8df7;--c:#9aa7b8;--r:#f26d6d;--mint:#5fd3a8;--gold:#f2c14e;--vio:#b58cf6;--sh:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+.wrap{max-width:860px;margin:0 auto;padding:10px 12px 90px}
+h2{font-size:1.15rem;margin:18px 0 6px}
+h3{font-size:.95rem;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 10px}
+/* Tab bar: always fits the viewport (no horizontal scroll), icon over a short label */
+.tabbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px 0;background:linear-gradient(var(--bg) 85%,transparent)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--s1);color:var(--mut);border-radius:12px;padding:7px 2px;font-size:.66rem;line-height:1;cursor:pointer;min-height:48px}
+.tab b{font-size:1.1rem;font-weight:400}
+.tab.on{background:var(--mint);color:#06211a;border-color:var(--mint);font-weight:600}
+@media(min-width:560px){.tab{flex-direction:row;gap:6px;font-size:.85rem;padding:9px 6px}.tab b{font-size:1rem}}
+/* Feature matrix: fits 360px — short headers + marks only on phones, full labels on wide screens */
+.mx th span,.mx td .note{display:none}
+.mx th abbr{text-decoration:none;border:0}
+.mx td:first-child{white-space:normal;max-width:132px;font-size:.78rem}
+.mx th,.mx td{padding:7px 3px}
+@media(min-width:560px){.mx th span{display:inline}.mx th abbr{display:none}.mx td .note{display:inline;color:var(--mut);font-weight:400}.mx td:first-child{max-width:none;font-size:inherit}.mx th,.mx td{padding:8px 6px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.75rem;color:var(--mut);margin:8px 2px 0}
+@media(min-width:560px){.legend{display:none}}
+section{display:none}section.on{display:block}
+.card{background:var(--s1);border-radius:16px;padding:14px;box-shadow:var(--sh);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:600;margin:2px 4px 2px 0}
+.pL{background:#1d3a6b;color:#bcd3ff}.pC{background:#2b3442;color:#d5dde8}.pR{background:#5a2323;color:#ffc4c4}
+.pM{background:#15423a;color:#aef0d5}.pG{background:#4a3a10;color:#ffe4a1}.pV{background:#3a2a60;color:#dcc9ff}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
+.k{font-size:1.5rem;font-weight:700;line-height:1.1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:8px}
+.kv div{background:var(--s2);border-radius:12px;padding:10px}
+.kv small{color:var(--mut);display:block;font-size:.75rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+.tbl{overflow-x:auto;border-radius:12px;background:var(--s1);box-shadow:var(--sh)}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--s1)}
+th{color:var(--mut);font-weight:600}
+.y{color:var(--mint);font-weight:700}.n{color:#3a4656}.p{color:var(--gold);font-weight:700}
+.svgbox{background:var(--s1);border-radius:16px;padding:8px;box-shadow:var(--sh)}
+svg{width:100%;height:auto;display:block}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-size:.9rem;text-decoration:none}
+.btn.pri{background:var(--mint);color:#06211a;border-color:var(--mint)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.path{border-left:4px solid var(--line);padding-left:12px}
+.path.a{border-color:var(--mint)}.path.b{border-color:var(--gold)}.path.c{border-color:var(--l)}.path.d{border-color:var(--vio)}.path.e{border-color:var(--c)}
+.meter{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--mint)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%}
+details{background:var(--s1);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--mut);font-size:.85rem}
+.src{font-size:.78rem;color:var(--mut)}
+.src a{color:var(--mut)}
+.pick{cursor:pointer;transition:transform .15s}
+.pick:active{transform:scale(.97)}
+.sel{outline:2px solid var(--mint)}
+footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="tabbar" id="tabs">
+  <button class="tab on" data-t="map"><b>🗺</b>Landscape</button>
+  <button class="tab" data-t="show"><b>👁</b>They show</button>
+  <button class="tab" data-t="money"><b>💰</b>Money</button>
+  <button class="tab" data-t="gtm"><b>🧲</b>Go-to-market</button>
+  <button class="tab" data-t="fit"><b>🧩</b>Our fit</button>
+  <button class="tab" data-t="paths"><b>🚀</b>Paths</button>
+</nav>
+
+<!-- ============ LANDSCAPE ============ -->
+<section id="map" class="on">
+  <h2>Six players, two axes</h2>
+  <p class="sub">Tap a dot. ↔ who pays · ↕ what the product is made of.</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 360 300" id="land" aria-label="Landscape map">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#3a4656"/></marker></defs>
+      <line x1="30" y1="150" x2="340" y2="150" stroke="#243040" marker-end="url(#ar)"/>
+      <line x1="180" y1="280" x2="180" y2="20" stroke="#243040" marker-end="url(#ar)"/>
+      <text x="34" y="144" fill="#8fa1b5" font-size="9">readers pay</text>
+      <text x="292" y="144" fill="#8fa1b5" font-size="9">businesses pay</text>
+      <text x="184" y="28" fill="#8fa1b5" font-size="9">ratings / data</text>
+      <text x="184" y="276" fill="#8fa1b5" font-size="9">editorial / story</text>
+      <g class="pick" data-id="gn"><circle cx="110" cy="110" r="16" fill="#4f8df7"/><text x="110" y="136" fill="#e8eef5" font-size="9" text-anchor="middle">Ground News</text></g>
+      <g class="pick" data-id="as"><circle cx="230" cy="175" r="14" fill="#9aa7b8"/><text x="230" y="200" fill="#e8eef5" font-size="9" text-anchor="middle">AllSides</text></g>
+      <g class="pick" data-id="af"><circle cx="300" cy="60" r="14" fill="#f2c14e"/><text x="300" y="86" fill="#e8eef5" font-size="9" text-anchor="middle">Ad Fontes</text></g>
+      <g class="pick" data-id="ng"><circle cx="325" cy="100" r="12" fill="#f26d6d"/><text x="322" y="124" fill="#e8eef5" font-size="9" text-anchor="middle">NewsGuard</text></g>
+      <g class="pick" data-id="tg"><circle cx="70" cy="235" r="14" fill="#b58cf6"/><text x="70" y="260" fill="#e8eef5" font-size="9" text-anchor="middle">Tangle</text></g>
+      <g class="pick" data-id="vt"><circle cx="150" cy="215" r="12" fill="#5fd3a8" opacity=".8"/><text x="150" y="240" fill="#e8eef5" font-size="9" text-anchor="middle">Verity (nonprofit)</text></g>
+      <g class="pick" data-id="cg"><circle cx="205" cy="70" r="15" fill="none" stroke="#5fd3a8" stroke-width="3" stroke-dasharray="4 3"/><text x="205" y="97" fill="#5fd3a8" font-size="9" text-anchor="middle" font-weight="700">Common Ground Atlas?</text></g>
+    </svg>
+  </div>
+  <div class="card" id="landCard">
+    <div class="k">Ground News</div>
+    <div class="sub">Kitchener, Canada · 2018 · siblings Harleen Kaur (ex-NASA) + Sukh Singh · ~18 people</div>
+    <ul>
+      <li>Aggregates 50k+ outlets, tags each story Left / Center / Right</li>
+      <li>Borrows ratings from AllSides, Ad Fontes, MBFC — doesn't rate itself</li>
+      <li>Subscriptions only, no ads · #1 YouTube sponsor in H1 2025 (1,862 integrations)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>One sentence each</h3>
+    <ul>
+      <li><span class="pill pL">Ground News</span> compares <b>coverage</b> of a story across the spectrum</li>
+      <li><span class="pill pC">AllSides</span> rates outlets + writes balanced roundups; sells services to schools and newsrooms</li>
+      <li><span class="pill pG">Ad Fontes</span> rates reliability × bias; sells the data to advertisers and AI</li>
+      <li><span class="pill pR">NewsGuard</span> trust scores; licenses to advertisers and platforms; profitable</li>
+      <li><span class="pill pV">Tangle</span> one story a day, both sides, "my take"; paid newsletter</li>
+      <li><span class="pill pM">Verity</span> facts + spins + controversies; Max Tegmark's nonprofit</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WHAT THEY SHOW ============ -->
+<section id="show">
+  <h2>What each one puts on screen</h2>
+  <p class="sub">✓ core · ◐ partial · — none. Last column is us today.</p>
+  <div class="tbl mx"><table>
+    <thead><tr><th>Shows…</th><th><abbr>GN</abbr><span>Ground</span></th><th><abbr>AS</abbr><span>AllSides</span></th><th><abbr>AF</abbr><span>Ad Fontes</span></th><th><abbr>TG</abbr><span>Tangle</span></th><th><abbr>VT</abbr><span>Verity</span></th><th><abbr>CG</abbr><span>CG Atlas</span></th></tr></thead>
+    <tbody>
+      <tr><td>Left / Center / Right split per story</td><td class="y">✓</td><td class="y">✓</td><td class="p">◐</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr>
+      <tr><td>Blindspots (one side ignores it)</td><td class="y">✓</td><td class="p">◐</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Outlet factuality / reliability</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="p">◐</td><td class="p">◐<span class="note"> class A–F</span></td></tr>
+      <tr><td>Who owns / funds the outlet</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">◐<span class="note"> cat/HQ</span></td></tr>
+      <tr><td>Your own reading-bias dashboard</td><td class="y">✓</td><td class="p">◐<span class="note"> quiz</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Arguments side-by-side (opinion)</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td><td class="y">✓<span class="note"> spins</span></td><td class="n">—</td></tr>
+      <tr><td>Facts separated from spin</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">◐</td><td class="y">✓</td><td class="y">✓<span class="note"> data first</span></td></tr>
+      <tr><td><b>Primary data</b> (trade, papers, treaties…)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓<span class="note"> 8 feeds</span></td></tr>
+      <tr><td>Cooperation evidence, not just conflict</td><td class="n">—</td><td class="p">◐<span class="note"> bridging</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+      <tr><td>World map / geography</td><td class="p">◐<span class="note"> local</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+      <tr><td>Non-US, multi-power view</td><td class="p">◐</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">◐</td><td class="y">✓<span class="note"> 7 powers</span></td></tr>
+      <tr><td>Daily cadence (reason to return)</td><td class="y">✓</td><td class="y">✓</td><td class="p">◐</td><td class="y">✓</td><td class="y">✓</td><td class="n">—<span class="note"> nightly data only</span></td></tr>
+      <tr><td>Peace / solutions layer</td><td class="n">—</td><td class="p">◐</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓<span class="note"> Peace Lab</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="legend"><span>GN Ground News</span><span>AS AllSides</span><span>AF Ad Fontes</span><span>TG Tangle</span><span>VT Verity</span><span>CG Common Ground</span></div>
+  <div class="card">
+    <h3>Read-out</h3>
+    <ul>
+      <li>They all work <b>downstream</b>: a story happens → show how outlets framed it</li>
+      <li>We work <b>upstream</b>: show what the primary record says, before any outlet</li>
+      <li>Nobody else has the bottom 6 rows. Nobody. That is the moat <i>and</i> the problem: no daily hook</li>
+      <li>Their shared habit: compare the <b>same</b> story. Ours: there is no "story" yet — just evidence</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section id="money">
+  <h2>How the money comes in</h2>
+  <p class="sub">Public figures only. Tap a card for its sources.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="pill pL">Ground News</span>
+      <div class="bar"><i style="width:95%;background:var(--l)"></i><i style="width:5%;background:#2b3442"></i></div>
+      <small class="src">■ subscriptions ■ angel investors · no ads</small>
+      <div class="kv">
+        <div><b>$30–100</b><small>per year, 3 tiers</small></div>
+        <div><b>~8M</b><small>site visits / month (Jul 2025)</small></div>
+        <div><b>1,862</b><small>YouTube integrations H1 2025, +202%</small></div>
+        <div><b>18</b><small>staff</small></div>
+      </div>
+      <p class="src">Growth engine = paying creators across the spectrum to read ad copy. Hires "Sponsorships Manager" roles with revenue targets.</p>
+    </div>
+    <div class="card">
+      <span class="pill pC">AllSides</span>
+      <div class="bar"><i style="width:72%;background:var(--c)"></i><i style="width:23%;background:#4a5a6e"></i><i style="width:5%;background:#2b3442"></i></div>
+      <small class="src">■ 72% client services (schools, newsrooms, bias audits, licensing) ■ 23% subs + donations ■ 4% ads (2022)</small>
+      <div class="kv">
+        <div><b>40+</b><small>newsrooms buy Media Bias Audits</small></div>
+        <div><b>CC BY-NC</b><small>ratings free for non-commercial; paid CSV/JSON</small></div>
+        <div><b>$250k</b><small>WeFunder note 2024</small></div>
+        <div><b>not yet</b><small>profitable (COO, 2025)</small></div>
+      </div>
+      <p class="src">Started as a consumer site; survived by selling the <i>rating system</i> to institutions.</p>
+    </div>
+    <div class="card">
+      <span class="pill pG">Ad Fontes Media</span>
+      <div class="bar"><i style="width:80%;background:var(--gold)"></i><i style="width:20%;background:#4a3a10"></i></div>
+      <small class="src">■ B2B data licensing ■ consumer / education subs</small>
+      <div class="kv">
+        <div><b>$6k–72k</b><small>per year, tiered by buyer revenue</small></div>
+        <div><b>API</b><small>ad decisioning, AI training, filtering</small></div>
+        <div><b>$10.7M</b><small>raised total</small></div>
+        <div><b>PBC</b><small>public benefit corp</small></div>
+      </div>
+      <p class="src">The viral chart is the marketing. The product is a data feed advertisers use to pick where to run ads.</p>
+    </div>
+    <div class="card">
+      <span class="pill pR">NewsGuard</span>
+      <div class="bar"><i style="width:90%;background:var(--r)"></i><i style="width:10%;background:#5a2323"></i></div>
+      <small class="src">■ licensing to advertisers, platforms, AI companies ■ browser-extension subs</small>
+      <div class="kv">
+        <div><b>2×</b><small>revenue 2021 vs 2020</small></div>
+        <div><b>profitable</b><small>since 2021</small></div>
+        <div><b>$6M</b><small>raised 2018</small></div>
+      </div>
+      <p class="src">Same shape as Ad Fontes: trust data sold to the people who move ad budgets.</p>
+    </div>
+    <div class="card">
+      <span class="pill pV">Tangle</span>
+      <div class="bar"><i style="width:85%;background:var(--vio)"></i><i style="width:15%;background:#3a2a60"></i></div>
+      <small class="src">■ 85% newsletter subs ■ ads, podcast, merch, 501(c)(3) fiscal sponsor</small>
+      <div class="kv">
+        <div><b>~$4M</b><small>subscription revenue / yr</small></div>
+        <div><b>71k</b><small>paid of ~460k daily readers</small></div>
+        <div><b>16%</b><small>free → paid conversion</small></div>
+        <div><b>1 story</b><small>per day, both sides, "my take"</small></div>
+      </div>
+      <p class="src">One person, one format, seven years. Growth plateaued in 2025–26 but it is profitable.</p>
+    </div>
+    <div class="card">
+      <span class="pill pM">Improve the News / Verity</span>
+      <div class="bar"><i style="width:100%;background:var(--mint)"></i></div>
+      <small class="src">■ donations to a 501(c)(3)</small>
+      <div class="kv">
+        <div><b>$5.9M</b><small>revenue 2023 (Form 990)</small></div>
+        <div><b>$3.7M</b><small>expenses 2023</small></div>
+        <div><b>free</b><small>app, no subs</small></div>
+      </div>
+      <p class="src">A founder with a network can fund a free product by philanthropy. Rare, not repeatable on purpose.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Pattern</h3>
+    <div class="svgbox" style="padding:4px">
+      <svg viewBox="0 0 360 150">
+        <rect x="10" y="20" width="100" height="110" rx="12" fill="#121923" stroke="#243040"/>
+        <text x="60" y="44" fill="#8fa1b5" font-size="9" text-anchor="middle">CONSUMER SUBS</text>
+        <text x="60" y="70" fill="#e8eef5" font-size="10" text-anchor="middle">Ground · Tangle</text>
+        <text x="60" y="92" fill="#8fa1b5" font-size="8" text-anchor="middle">needs daily habit</text>
+        <text x="60" y="106" fill="#8fa1b5" font-size="8" text-anchor="middle">+ big marketing spend</text>
+        <rect x="130" y="20" width="100" height="110" rx="12" fill="#121923" stroke="#243040"/>
+        <text x="180" y="44" fill="#8fa1b5" font-size="9" text-anchor="middle">B2B DATA</text>
+        <text x="180" y="70" fill="#e8eef5" font-size="10" text-anchor="middle">Ad Fontes · NewsGuard</text>
+        <text x="180" y="92" fill="#8fa1b5" font-size="8" text-anchor="middle">few buyers, big checks</text>
+        <text x="180" y="106" fill="#8fa1b5" font-size="8" text-anchor="middle">profitable first</text>
+        <rect x="250" y="20" width="100" height="110" rx="12" fill="#121923" stroke="#243040"/>
+        <text x="300" y="44" fill="#8fa1b5" font-size="9" text-anchor="middle">SERVICES / GRANTS</text>
+        <text x="300" y="70" fill="#e8eef5" font-size="10" text-anchor="middle">AllSides · Verity</text>
+        <text x="300" y="92" fill="#8fa1b5" font-size="8" text-anchor="middle">schools, audits, donors</text>
+        <text x="300" y="106" fill="#8fa1b5" font-size="8" text-anchor="middle">slow but steady</text>
+      </svg>
+    </div>
+    <ul>
+      <li>Ratings data → sold to businesses. Stories → sold to readers. Nobody sells "research platform" to anyone</li>
+      <li>Every consumer player pays for attention: Ground via creators, Tangle via 7 years of daily email</li>
+      <li>The only fast profit on record came from <b>B2B licensing</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GTM ============ -->
+<section id="gtm">
+  <h2>How they got paid: 0 → 1 → funnel</h2>
+  <p class="sub">Tap a name. Labour bars are my estimate from their public accounts; the facts above each bar are theirs.</p>
+  <div class="row" id="gtmPick" style="margin:0 0 10px">
+    <button class="btn pri" data-g="af">Ad Fontes</button>
+    <button class="btn" data-g="ng">NewsGuard</button>
+    <button class="btn" data-g="as">AllSides</button>
+    <button class="btn" data-g="gn">Ground News</button>
+    <button class="btn" data-g="tg">Tangle</button>
+  </div>
+  <div id="gtmCard"></div>
+
+  <div class="card">
+    <h3>The shared pattern</h3>
+    <div class="svgbox" style="padding:4px">
+      <svg viewBox="0 0 360 120">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5fd3a8"/></marker></defs>
+        <rect x="6" y="30" width="80" height="60" rx="10" fill="#121923" stroke="#243040"/>
+        <text x="46" y="55" fill="#e8eef5" font-size="9" text-anchor="middle">free artifact</text>
+        <text x="46" y="70" fill="#8fa1b5" font-size="7.5" text-anchor="middle">chart · extension · email</text>
+        <line x1="86" y1="60" x2="96" y2="60" stroke="#5fd3a8" stroke-width="2" marker-end="url(#a3)"/>
+        <rect x="98" y="30" width="80" height="60" rx="10" fill="#121923" stroke="#243040"/>
+        <text x="138" y="55" fill="#e8eef5" font-size="9" text-anchor="middle">goes viral once</text>
+        <text x="138" y="70" fill="#8fa1b5" font-size="7.5" text-anchor="middle">20k shares · #1 App Store</text>
+        <line x1="178" y1="60" x2="188" y2="60" stroke="#5fd3a8" stroke-width="2" marker-end="url(#a3)"/>
+        <rect x="190" y="30" width="80" height="60" rx="10" fill="#121923" stroke="#243040"/>
+        <text x="230" y="55" fill="#e8eef5" font-size="9" text-anchor="middle">inbound asks</text>
+        <text x="230" y="70" fill="#8fa1b5" font-size="7.5" text-anchor="middle">LinkedIn · email · 20% survey</text>
+        <line x1="270" y1="60" x2="280" y2="60" stroke="#5fd3a8" stroke-width="2" marker-end="url(#a3)"/>
+        <rect x="282" y="30" width="72" height="60" rx="10" fill="#15423a" stroke="#5fd3a8"/>
+        <text x="318" y="55" fill="#aef0d5" font-size="9" text-anchor="middle">first $</text>
+        <text x="318" y="70" fill="#aef0d5" font-size="7.5" text-anchor="middle">then sell the asker's</text>
+        <text x="318" y="80" fill="#aef0d5" font-size="7.5" text-anchor="middle">peers</text>
+      </svg>
+    </div>
+    <ul>
+      <li><b>Nobody cold-called first.</b> All five made something free, it spread, buyers came to them</li>
+      <li><b>B2B:</b> the first buyer was a <i>distributor</i> (Microsoft, Publicis, a media agency) who put the product in front of thousands — not an end customer</li>
+      <li><b>Reader-paid:</b> free list first, paywall only after 8–14 months and a survey saying people would pay</li>
+      <li><b>The expensive part</b> is never the product. It is the human rating/writing labour (B2B) or the daily writing + creator deals (consumer)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>So for Common Ground</h3>
+    <ul>
+      <li>Your free artifact already exists (the atlas). What is missing is the <b>one spreadable piece</b>: a chart, a map, a weekly "what the record shows" image people repost</li>
+      <li>First B2B buyer should be a <b>distributor</b>: a newsletter (Tangle-type), a news app, an AI search tool — not a corporate end-user</li>
+      <li>Your labour story is the reverse of theirs: data collection is already zero-token. The manual part is curation + verification — keep that the human core and automate everything around it</li>
+      <li>Paywall rule they all followed: don't charge readers before you can show 10k+ free users and a survey</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FIT ============ -->
+<section id="fit">
+  <h2>Where Common Ground Atlas sits</h2>
+  <p class="sub">Not a competitor to Ground News. A layer underneath it.</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 360 230">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5fd3a8"/></marker></defs>
+      <rect x="20" y="170" width="320" height="44" rx="10" fill="#15423a" stroke="#5fd3a8"/>
+      <text x="180" y="188" fill="#aef0d5" font-size="10" text-anchor="middle" font-weight="700">PRIMARY RECORD</text>
+      <text x="180" y="204" fill="#aef0d5" font-size="8.5" text-anchor="middle">UN Comtrade · OpenAlex · Federal Register · CelesTrak · treaties · channels</text>
+      <text x="180" y="160" fill="#5fd3a8" font-size="9" text-anchor="middle">◀ Common Ground Atlas lives here ▶</text>
+      <rect x="20" y="95" width="320" height="40" rx="10" fill="#121923" stroke="#243040"/>
+      <text x="180" y="112" fill="#e8eef5" font-size="10" text-anchor="middle">NEWS OUTLETS write the story</text>
+      <text x="180" y="127" fill="#8fa1b5" font-size="8.5" text-anchor="middle">left · center · right framing happens here</text>
+      <rect x="20" y="20" width="320" height="40" rx="10" fill="#121923" stroke="#243040"/>
+      <text x="180" y="37" fill="#e8eef5" font-size="10" text-anchor="middle">GROUND NEWS · ALLSIDES · TANGLE compare the stories</text>
+      <text x="180" y="52" fill="#8fa1b5" font-size="8.5" text-anchor="middle">"who covered it, how it was spun"</text>
+      <line x1="180" y1="170" x2="180" y2="137" stroke="#5fd3a8" stroke-width="2" marker-end="url(#a2)"/>
+      <line x1="180" y1="95" x2="180" y2="62" stroke="#5fd3a8" stroke-width="2" marker-end="url(#a2)"/>
+      <path d="M330 170 C 355 120, 355 70, 330 60" stroke="#f2c14e" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+      <text x="347" y="118" fill="#f2c14e" font-size="8" text-anchor="middle" transform="rotate(90 347 118)">the gap: skip the middle</text>
+    </svg>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Strengths vs them</h3>
+      <ul>
+        <li>Primary data nobody else surfaces</li>
+        <li>Zero-token pipeline → near-zero marginal cost</li>
+        <li>7 powers, 21 pairs, not US left/right</li>
+        <li>Cooperation + Peace Lab: a positive frame they lack</li>
+        <li>Every claim has a URL (116 sources, all verified)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Weaknesses vs them</h3>
+      <ul>
+        <li>No daily reason to return (data moves monthly/yearly)</li>
+        <li>Research platform = no single job-to-be-done</li>
+        <li>No audience yet; they have millions</li>
+        <li>One person, no marketing budget</li>
+        <li>Too much in one page for a cold visitor</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>The gap in one line</h3>
+    <div class="k" style="font-size:1.15rem">"Here's what every side is saying — <span style="color:var(--mint)">and here's what the record actually shows.</span>"</div>
+    <p class="sub" style="margin-top:8px">Ground News stops at the first half. Nobody ships the second half next to a live story. That half is yours, and it is small enough to ship as a widget.</p>
+  </div>
+</section>
+
+<!-- ============ PATHS ============ -->
+<section id="paths">
+  <h2>Break it up: 5 products inside one atlas</h2>
+  <p class="sub">Each panel of today's page already maps to a product with a proven payer.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Today's panel</th><th>Product</th><th>Who pays · proof</th><th>Cost to ship</th></tr></thead>
+    <tbody>
+      <tr><td>Sources + Search</td><td><b>Record Check</b> browser ext.</td><td>readers · Ground/NewsGuard ext.</td><td>low</td></tr>
+      <tr><td>Live pulse</td><td><b>Common Ground Data</b> API/CSV</td><td>newsletters, AI, researchers · Ad Fontes $6k+</td><td>low (exists)</td></tr>
+      <tr><td>Across divides + Bridges</td><td><b>Weekly brief</b> newsletter</td><td>readers · Tangle 16% conv.</td><td>med (writing)</td></tr>
+      <tr><td>Peace Lab</td><td><b>Workshops / curriculum</b></td><td>schools, NGOs · AllSides 72%</td><td>med</td></tr>
+      <tr><td>Whole atlas</td><td><b>Consumer app</b></td><td>readers · Ground $30–100/yr</td><td>high + marketing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Four ways to sequence it</h3>
+  <div class="card path a">
+    <b>A · Data first</b> <span class="pill pM">fastest to revenue</span>
+    <ul>
+      <li>Package the 8 live feeds + curated JSON as a licensed dataset / API</li>
+      <li>Buyers: newsletters like Tangle, AI news products, think tanks, newsrooms</li>
+      <li>Price like Ad Fontes: free for non-commercial, tiered for business</li>
+      <li>Fits you: zero tokens, no daily writing, B2B sales you already do</li>
+    </ul>
+    <small class="src">Risk: free public data — value is in curation, verification and the pairing structure, not the raw numbers.</small>
+  </div>
+  <div class="card path b">
+    <b>B · Widget first</b> <span class="pill pG">cheapest audience test</span>
+    <ul>
+      <li>Browser extension / embed: on any US–China (or 7-power) story, show the 3 primary numbers behind it</li>
+      <li>Same move Ground News and NewsGuard made to get on screen daily</li>
+      <li>Converts "research platform" into a daily habit without you writing daily</li>
+    </ul>
+    <small class="src">Risk: matching stories to data automatically at zero tokens needs a keyword→feed map; start with the synonyms file.</small>
+  </div>
+  <div class="card path c">
+    <b>C · Newsletter first</b> <span class="pill pL">proven, slow</span>
+    <ul>
+      <li>One weekly "Common Ground brief": 1 story · what each side said · what the record shows · 1 bridge</li>
+      <li>Tangle shows the ceiling (~$4M) and the cost (7 years, daily)</li>
+      <li>Weekly + data-driven keeps your hours in the 20–30/wk cap</li>
+    </ul>
+    <small class="src">Risk: it is a writing business; the atlas becomes the research backend, not the product.</small>
+  </div>
+  <div class="card path d">
+    <b>D · Institution first</b> <span class="pill pV">steady, relationship-driven</span>
+    <ul>
+      <li>Peace Lab + atlas as a media-literacy / IR curriculum for schools, Korea–Japan–Taiwan universities, NGOs</li>
+      <li>AllSides' biggest revenue line (72%) is exactly this</li>
+      <li>Fits your Korea/Taiwan corridor and K-water-style partners</li>
+    </ul>
+    <small class="src">Risk: long sales cycles; needs a facilitator-ready kit, not just a web page.</small>
+  </div>
+
+  <div class="card">
+    <h3>What the evidence suggests</h3>
+    <ul>
+      <li><b>Don't</b> build the consumer app first. Ground News needed ~2,000 creator deals a half-year to grow</li>
+      <li><b>Do</b> run B (widget) and A (data) together: one proves demand, the other prices it. Both are zero-token and reuse what exists</li>
+      <li>Keep the atlas as the <b>research & trust layer</b> ("see the full record") that every product links back to</li>
+      <li>Re-decide the interface after 60 days of widget data: which pairs, which numbers, which stories people tap</li>
+    </ul>
+    <div class="row">
+      <a class="btn pri" href="https://common-ground-atlas.pages.dev/" target="_blank" rel="noopener">Open the atlas ↗</a>
+      <a class="btn" href="https://ground.news/subscribe" target="_blank" rel="noopener">Ground News pricing ↗</a>
+      <a class="btn" href="https://adfontesmedia.com/b2b-data-licensing/" target="_blank" rel="noopener">Ad Fontes B2B tiers ↗</a>
+    </div>
+  </div>
+
+  <details>
+    <summary>Sources (16)</summary>
+    <ul class="src">
+      <li><a href="https://www.cjr.org/analysis/the-business-of-balance-ground-news.php">CJR · The Business of Balance (Sep 2025)</a></li>
+      <li><a href="https://ground.news/subscribe">Ground News · Subscribe page (tiers, features)</a></li>
+      <li><a href="https://ground.news/frequently-asked-questions">Ground News · FAQ (ratings averaged from AllSides, Ad Fontes, MBFC)</a></li>
+      <li><a href="https://help.ground.news/en/articles/11593153">Ground News · Who is Ground News (funding)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Ground_News">Wikipedia · Ground News</a></li>
+      <li><a href="https://www.tubefilter.com/2025/10/22/gospel-stats-youtube-sponsorship-landscape-report/">Tubefilter / Gospel Stats · YouTube Sponsorship Landscape H1 2025</a></li>
+      <li><a href="https://allsides.com/about/ownership">AllSides · Ownership, funding and business model</a></li>
+      <li><a href="https://www.allsides.com/blog/how-allsides-remains-independent">AllSides · How AllSides remains independent (audits)</a></li>
+      <li><a href="https://allsides.com/terms-of-use">AllSides · Terms (CC BY-NC ratings, commercial licensing)</a></li>
+      <li><a href="https://adfontesmedia.com/b2b-data-licensing/">Ad Fontes Media · B2B data products & licensing</a></li>
+      <li><a href="https://marketingbrew.com/stories/2021/12/08/here-s-the-business-model-behind-the-media-bias-chart-that-routinely-goes-viral">Marketing Brew · Business model behind the Media Bias Chart</a></li>
+      <li><a href="https://www.cbinsights.com/company/ad-fontes-media/financials">CB Insights · Ad Fontes funding</a></li>
+      <li><a href="https://ktvz.com/?p=774641">CNN Business · NewsGuard says it is making a profit (2022)</a></li>
+      <li><a href="https://pressgazette.co.uk/newsletters/politics-newsletter-makes-nearly-4m-in-subs-despite-giving-most-content-away/">Press Gazette · Tangle nearly $4m in subs (Mar 2026)</a></li>
+      <li><a href="https://www.niemanlab.org/reading/tangle-the-unbiased-political-news-newsletter-sees-growth-plateau-but-founder-isaac-saul-remains-optimistic/">Nieman Lab · Tangle growth plateau (Feb 2026)</a></li>
+      <li><a href="https://projects.propublica.org/nonprofits/organizations/853391849">ProPublica Nonprofit Explorer · Improve the News Foundation (Form 990)</a></li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  <details style="text-align:left">
+    <summary>NEW as of 2026-12-19 10:40 UTC · swipe + fit fixes</summary>
+    <ul class="src">
+      <li>↔ swiping inside a wide table, the tab row or a map no longer switches tabs (gesture must start outside scrollable areas and be clearly horizontal)</li>
+      <li>📱 tab row now fits any phone width — 6 icon tabs, no sideways scroll</li>
+      <li>📱 "They show" matrix fits 360px: short headers GN/AS/AF/TG/VT/CG with a legend; full labels on wide screens</li>
+      <li>🧲 new tab: 0→1 stories, today's funnel, human labour vs automatable, per player, each with sources</li>
+      <li>🧲 shared pattern diagram + what it means for Common Ground</li>
+    </ul>
+    <ul class="src">
+      <li>🗺 landscape map · 👁 feature matrix · 💰 revenue cards with public figures · 🧩 stack diagram · 🚀 5 products / 4 paths</li>
+      <li>Not financial advice — public figures and the companies' own statements, each linked</li>
+    </ul>
+  </details>
+</footer>
+</div>
+
+<script>
+const INFO={
+gn:{t:"Ground News",s:"Kitchener, Canada · 2018 · Harleen Kaur (ex-NASA, ex-Rolls-Royce) + Sukh Singh · ~18 people",b:["Aggregates 50k+ outlets, tags each story Left / Center / Right","Borrows ratings from AllSides, Ad Fontes, MBFC — doesn't rate itself","Blindspot feed, ownership tags, 'My News Bias' dashboard","Subscriptions only, no ads · #1 YouTube sponsor H1 2025"]},
+as:{t:"AllSides",s:"Denver, US · 2012 · ~10–49 people · not yet profitable",b:["Rates 1,400+ outlets by multipartisan panels + reader surveys","Writes balanced headline roundups L / C / R","72% revenue from services: schools, newsroom bias audits, licensing","Ratings CC BY-NC; commercial CSV/JSON is paid"]},
+af:{t:"Ad Fontes Media",s:"Colorado, US · 2018 · public benefit corp · $10.7M raised",b:["Media Bias Chart: reliability × bias, article-level","Sells the data: $6k–72k/yr tiered by buyer revenue, API","Buyers: advertisers, ad tech, AI model training, publishers","Chart = marketing; feed = product"]},
+ng:{t:"NewsGuard",s:"New York · 2018 · $6M raised · profitable since 2021",b:["Trust scores + 'nutrition labels' for news sites","Licenses to advertisers, platforms, AI companies","Browser extension for readers is the shop window","Revenue doubled 2021 vs 2020"]},
+tg:{t:"Tangle",s:"Philadelphia · 2019 · Isaac Saul · ~$4M/yr",b:["One story a day: what left says, what right says, 'my take'","~460k daily readers, 71k paid (16% conversion)","85% of revenue from newsletter subs; podcast, ads, merch","Growth plateaued 2025–26; profitable"]},
+vt:{t:"Improve the News / Verity",s:"US nonprofit · Max Tegmark · $5.9M revenue 2023",b:["Facts separated from 'spins', controversies, public-figure stances","Free app, donor-funded","Shows philanthropy can fund a free product — if you have the network"]},
+cg:{t:"Common Ground Atlas (you)",s:"2026 · one person · zero-token pipeline · 7 powers",b:["Primary record first: trade, papers, treaties, channels, people","Cooperation evidence + Peace Lab, not left/right","No revenue model yet — that's this board"]}
+};
+const GTM={
+af:{t:"Ad Fontes Media",who:"businesses pay",
+ zero:["Oct 2016: patent attorney posts a hand-made bias chart to Facebook friends. 20,000+ shares","Replies + LinkedIn messages from media-industry people arrive unasked — she calls answering them 'the MVP'","First paying users she did not expect: textbook publishers. First ad buyers: media agency UM, Sightly, Zignal Labs, then IPG","2018 incorporated; Indiegogo crowdfund pays for human analyst panels; 2022 $4.2M Series A"],
+ funnel:["Viral chart (free) →","educators, press, inbound →","demo of the interactive chart →","$6k–72k/yr licence or API"],
+ labor:["Rate articles by 3-person L/C/R panels — thousands/yr, the core cost","Founder-led sales: respond to inbound, demo, negotiate tiers","Partner/press: podcasts, conferences, co-studies with agencies (Oxford Road, Quip)","Compliance paperwork: revenue verification per tier"],
+ man:70,auto:"AI model trained on ~70k human-labelled pieces now scores tens of thousands of articles/day — the labour that was 100% human is becoming the training set",
+ src:[["Poynter · Should you trust media bias charts?","https://www.poynter.org/fact-checking/media-literacy/2021/should-you-trust-media-bias-charts/"],["Sightly podcast · Vanessa Otero (inbound via LinkedIn)","https://www.sightly.com/podcasts-episodes/episode-9-vanessa-otero-ceo-founder-of-ad-fontes-media/"],["Marketing Brew · clients UM, Sightly, Zignal","https://www.marketingbrew.com/stories/2021/12/08/here-s-the-business-model-behind-the-media-bias-chart-that-routinely-goes-viral"],["Ad Fontes · Series A","https://adfontesmedia.com/ad-fontes-media-raises-4-2-million-funding/"],["TheWrap · AI model from 70k labelled pieces","https://thewrap.com/news-bias-ad-fontes-ai"]]},
+ng:{t:"NewsGuard",who:"businesses pay",
+ zero:["2018: two veteran media executives (Brill, Crovitz) raise $6M — Publicis Groupe leads the round and announces it from its own press office","Microsoft deal signed Aug 2018, before the product launched: free extension in Edge = distribution to millions","Launch Sep 2018; within a year BrandGuard inclusion/exclusion lists are bought by advertisers","2021: IPG Mediabrands, Omnicom, Publicis all license; >50% of IPG clients use it; profitable"],
+ funnel:["Investor-as-first-customer →","platform distribution (Microsoft) →","agency holding companies →","their thousands of brand clients + SSPs (PubMatic)"],
+ labor:["Journalists write a 'nutrition label' per site — ~thousands of sites, each hand-reviewed","Enterprise sales to agencies and platforms by founders with existing relationships","Government/library programmes, PR, responding to critics"],
+ man:65,auto:"Rating a site is still human; delivery is a data feed. Risk shown in 2025: FTC consent decree on the Omnicom–IPG merger bars using viewpoint-based ratings vendors — a single channel dependency",
+ src:[["NewsGuard · First year","https://www.newsguardtech.com/press/newsguards-first-year/"],["Marketing Brew · IPG, Omnicom, Publicis deals","https://www.marketingbrew.com/stories/2021/06/16/media-buyers-using-tool-avoid-misinformation"],["MediaPost · PubMatic floor","https://www.mediapost.com/publications/article/369255/ssp-sets-misinformation-floor-for-news-sites-tha.html"],["Wikipedia · Brand safety (FTC 2025)","https://en.wikipedia.org/wiki/Brand_safety"]]},
+as:{t:"AllSides",who:"mixed → mostly businesses",
+ zero:["2012: consumer site with L/C/R headline roundups; ratings seeded by reader surveys","2015–16: Joan Blades (Living Room Conversations) partners to launch AllSides for Schools + a nonprofit Education Fund with a fiscal sponsor","Schools become the first institutional buyers (memberships, lesson plans) — now in all 50 states","Newsrooms ask to be measured → Media Bias Audit + Balance Certification; 40+ newsrooms incl. Newsweek"],
+ funnel:["Free ratings + roundups →","teachers find it →","school membership / scholarship →","newsroom audit ($) · ratings licence (CSV/JSON)"],
+ labor:["Blind bias surveys + expert panels per outlet (2,400 ratings, continuously refreshed)","Daily human-written roundups","Audit delivery: run panel, write report, present to newsroom","Grant writing, crowdfunding campaigns (WeFunder), partner management"],
+ man:80,auto:"Mostly human: AllSides says its content is staff-written. Lowest automation of the five and still not profitable — the warning case",
+ src:[["AllSides · About (Living Room Conversations)","https://www.allsides.com/about/"],["AllSides Education Fund","https://allsidesforschools.org/about/"],["Kingscrowd · 40+ newsroom audits, 50 states","https://kingscrowd.com/allsides-on-wefunder-2024-2/"],["AllSides · Audits & certification","https://migrate.allsides.com/content/services-publications-and-journalists"]]},
+gn:{t:"Ground News",who:"readers pay",
+ zero:["2017 Velocity incubator (Waterloo). First idea: users report and verify news. Pivot: people don't want more news, they want it filtered","14 months tweaking a free product before marketing to anyone — 'our biggest challenge was gaining our first customers'","Jan 2020 relaunch: 1,000 paying subscribers; one email to the free list → 10k opens in 10 minutes and a wave of Pro upgrades; 10k paying by mid-2020","Then: creator sponsorships at scale — 1,862 YouTube integrations in H1 2025"],
+ funnel:["YouTube creator reads ad (paid) →","free app / site →","Blindspot feed hooks →","$30–100/yr tier"],
+ labor:["Sponsorship team: find creators, negotiate price, approve copy, track conversion — now dedicated 'Sponsorships Manager' roles with revenue targets","Source onboarding and QA (50k outlets), rating ingestion","Customer support, App Store reviews"],
+ man:45,auto:"Aggregation and bias tagging are automated (ratings bought in). The human spend moved to marketing ops — roughly a marketing company with a news app attached",
+ src:[["Velocity · Catching up with Ground News","https://www.velocityincubator.com/news/new-product-feature-launch-catching-up-with-ground-news"],["Women of Influence · Harleen Kaur Q&A 2020","https://www.womenofinfluence.ca/2020/06/25/qa-how-harleen-kaur-is-adapting-to-a-new-normal/"],["E&P · 1,000 paying at launch","https://www.editorandpublisher.com/stories/ground-news-allows-consumers-to-judge-the-news-for-themselves,1297"],["Tubefilter · #1 YouTube sponsor","https://www.tubefilter.com/2025/10/22/gospel-stats-youtube-sponsorship-landscape-report/"]]},
+tg:{t:"Tangle",who:"readers pay",
+ zero:["Jul 2019: typo-riddled concept emailed to 13 friends; sent to his 12k Twitter followers and his ultimate-frisbee community; first issue only after 100 sign-ups","Surveyed the list: 20–30% said they'd pay. Flipped paid on after ~8 months: ~20% of 3,000 converted the same day","End 2019: 1.5k · 2020: 16k · 2021: 30k (4.9k paid) · 2022: 55k (8.7k paid) · 2023: 89k","First paid growth: placements in other newsletters (1440); later cheap Facebook ads (~$1 per email)"],
+ funnel:["Word of mouth / newsletter swaps →","free Mon–Thu issue →","survey + Friday paywall →","$50–499/yr (16% convert)"],
+ labor:["Write one long issue every weekday for 7 years (5 a.m. starts while employed)","Read both sides' coverage, source every claim","Reader surveys, testimonials, corrections culture","Later: podcast, YouTube, events, 4+ staff"],
+ man:90,auto:"Almost entirely human by design — the writing is the product. Automatable only around it: list growth ads, swaps, analytics",
+ src:[["Inbox Collective · How Saul built Tangle","https://inboxcollective.com/how-isaac-saul-built-tangle-into-a-million-dollar-newsletter/"],["Indie Hackers · Tangle timeline","https://www.indiehackers.com/product/tangle"],["E&P · 20% converted on day one","https://www.editorandpublisher.com/stories/how-tangle-is-rebuilding-trust-in-political-news-through-transparent-multi-perspective-reporting,261167"],["A Media Operator · Facebook ads ~$1/email","https://www.amediaoperator.com/analysis/facebook-is-the-new-tiktok/"]]}
+};
+function gtmRender(k){const g=GTM[k];
+  document.querySelectorAll('#gtmPick .btn').forEach(b=>b.classList.toggle('pri',b.dataset.g===k));
+  document.getElementById('gtmCard').innerHTML=`
+  <div class="card"><div class="k">${g.t}</div><div class="sub">${g.who}</div>
+    <h3>0 → 1</h3><ul>${g.zero.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h3>Funnel today</h3><div class="row" style="gap:4px">${g.funnel.map(x=>`<span class="pill pC" style="font-size:.8rem;padding:6px 10px">${x}</span>`).join('')}</div>
+    <h3>Human labour required</h3><ul>${g.labor.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="kv"><div><b>~${g.man}% human</b><small>estimate · core work</small><div class="meter"><i style="width:${g.man}%"></i></div></div>
+    <div><b>~${100-g.man}% automatable</b><small>estimate · around the core</small><div class="meter"><i style="width:${100-g.man}%;background:var(--gold)"></i></div></div></div>
+    <p class="src" style="margin-top:8px">${g.auto}</p>
+    <details><summary>Sources (${g.src.length})</summary><ul class="src">${g.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ul></details>
+  </div>`;}
+document.querySelectorAll('#gtmPick .btn').forEach(b=>b.addEventListener('click',()=>gtmRender(b.dataset.g)));
+gtmRender('af');
+const card=document.getElementById('landCard');
+document.querySelectorAll('#land .pick').forEach(g=>g.addEventListener('click',()=>{
+  const d=INFO[g.dataset.id];document.querySelectorAll('#land circle').forEach(c=>c.removeAttribute('stroke-width-sel'));
+  card.innerHTML=`<div class="k">${d.t}</div><div class="sub">${d.s}</div><ul>${d.b.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  card.scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
+const tabs=[...document.querySelectorAll('.tab')],secs=[...document.querySelectorAll('section')];
+function go(id){tabs.forEach(t=>t.classList.toggle('on',t.dataset.t===id));secs.forEach(s=>s.classList.toggle('on',s.id===id));
+  try{localStorage.setItem('cg.bm.tab',id)}catch(e){};history.replaceState(null,'','#'+id);window.scrollTo({top:0});}
+tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.t)));
+/* Swipe between tabs — but never from inside anything that scrolls sideways itself
+   (tables, chip rows, the tab bar, SVG maps), and only for clearly horizontal gestures. */
+function scrollsX(el){for(;el&&el!==document.body;el=el.parentElement){
+  if(el.closest&&(el.closest('.tabbar,.tbl,svg,input,textarea')))return true;
+  const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1)return true;}return false}
+let sw=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];sw=scrollsX(e.target)?null:{x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0];if(Math.abs(t.clientY-sw.y)>Math.abs(t.clientX-sw.x))sw=null;},{passive:true});
+document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(Math.abs(dx)<80||Math.abs(dx)<2.5*Math.abs(dy)||dt>700)return;
+  const i=tabs.findIndex(t=>t.classList.contains('on'));const n=dx<0?i+1:i-1;if(tabs[n])go(tabs[n].dataset.t);},{passive:true});
+document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
+document.addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.classList.contains('on'));if(e.key==='ArrowRight'&&tabs[i+1])go(tabs[i+1].dataset.t);if(e.key==='ArrowLeft'&&tabs[i-1])go(tabs[i-1].dataset.t);});
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem('cg.bm.tab')}catch(e){}
+if(h&&document.getElementById(h))go(h);else if(saved&&document.getElementById(saved))go(saved);
+</script>
+</body>
+</html>

@@ -2,6 +2,10 @@
 
 Versions are git tags, with the commit hash beside each version. Each entry lists what a reader would notice.
 
+## Unreleased
+- docs: `docs/business-model-board.html` — competitor / business-model board (Ground News, AllSides, Ad Fontes, NewsGuard, Tangle, Verity) with a go-to-market tab; served as a claude.ai artifact.
+- loop: UX_CHECKS U14–U16 (swipe guard for scrollable regions, tab rows and matrices must fit 360 px) from owner feedback on the board.
+
 ## v1.4.0 · 2026-12-19
 - World maps: Sources (where each publisher sits, coloured by evidence class), Across divides (lines between the two sides, thicker with more stories, tap to filter), Bridges (lines from where people came from to where they worked, beside the matrix).
 - Sources panel merged with the old Catalog: Sky · Map · List views, filters by evidence class, who publishes, power covered and language, and a sort menu. 116 sources now carry category, HQ country and language.
