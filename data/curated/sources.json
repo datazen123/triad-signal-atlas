@@ -20,7 +20,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Near-full transcripts of Putin's talks, press conferences and joint statements with Xi and US envoys.",
-  "cav": "Russian framing. Compare with the Chinese and US readouts of the same meeting."
+  "cav": "Russian framing. Compare with the Chinese and US readouts of the same meeting.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "fmprc",
@@ -43,7 +49,13 @@
   ],
   "cad": "Daily",
   "watch": "Leader-call readouts, daily press transcripts and policy papers such as the Global AI Governance Initiative.",
-  "cav": "The wording changes in small steps over time. Look for phrases that are added or dropped."
+  "cav": "The wording changes in small steps over time. Look for phrases that are added or dropped.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "mid",
@@ -66,7 +78,13 @@
   ],
   "cad": "Daily",
   "watch": "Statements on arms control, strategic stability and talks with Washington and Beijing.",
-  "cav": "Some pages are geo-blocked outside Russia."
+  "cav": "Some pages are geo-blocked outside Russia.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "stategov",
@@ -88,7 +106,12 @@
   ],
   "cad": "Event-driven",
   "watch": "US readouts of calls and summits, with fact sheets after major meetings.",
-  "cav": "US framing. Readouts are often shorter than the Kremlin's."
+  "cav": "US framing. Readouts are often shorter than the Kremlin's.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "undl",
@@ -111,7 +134,13 @@
   ],
   "cad": "Per session",
   "watch": "Recorded votes of all three on the same texts, including resolutions on AI in the military domain, disarmament and Ukraine.",
-  "cav": "Votes are binding acts. How a country votes says more than its speeches."
+  "cav": "Votes are binding acts. How a country votes says more than its speeches.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "untreaty",
@@ -134,7 +163,13 @@
   ],
   "cad": "Continuous",
   "watch": "Who signed and ratified what, including reservations and withdrawals.",
-  "cav": "Slow to update for bilateral deals."
+  "cav": "Slow to update for bilateral deals.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "cntreaty",
@@ -156,7 +191,12 @@
   ],
   "cad": "Continuous",
   "watch": "Full texts of China's bilateral agreements, including with Russia.",
-  "cav": "Chinese-language search works best."
+  "cav": "Chinese-language search works best.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh"
+  ]
  },
  {
   "id": "pravo",
@@ -174,7 +214,12 @@
   ],
   "cad": "Daily",
   "watch": "Decrees and ratifications, such as the national AI strategy and the law suspending New START.",
-  "cav": "The authoritative text of Russian law. May block foreign IP addresses."
+  "cav": "The authoritative text of Russian law. May block foreign IP addresses.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru"
+  ]
  },
  {
   "id": "fedreg",
@@ -197,7 +242,12 @@
   ],
   "cad": "Daily",
   "watch": "Export-control rules, tariff actions and Entity List additions, published as binding text.",
-  "cav": "The legal text is often more precise than the press release."
+  "cav": "The legal text is often more precise than the press release.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "crs",
@@ -221,7 +271,12 @@
   ],
   "cad": "Weekly",
   "watch": "Nonpartisan briefs on arms control, sanctions and China–Russia ties, with citations.",
-  "cav": "Written for Congress from a US-interest point of view, but careful with facts."
+  "cav": "Written for Congress from a US-interest point of view, but careful with facts.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "uscc",
@@ -241,7 +296,12 @@
   ],
   "cad": "Annual (Nov) + hearings",
   "watch": "Hearing transcripts with expert testimony and a long annual report.",
-  "cav": "Its mandate is adversarial. Use it for the sources it cites, not its conclusions."
+  "cav": "Its mandate is adversarial. Use it for the sources it cites, not its conclusions.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "gacs",
@@ -263,7 +323,13 @@
   ],
   "cad": "Monthly",
   "watch": "China–Russia trade by HS code: chips, machine tools, vehicles, oil. Russia stopped publishing detailed data in 2022.",
-  "cav": "The best single window into China–Russia trade. Check it against UN Comtrade mirror data."
+  "cav": "The best single window into China–Russia trade. Check it against UN Comtrade mirror data.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "census",
@@ -280,7 +346,12 @@
   ],
   "cad": "Monthly",
   "watch": "The monthly US–China goods balance. USA Trade Online gives HS-code detail.",
-  "cav": "Records the country of origin, so goods rerouted through Vietnam or Mexico look non-Chinese."
+  "cav": "Records the country of origin, so goods rerouted through Vietnam or Mexico look non-Chinese.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "comtrade",
@@ -302,7 +373,12 @@
   ],
   "cad": "Monthly/annual",
   "watch": "Mirror statistics: compare what A says it exported with what B says it imported.",
-  "cav": "Gaps reveal transshipment through Kazakhstan, Kyrgyzstan, Türkiye and the UAE."
+  "cav": "Gaps reveal transshipment through Kazakhstan, Kyrgyzstan, Türkiye and the UAE.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "imfdata",
@@ -324,7 +400,12 @@
   ],
   "cad": "Monthly/quarterly",
   "watch": "Direction of trade and currency composition of reserves. Measures de-dollarization in actual numbers.",
-  "cav": "COFER does not identify individual countries' reserves."
+  "cav": "COFER does not identify individual countries' reserves.",
+  "cat": "intergovernmental",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "portwatch",
@@ -347,7 +428,12 @@
   ],
   "cad": "Daily",
   "watch": "Port calls and chokepoint transits built from satellite ship tracking. A near-live view of trade.",
-  "cav": "Ships that switch off their transponders (the shadow fleet) are undercounted."
+  "cav": "Ships that switch off their transponders (the shadow fleet) are undercounted.",
+  "cat": "intergovernmental",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "gats",
@@ -369,7 +455,12 @@
   ],
   "cad": "Weekly/monthly",
   "watch": "Soybean, grain and meat sales to China. A quick test of whether trade-truce purchase pledges are being kept.",
-  "cav": "Weekly export-sales reports move faster than customs data."
+  "cav": "Weekly export-sales reports move faster than customs data.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "crea",
@@ -389,7 +480,12 @@
   ],
   "cad": "Daily/monthly",
   "watch": "Russian oil, gas and coal exports by buyer and by ship.",
-  "cav": "Open method, but the group campaigns for sanctions."
+  "cav": "Open method, but the group campaigns for sanctions.",
+  "cat": "ngo",
+  "hq": "FI",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "cbr",
@@ -405,7 +501,13 @@
   ],
   "cad": "Monthly/quarterly",
   "watch": "Balance of payments and currency structure of settlements, such as the yuan's share.",
-  "cav": "Many series have been coarsened since 2022."
+  "cav": "Many series have been coarsened since 2022.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "safe",
@@ -421,7 +523,13 @@
   ],
   "cad": "Monthly",
   "watch": "China's balance of payments, reserves and cross-border yuan flows.",
-  "cav": "Reserves held in US Treasuries are partly hidden through custodians."
+  "cav": "Reserves held in US Treasuries are partly hidden through custodians.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "tic",
@@ -441,7 +549,12 @@
   ],
   "cad": "Monthly",
   "watch": "Chinese holdings of US Treasuries.",
-  "cav": "Holdings in Belgium and Luxembourg custody accounts can mask Chinese ownership."
+  "cav": "Holdings in Belgium and Luxembourg custody accounts can mask Chinese ownership.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "swift",
@@ -457,7 +570,12 @@
   ],
   "cad": "Monthly",
   "watch": "The yuan's share of global payments.",
-  "cav": "Excludes China's CIPS system and Russia's SPFS, which carry much of China–Russia settlement."
+  "cav": "Excludes China's CIPS system and Russia's SPFS, which carry much of China–Russia settlement.",
+  "cat": "data-platform",
+  "hq": "BE",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "bisorg",
@@ -479,7 +597,12 @@
   ],
   "cad": "Quarterly",
   "watch": "Cross-border bank claims between the three countries.",
-  "cav": "Lags by about two quarters."
+  "cav": "Lags by about two quarters.",
+  "cat": "intergovernmental",
+  "hq": "CH",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "wto",
@@ -501,7 +624,14 @@
   ],
   "cad": "Event-driven",
   "watch": "Formal complaints between the US and China, and the panel rulings.",
-  "cav": "The Appellate Body has been paralysed since 2019, so rulings often go nowhere."
+  "cav": "The Appellate Body has been paralysed since 2019, so rulings often go nowhere.",
+  "cat": "intergovernmental",
+  "hq": "CH",
+  "lang": [
+   "en",
+   "fr",
+   "es"
+  ]
  },
  {
   "id": "ustr",
@@ -521,7 +651,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Tariff lists, exclusions and the deal texts behind truce announcements.",
-  "cav": "Check the Federal Register for the binding version."
+  "cav": "Check the Federal Register for the binding version.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "mofcom",
@@ -541,7 +676,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Rare earth, gallium and germanium controls, and US firms placed on blacklists. These are China's countermoves, written as law.",
-  "cav": "Announcements often appear in Chinese first."
+  "cav": "Announcements often appear in Chinese first.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "usgs",
@@ -561,7 +702,12 @@
   ],
   "cad": "Annual (Jan–Feb)",
   "watch": "How dependent the US is on Chinese and Russian rare earths, gallium, titanium and uranium.",
-  "cav": "Annual, so it lags fast-moving export-control fights."
+  "cav": "Annual, so it lags fast-moving export-control fights.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "eiau",
@@ -579,7 +725,12 @@
   ],
   "cad": "Annual",
   "watch": "Russia's share of US enrichment purchases as the 2024 import ban phases in, with waivers possible through 2027.",
-  "cav": "A quiet example of US–Russia trade that continues despite the conflict."
+  "cav": "A quiet example of US–Russia trade that continues despite the conflict.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "rosstat",
@@ -595,7 +746,13 @@
   ],
   "cad": "Monthly",
   "watch": "Domestic output, inflation and industrial production, which show how much strain the war economy is under.",
-  "cav": "Many series were suspended or reclassified after 2022."
+  "cav": "Many series were suspended or reclassified after 2022.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "ofac",
@@ -614,7 +771,12 @@
   ],
   "cad": "Weekly",
   "watch": "Chinese and third-country firms designated for supplying Russia. The press releases name specific items and routes.",
-  "cav": "A US view of the facts, but each designation carries specific evidence."
+  "cav": "A US view of the facts, but each designation carries specific evidence.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "bis",
@@ -634,7 +796,12 @@
   ],
   "cad": "Event-driven",
   "watch": "AI chip and chipmaking equipment controls. Entity List additions of Chinese firms tied to Russia's military.",
-  "cav": "Each rule includes a long preamble explaining Washington's reasoning."
+  "cav": "Each rule includes a long preamble explaining Washington's reasoning.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "eumap",
@@ -653,7 +820,12 @@
   ],
   "cad": "Per package",
   "watch": "EU sanctions packages that name Chinese and Hong Kong entities supplying Russia.",
-  "cav": "A third-party government source that is useful for checking US designations."
+  "cav": "A third-party government source that is useful for checking US designations.",
+  "cat": "intergovernmental",
+  "hq": "EU",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "doj",
@@ -673,7 +845,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Sworn indictments describing China-to-Russia evasion networks and GPU smuggling.",
-  "cav": "Allegations until proven, but rich in detail."
+  "cav": "Allegations until proven, but rich in detail.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "courtl",
@@ -692,7 +869,12 @@
   ],
   "cad": "Continuous",
   "watch": "Full filings behind the DOJ press releases, including exhibits and plea agreements.",
-  "cav": "US courts only."
+  "cav": "US courts only.",
+  "cat": "court-legal",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "cac",
@@ -708,7 +890,12 @@
   ],
   "cad": "Rolling batches",
   "watch": "Registry of approved Chinese AI models and services. Shows how fast China's model ecosystem is growing.",
-  "cav": "Chinese-language. Lists approvals but not capability."
+  "cav": "Chinese-language. Lists approvals but not capability.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh"
+  ]
  },
  {
   "id": "caisi",
@@ -725,7 +912,12 @@
   ],
   "cad": "Event-driven",
   "watch": "US government evaluations of frontier models, including Chinese ones, and AI Action Plan follow-through.",
-  "cav": "Its mission is framed around US competitiveness."
+  "cav": "Its mission is framed around US competitiveness.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "ccw",
@@ -747,7 +939,12 @@
   ],
   "cad": "Several sessions/yr",
   "watch": "Each state's written positions on lethal autonomous weapons, side by side in one forum.",
-  "cav": "Consensus rules mean slow progress, but the statements are on record."
+  "cav": "Consensus rules mean slow progress, but the statements are on record.",
+  "cat": "intergovernmental",
+  "hq": "CH",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "unai",
@@ -770,7 +967,12 @@
   ],
   "cad": "Annual dialogue",
   "watch": "The one AI governance forum where all three take part, created by the General Assembly in 2025.",
-  "cav": "Early stage. Watch who sends senior delegations."
+  "cav": "Early stage. Watch who sends senior delegations.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "poldecl",
@@ -791,7 +993,12 @@
   ],
   "cad": "Rolling",
   "watch": "The list of endorsing states shows who has joined the US-led norms on military AI.",
-  "cav": "China and Russia have not endorsed it. The absence is itself the signal."
+  "cav": "China and Russia have not endorsed it. The absence is itself the signal.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "openalex",
@@ -814,7 +1021,12 @@
   ],
   "cad": "Weekly",
   "watch": "Raw counts of US–China and China–Russia co-authored papers, a measure of cooperation that persists through politics.",
-  "cav": "Free API. Count the papers yourself instead of relying on anyone's chart."
+  "cav": "Free API. Count the papers yourself instead of relying on anyone's chart.",
+  "cat": "data-platform",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "eto",
@@ -836,7 +1048,12 @@
   ],
   "cad": "Rolling",
   "watch": "Open datasets on AI research, patents, chips and investment.",
-  "cav": "A US think tank with security framing, but the data is downloadable."
+  "cav": "A US think tank with security framing, but the data is downloadable.",
+  "cat": "academic",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "epoch",
@@ -855,7 +1072,12 @@
   ],
   "cad": "Rolling",
   "watch": "Training compute and model releases by country, and the size of the compute gap.",
-  "cav": "Coverage of Chinese labs depends on what they disclose."
+  "cav": "Coverage of Chinese labs depends on what they disclose.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "aiindex",
@@ -877,7 +1099,12 @@
   ],
   "cad": "Annual (Apr)",
   "watch": "The annual cross-country benchmark for AI talent, investment, papers and policy.",
-  "cav": "A secondary compilation. Follow its citations back to the raw data."
+  "cav": "A secondary compilation. Follow its citations back to the raw data.",
+  "cat": "academic",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "wipo",
@@ -900,7 +1127,13 @@
   ],
   "cad": "Weekly",
   "watch": "Patent filings by applicant country in AI, semiconductors and batteries.",
-  "cav": "Patent counts measure volume, not quality."
+  "cav": "Patent counts measure volume, not quality.",
+  "cat": "intergovernmental",
+  "hq": "CH",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "track2",
@@ -918,7 +1151,13 @@
   ],
   "cad": "Periodic",
   "watch": "Unofficial (Track 2) agreements on military AI risk and nuclear command, written by people close to both governments.",
-  "cav": "Not official policy, but often an early sign of where the official channels go next."
+  "cav": "Not official policy, but often an early sign of where the official channels go next.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en",
+   "zh"
+  ]
  },
  {
   "id": "ctbto",
@@ -940,7 +1179,12 @@
   ],
   "cad": "Continuous",
   "watch": "The global network of seismic, radionuclide and infrasound sensors. All three countries host stations and share data.",
-  "cav": "The detailed data goes to member states. The public sees statements after events."
+  "cav": "The detailed data goes to member states. The public sees statements after events.",
+  "cat": "intergovernmental",
+  "hq": "AT",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "iris",
@@ -961,7 +1205,12 @@
   ],
   "cad": "Continuous",
   "watch": "Raw waveforms from stations near Lop Nur, Novaya Zemlya and Nevada, the test sites at the centre of resumed-testing claims.",
-  "cav": "Anyone can check it independently. Telling small tests apart from earthquakes takes expertise."
+  "cav": "Anyone can check it independently. Telling small tests apart from earthquakes takes expertise.",
+  "cat": "academic",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "pris",
@@ -983,7 +1232,12 @@
   ],
   "cad": "Continuous",
   "watch": "Every power reactor, including the Rosatom-built units at Tianwan and Xudapu in China.",
-  "cav": "Covers civil reactors only."
+  "cav": "Covers civil reactors only.",
+  "cat": "intergovernmental",
+  "hq": "AT",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "iaea",
@@ -1004,7 +1258,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Reports from inspectors on site at Zaporizhzhia, plus board statements where all three speak.",
-  "cav": "Board diplomacy is political, but the inspectors' reports are first-hand observation."
+  "cav": "Board diplomacy is political, but the inspectors' reports are first-hand observation.",
+  "cat": "intergovernmental",
+  "hq": "AT",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "compliance",
@@ -1022,7 +1281,12 @@
   ],
   "cad": "Annual (Apr)",
   "watch": "US findings on Russian and Chinese adherence to arms control and testing commitments.",
-  "cav": "One-sided. Compare Russian MFA rebuttals."
+  "cav": "One-sided. Compare Russian MFA rebuttals.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "newstart",
@@ -1039,7 +1303,12 @@
   ],
   "cad": "Historic",
   "watch": "The last verified warhead and launcher counts. The baseline for any informal limits after the treaty expired on 5 Feb 2026.",
-  "cav": "No more on-site inspections. Watch whether either side publishes counts at all."
+  "cav": "No more on-site inspections. Watch whether either side publishes counts at all.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "npt",
@@ -1060,7 +1329,12 @@
   ],
   "cad": "Five-yearly",
   "watch": "National reports and working papers of the three nuclear powers. Compare with P5 joint statements.",
-  "cav": "Final documents often fail by consensus. The working papers are the substance."
+  "cav": "Final documents often fail by consensus. The working papers are the substance.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "launchnotif",
@@ -1080,7 +1354,12 @@
   ],
   "cad": "Continuous",
   "watch": "US–Russia (1988, run through each side's Nuclear Risk Reduction Center) and China–Russia (2009, extended 2021) advance notices of launches.",
-  "cav": "Some of the last working nuclear hotlines. Watch for mention of a missed notification."
+  "cav": "Some of the last working nuclear hotlines. Watch for mention of a missed notification.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "nnotebook",
@@ -1101,7 +1380,12 @@
   ],
   "cad": "Periodic",
   "watch": "Warhead estimates built from satellite imagery, budgets and official data, such as China's silo fields.",
-  "cav": "Estimates, not counts. The method is explained."
+  "cav": "Estimates, not counts. The method is explained.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "sipriyb",
@@ -1122,7 +1406,12 @@
   ],
   "cad": "Annual (Jun)",
   "watch": "The annual inventory of the world's nuclear forces.",
-  "cav": "Swedish government-funded. Broadly regarded as even-handed."
+  "cav": "Swedish government-funded. Broadly regarded as even-handed.",
+  "cat": "academic",
+  "hq": "SE",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "japanjs",
@@ -1140,7 +1429,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Maps, flight tracks and photos of joint China–Russia bomber flights and naval transits.",
-  "cav": "A third country's radar data, published with photos. One of the best open sources."
+  "cav": "A third country's radar data, published with photos. One of the best open sources.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "taiwanmnd",
@@ -1156,7 +1451,13 @@
   ],
   "cad": "Daily",
   "watch": "Daily counts of PLA aircraft and ships with track maps.",
-  "cav": "Taiwan is a party to the dispute, but the counts are consistent and verifiable over time."
+  "cav": "Taiwan is a party to the dispute, but the counts are consistent and verifiable over time.",
+  "cat": "government",
+  "hq": "TW",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "rokjcs",
@@ -1173,7 +1474,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Notices of Chinese and Russian aircraft entering South Korea's air defense zone (KADIZ).",
-  "cav": "Mostly Korean-language."
+  "cav": "Mostly Korean-language.",
+  "cat": "government",
+  "hq": "KR",
+  "lang": [
+   "ko"
+  ]
  },
  {
   "id": "norad",
@@ -1191,7 +1497,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Intercepts in the Alaska air defense zone, including joint China–Russia bomber flights.",
-  "cav": "Gives few details beyond the intercept itself."
+  "cav": "Gives few details beyond the intercept itself.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "uscg",
@@ -1210,7 +1521,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Sightings of Chinese and Russian vessels in the Bering Sea and Arctic, including joint coast guard patrols.",
-  "cav": "Event-driven, with no regular cadence."
+  "cav": "Event-driven, with no regular cadence.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "dod",
@@ -1229,7 +1545,12 @@
   ],
   "cad": "Annual (late year) + releases",
   "watch": "The annual estimate of PLA forces, plus readouts of US–China military talks.",
-  "cav": "A US threat assessment. Compare it with Chinese defense ministry rebuttals."
+  "cav": "A US threat assessment. Compare it with Chinese defense ministry rebuttals.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "cnmod",
@@ -1249,7 +1570,13 @@
   ],
   "cad": "Monthly + events",
   "watch": "Announcements of joint exercises with Russia and readouts of talks with the US military.",
-  "cav": "Read for what is announced and what is denied."
+  "cav": "Read for what is announced and what is denied.",
+  "cat": "government",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "rumod",
@@ -1266,7 +1593,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Exercise announcements, including joint drills with China. Its Telegram channel is often faster.",
-  "cav": "Often blocks foreign visitors. A party to the war in Ukraine."
+  "cav": "Often blocks foreign visitors. A party to the war in Ukraine.",
+  "cat": "government",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "spacetrack",
@@ -1289,7 +1622,12 @@
   ],
   "cad": "Continuous",
   "watch": "The official public satellite catalog: proximity operations, debris events and new launches.",
-  "cav": "Free registration. Classified objects are left out."
+  "cav": "Free registration. Classified objects are left out.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "celestrak",
@@ -1311,7 +1649,12 @@
   ],
   "cad": "Continuous",
   "watch": "Orbital data and analysis tools, independent of any government.",
-  "cav": "Partly built on Space-Track data."
+  "cav": "Partly built on Space-Track data.",
+  "cat": "data-platform",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "mcdowell",
@@ -1334,7 +1677,12 @@
   ],
   "cad": "Continuous",
   "watch": "A meticulous independent launch and satellite log.",
-  "cav": "Run by one person, but widely cited by agencies."
+  "cav": "Run by one person, but widely cited by agencies.",
+  "cat": "data-platform",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "unoosa",
@@ -1356,7 +1704,12 @@
   ],
   "cad": "Rolling",
   "watch": "What each state formally declares it launched. Compare against tracking data.",
-  "cav": "Declarations are late or incomplete. The gaps are the signal."
+  "cav": "Declarations are late or incomplete. The gaps are the signal.",
+  "cat": "intergovernmental",
+  "hq": "AT",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "sipri",
@@ -1378,7 +1731,12 @@
   ],
   "cad": "Annual (Mar & Apr)",
   "watch": "Russian arms exports to China and military spending of all three in comparable dollars.",
-  "cav": "Spending figures use estimates for China and Russia."
+  "cav": "Spending figures use estimates for China and Russia.",
+  "cat": "academic",
+  "hq": "SE",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "unroca",
@@ -1399,7 +1757,12 @@
   ],
   "cad": "Annual",
   "watch": "Self-reported arms imports and exports.",
-  "cav": "Reporting is voluntary and patchy. Compare against SIPRI."
+  "cav": "Reporting is voluntary and patchy. Compare against SIPRI.",
+  "cat": "intergovernmental",
+  "hq": "UN",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "acled",
@@ -1416,7 +1779,12 @@
   ],
   "cad": "Weekly",
   "watch": "Coded events from the war in Ukraine.",
-  "cav": "Built from media reports. Western-funded."
+  "cav": "Built from media reports. Western-funded.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "firms",
@@ -1439,7 +1807,12 @@
   ],
   "cad": "Near real time",
   "watch": "Heat signatures from refinery strikes, depot fires and industrial activity.",
-  "cav": "Fires are not always attacks. Confirm with imagery."
+  "cav": "Fires are not always attacks. Confirm with imagery.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "car",
@@ -1458,7 +1831,12 @@
   ],
   "cad": "Periodic",
   "watch": "Field documentation of components found in Russian weapons: which country made them and the supply chains.",
-  "cav": "Physical teardown evidence. Partly funded by EU governments."
+  "cav": "Physical teardown evidence. Partly funded by EU governments.",
+  "cat": "ngo",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "adsb",
@@ -1480,7 +1858,12 @@
   ],
   "cad": "Real time",
   "watch": "Unfiltered aircraft transponder data, including some military, VIP and tanker flights.",
-  "cav": "Many military aircraft fly with transponders off."
+  "cav": "Many military aircraft fly with transponders off.",
+  "cat": "data-platform",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "copernicus",
@@ -1504,7 +1887,12 @@
   ],
   "cad": "Every few days",
   "watch": "Free optical and radar imagery of ports, bases, test sites and borders. Radar sees through cloud.",
-  "cav": "10 m resolution shows ships and construction, not aircraft types."
+  "cav": "10 m resolution shows ships and construction, not aircraft types.",
+  "cat": "intergovernmental",
+  "hq": "EU",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "landsat",
@@ -1527,7 +1915,12 @@
   ],
   "cad": "Every 8–16 days",
   "watch": "A free imagery archive going back decades, for before-and-after comparisons.",
-  "cav": "Coarser than Sentinel-2 for recent imagery."
+  "cav": "Coarser than Sentinel-2 for recent imagery.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "worldview",
@@ -1550,7 +1943,12 @@
   ],
   "cad": "Daily",
   "watch": "Night lights show industrial activity, blackouts and new infrastructure.",
-  "cav": "Daily but coarse. Best for trends."
+  "cav": "Daily but coarse. Best for trends.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "gfw",
@@ -1574,7 +1972,12 @@
   ],
   "cad": "Near real time",
   "watch": "Ship tracking and detection of dark vessels from radar and transponders, including tankers serving Russia's shadow fleet to China.",
-  "cav": "Founded with Google and Oceana. Data is open and methods are published."
+  "cav": "Founded with Google and Oceana. Data is open and methods are published.",
+  "cat": "data-platform",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "iss",
@@ -1592,7 +1995,12 @@
   ],
   "cad": "Continuous",
   "watch": "US–Russia integrated crews and seat swaps continue despite the war.",
-  "cav": "The clearest sign of US–Russia cooperation. Watch the planning for retiring the station."
+  "cav": "The clearest sign of US–Russia cooperation. Watch the planning for retiring the station.",
+  "cat": "government",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "iter",
@@ -1614,7 +2022,13 @@
   ],
   "cad": "Periodic",
   "watch": "All three countries are members and deliver hardware to one reactor.",
-  "cav": "Progress reports show whether each member is delivering its components on time."
+  "cav": "Progress reports show whether each member is delivering its components on time.",
+  "cat": "intergovernmental",
+  "hq": "FR",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "ats",
@@ -1636,7 +2050,15 @@
   ],
   "cad": "Annual meeting",
   "watch": "All three are consultative parties. Inspection reports cover each other's bases.",
-  "cav": "Decisions need consensus. Watch for proposals that get blocked."
+  "cav": "Decisions need consensus. Watch for proposals that get blocked.",
+  "cat": "intergovernmental",
+  "hq": "AR",
+  "lang": [
+   "en",
+   "es",
+   "fr",
+   "ru"
+  ]
  },
  {
   "id": "npfc",
@@ -1657,7 +2079,12 @@
   ],
   "cad": "Annual",
   "watch": "A fisheries body where all three still set catch limits together.",
-  "cav": "Low politics, so cooperation here holds up."
+  "cav": "Low politics, so cooperation here holds up.",
+  "cat": "intergovernmental",
+  "hq": "JP",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "wmo",
@@ -1678,7 +2105,12 @@
   ],
   "cad": "Continuous",
   "watch": "The global system through which national weather services share observations. It has kept working through every crisis.",
-  "cav": "Watch for any member cutting data sharing."
+  "cav": "Watch for any member cutting data sharing.",
+  "cat": "intergovernmental",
+  "hq": "CH",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "cospas",
@@ -1699,7 +2131,13 @@
   ],
   "cad": "Continuous",
   "watch": "A satellite rescue-beacon system founded by the US and the Soviet Union. China runs ground stations in it.",
-  "cav": "Cold War cooperation that is still running."
+  "cav": "Cold War cooperation that is still running.",
+  "cat": "intergovernmental",
+  "hq": "CA",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "natureidx",
@@ -1722,7 +2160,12 @@
   ],
   "cad": "Annual",
   "watch": "Research collaboration scores between each pair of countries.",
-  "cav": "Covers selected journals only. Use OpenAlex for raw counts."
+  "cav": "Covers selected journals only. Use OpenAlex for raw counts.",
+  "cat": "data-platform",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "opendoors",
@@ -1743,7 +2186,12 @@
   ],
   "cad": "Annual (Nov)",
   "watch": "Chinese student numbers in the US, a slow-moving measure of people-to-people ties.",
-  "cav": "Lags visa policy by about a year."
+  "cav": "Lags visa policy by about a year.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "pew",
@@ -1765,7 +2213,12 @@
   ],
   "cad": "Annual (spring–summer)",
   "watch": "How people in many countries view the US, China and Russia, with comparable questions across countries.",
-  "cav": "Cannot poll freely inside China."
+  "cav": "Cannot poll freely inside China.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "levada",
@@ -1784,7 +2237,13 @@
   ],
   "cad": "Monthly",
   "watch": "Russian views of the US and China, tracked over decades.",
-  "cav": "Russia has labelled it a \"foreign agent\". Wartime answers may be less candid."
+  "cav": "Russia has labelled it a \"foreign agent\". Wartime answers may be less candid.",
+  "cat": "ngo",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "ciss",
@@ -1802,7 +2261,13 @@
   ],
   "cad": "Annual",
   "watch": "Chinese public views of the US and of international security.",
-  "cav": "Conducted inside China's political limits, but a rare data point."
+  "cav": "Conducted inside China's political limits, but a rare data point.",
+  "cat": "academic",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "ccga",
@@ -1824,7 +2289,12 @@
   ],
   "cad": "Annual",
   "watch": "American views of China and Russia, tracked since 1974.",
-  "cav": "US public only."
+  "cav": "US public only.",
+  "cat": "ngo",
+  "hq": "US",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "xinhua",
@@ -1841,7 +2311,13 @@
   ],
   "cad": "Continuous",
   "watch": "The official line. Shifts in adjectives about the US or Russia mark changes in policy.",
-  "cav": "Read for intent, never for fact."
+  "cav": "Read for intent, never for fact.",
+  "cat": "media",
+  "hq": "CN",
+  "lang": [
+   "zh",
+   "en"
+  ]
  },
  {
   "id": "tass",
@@ -1858,7 +2334,13 @@
   ],
   "cad": "Continuous",
   "watch": "The Kremlin's narrative, and often the first report of Russian statements.",
-  "cav": "Read for intent, never for fact."
+  "cav": "Read for intent, never for fact.",
+  "cat": "media",
+  "hq": "RU",
+  "lang": [
+   "ru",
+   "en"
+  ]
  },
  {
   "id": "fcdo",
@@ -1880,7 +2362,12 @@
   ],
   "cad": "Event-driven",
   "watch": "Readouts of the Prime Minister's and Foreign Secretary's talks, joint statements (UK–EU, UK–India, UK–China) and statements on summoning ambassadors.",
-  "cav": "UK framing. Compare with the counterpart's readout of the same meeting."
+  "cav": "UK framing. Compare with the counterpart's readout of the same meeting.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "uktreaty",
@@ -1904,7 +2391,12 @@
   ],
   "cad": "Monthly",
   "watch": "Treaty texts with signature and entry-into-force dates, e.g. the UK–US Mutual Defence Agreement amendment, the UK–Japan Reciprocal Access Agreement and the GCAP convention.",
-  "cav": "Publication can lag entry into force by months; the monthly Treaty Action Bulletin is faster."
+  "cav": "Publication can lag entry into force by months; the monthly Treaty Action Bulletin is faster.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "ons",
@@ -1926,7 +2418,12 @@
   ],
   "cad": "Monthly/quarterly",
   "watch": "UK trade in goods and services by partner country, and the balance of payments.",
-  "cav": "Services by partner are quarterly and heavily revised. Goods routed via EU ports (the Rotterdam effect) blur the true origin."
+  "cav": "Services by partner are quarterly and heavily revised. Goods routed via EU ports (the Rotterdam effect) blur the true origin.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "boe",
@@ -1942,7 +2439,12 @@
   ],
   "cad": "Daily/monthly",
   "watch": "Sterling exchange rates, interest rates and UK banking and monetary statistics.",
-  "cav": "UK-centred; cross-border banking by counterparty country is better compared in the BIS statistics."
+  "cav": "UK-centred; cross-border banking by counterparty country is better compared in the BIS statistics.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "hansard",
@@ -1965,7 +2467,12 @@
   ],
   "cad": "Per sitting day",
   "watch": "Verbatim debates, ministerial statements and written answers on relations with each power.",
-  "cav": "Ministers' answers are the government line. The site blocks automated fetches (HTTP 403), so it is a manual check."
+  "cav": "Ministers' answers are the government line. The site blocks automated fetches (HTTP 403), so it is a manual check.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "uksanctions",
@@ -1984,7 +2491,12 @@
   ],
   "cad": "Rolling",
   "watch": "Every UK designation under the Russia regime and others, including third-country suppliers to Russia's military.",
-  "cav": "A listing is a legal act, not proof of the conduct alleged. OFSI enforcement is a separate record."
+  "cav": "A listing is a legal act, not proof of the conduct alleged. OFSI enforcement is a separate record.",
+  "cat": "government",
+  "hq": "UK",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "eeas",
@@ -2007,7 +2519,12 @@
   ],
   "cad": "Event-driven",
   "watch": "High Representative statements, summit and strategic-dialogue readouts with China, Japan, India and others, and EU–Russia policy.",
-  "cav": "EU framing. Pages render with JavaScript; delegation pages often republish Council releases."
+  "cav": "EU framing. Pages render with JavaScript; delegation pages often republish Council releases.",
+  "cat": "intergovernmental",
+  "hq": "BE",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "ecpress",
@@ -2030,7 +2547,14 @@
   ],
   "cad": "Daily",
   "watch": "Commission statements and joint statements on trade talks (EU–China consultations, EU–India, EU–US framework) and summits.",
-  "cav": "Rendered with JavaScript; the public API (presscorner/api/documents?reference=...) returns the same text."
+  "cav": "Rendered with JavaScript; the public API (presscorner/api/documents?reference=...) returns the same text.",
+  "cat": "intergovernmental",
+  "hq": "BE",
+  "lang": [
+   "en",
+   "fr",
+   "de"
+  ]
  },
  {
   "id": "eurlex",
@@ -2053,7 +2577,14 @@
   ],
   "cad": "Daily",
   "watch": "Official Journal: Council decisions, sanctions regulations and the texts of EU agreements with each partner.",
-  "cav": "Authoritative but slow to search. It serves a bot challenge (HTTP 202) to automated fetches."
+  "cav": "Authoritative but slow to search. It serves a bot challenge (HTTP 202) to automated fetches.",
+  "cat": "intergovernmental",
+  "hq": "LU",
+  "lang": [
+   "en",
+   "fr",
+   "de"
+  ]
  },
  {
   "id": "eurostat",
@@ -2075,7 +2606,14 @@
   ],
   "cad": "Monthly",
   "watch": "EU trade with each partner, including the Comext database by product and partner.",
-  "cav": "Member-state transit trade (Rotterdam, Antwerp) inflates some partners. Compare with the partner's mirror data."
+  "cav": "Member-state transit trade (Rotterdam, Antwerp) inflates some partners. Compare with the partner's mirror data.",
+  "cat": "intergovernmental",
+  "hq": "LU",
+  "lang": [
+   "en",
+   "fr",
+   "de"
+  ]
  },
  {
   "id": "ecbdata",
@@ -2091,7 +2629,12 @@
   ],
   "cad": "Daily/monthly",
   "watch": "Euro reference exchange rates, euro-area balance of payments and the international role of the euro.",
-  "cav": "Euro-area aggregate, not the whole EU."
+  "cav": "Euro-area aggregate, not the whole EU.",
+  "cat": "intergovernmental",
+  "hq": "DE",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "epoeil",
@@ -2108,7 +2651,13 @@
   ],
   "cad": "Rolling",
   "watch": "Procedure files for consent to trade agreements and for sanctions-related and foreign-policy files.",
-  "cav": "Tracks procedure, not substance; read the adopted text."
+  "cav": "Tracks procedure, not substance; read the adopted text.",
+  "cat": "intergovernmental",
+  "hq": "BE",
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  {
   "id": "mea",
@@ -2130,7 +2679,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Joint statements, outcome lists and weekly briefings on India's relations with each power.",
-  "cav": "Indian framing. The site returns HTTP 403 to automated fetches; the same texts often appear on PIB or PM India."
+  "cav": "Indian framing. The site returns HTTP 403 to automated fetches; the same texts often appear on PIB or PM India.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  {
   "id": "pib",
@@ -2154,7 +2709,13 @@
   ],
   "cad": "Daily",
   "watch": "Releases from all ministries, including Defence and Commerce: defence frameworks, trade agreements, joint statements.",
-  "cav": "Government press releases; check ministry originals for figures."
+  "cav": "Government press releases; check ministry originals for figures.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  {
   "id": "tradestat",
@@ -2176,7 +2737,12 @@
   ],
   "cad": "Monthly",
   "watch": "India's exports and imports by partner country and commodity.",
-  "cav": "Mirror data with China and Russia show large gaps; oil imports may be booked by refinery rather than origin."
+  "cav": "Mirror data with China and Russia show large gaps; oil imports may be booked by refinery rather than origin.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en"
+  ]
  },
  {
   "id": "rbi",
@@ -2192,7 +2758,13 @@
   ],
   "cad": "Weekly/monthly",
   "watch": "Reserves, exchange rates, balance of payments and rupee trade-settlement data.",
-  "cav": "The DBIE data portal (data.rbi.org.in) rejects automated clients; this statistics index works."
+  "cav": "The DBIE data portal (data.rbi.org.in) rejects automated clients; this statistics index works.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  {
   "id": "isro",
@@ -2210,7 +2782,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Launches and joint missions, e.g. NISAR with NASA and lunar cooperation with JAXA.",
-  "cav": "Agency announcements; launch facts can be checked against the space catalogues."
+  "cav": "Agency announcements; launch facts can be checked against the space catalogues.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  {
   "id": "sansad",
@@ -2233,7 +2811,13 @@
   ],
   "cad": "Per session",
   "watch": "Questions and answers in which ministers state India's position on each power, border talks and trade.",
-  "cav": "Written answers repeat the government line. The digital library (eparlib.sansad.in) refused automated connections."
+  "cav": "Written answers repeat the government line. The digital library (eparlib.sansad.in) refused automated connections.",
+  "cat": "government",
+  "hq": "IN",
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  {
   "id": "mofaj",
@@ -2255,7 +2839,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Readouts of summits and talks, 2+2 joint statements and the dates of maritime and fisheries consultations.",
-  "cav": "Japanese framing. The site returns HTTP 403 to automated fetches; Kantei summaries often cover the same meetings."
+  "cav": "Japanese framing. The site returns HTTP 403 to automated fetches; Kantei summaries often cover the same meetings.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "kantei",
@@ -2277,7 +2867,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Summaries of the prime minister's summits and press conferences (provisional English translations).",
-  "cav": "Provisional translations; the Japanese original prevails."
+  "cav": "Provisional translations; the Japanese original prevails.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "jpcustoms",
@@ -2299,7 +2895,13 @@
   ],
   "cad": "Monthly",
   "watch": "Japan's trade by partner country and HS code, published monthly.",
-  "cav": "Country of origin rules differ from partners'. Compare with mirror data."
+  "cav": "Country of origin rules differ from partners'. Compare with mirror data.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "boj",
@@ -2315,7 +2917,13 @@
   ],
   "cad": "Daily/monthly",
   "watch": "Balance of payments, international investment position and exchange rates.",
-  "cav": "Japan-centred aggregates; partner breakdowns are limited."
+  "cav": "Japan-centred aggregates; partner breakdowns are limited.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "jaxa",
@@ -2333,7 +2941,13 @@
   ],
   "cad": "Event-driven",
   "watch": "Launches and international missions (ISS Kibo, Artemis, LUPEX with ISRO).",
-  "cav": "Agency announcements; check launch facts against the space catalogues."
+  "cav": "Agency announcements; check launch facts against the space catalogues.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja",
+   "en"
+  ]
  },
  {
   "id": "kokkai",
@@ -2356,7 +2970,12 @@
   ],
   "cad": "Per sitting day",
   "watch": "Full-text minutes of the Diet, including the exchanges behind diplomatic disputes (e.g. Nov 2025 remarks on a Taiwan contingency).",
-  "cav": "Japanese only. Minutes are posted with a delay of days to weeks."
+  "cav": "Japanese only. Minutes are posted with a delay of days to weeks.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja"
+  ]
  },
  {
   "id": "jfa",
@@ -2375,6 +2994,11 @@
   ],
   "cad": "Event-driven",
   "watch": "Results of Japan–Russia salmon and EEZ fishing talks and Japan–China fisheries consultations.",
-  "cav": "Japanese only. One of the few still-working Japan–Russia channels."
+  "cav": "Japanese only. One of the few still-working Japan–Russia channels.",
+  "cat": "government",
+  "hq": "JP",
+  "lang": [
+   "ja"
+  ]
  }
 ]

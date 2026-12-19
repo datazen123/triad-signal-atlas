@@ -1,0 +1,192 @@
+{
+ "US": {
+  "name": "United States",
+  "lat": 38.9,
+  "lon": -77.04
+ },
+ "CN": {
+  "name": "China",
+  "lat": 39.91,
+  "lon": 116.39
+ },
+ "RU": {
+  "name": "Russia",
+  "lat": 55.75,
+  "lon": 37.62
+ },
+ "EU": {
+  "name": "European Union",
+  "lat": 50.85,
+  "lon": 4.35
+ },
+ "IN": {
+  "name": "India",
+  "lat": 28.61,
+  "lon": 77.21
+ },
+ "JP": {
+  "name": "Japan",
+  "lat": 35.68,
+  "lon": 139.69
+ },
+ "UK": {
+  "name": "United Kingdom",
+  "lat": 51.51,
+  "lon": -0.13
+ },
+ "UN": {
+  "name": "United Nations",
+  "lat": 40.75,
+  "lon": -73.97
+ },
+ "MULTI": {
+  "name": "Multilateral",
+  "lat": 46.2,
+  "lon": 6.15
+ },
+ "AT": {
+  "name": "Austria",
+  "lat": 48.21,
+  "lon": 16.37
+ },
+ "CH": {
+  "name": "Switzerland",
+  "lat": 46.95,
+  "lon": 7.45
+ },
+ "BE": {
+  "name": "Belgium",
+  "lat": 50.85,
+  "lon": 4.35
+ },
+ "LU": {
+  "name": "Luxembourg",
+  "lat": 49.61,
+  "lon": 6.13
+ },
+ "DE": {
+  "name": "Germany",
+  "lat": 52.52,
+  "lon": 13.41
+ },
+ "FR": {
+  "name": "France",
+  "lat": 48.86,
+  "lon": 2.35
+ },
+ "FI": {
+  "name": "Finland",
+  "lat": 60.17,
+  "lon": 24.94
+ },
+ "SE": {
+  "name": "Sweden",
+  "lat": 59.33,
+  "lon": 18.07
+ },
+ "CA": {
+  "name": "Canada",
+  "lat": 45.42,
+  "lon": -75.7
+ },
+ "AR": {
+  "name": "Argentina",
+  "lat": -34.6,
+  "lon": -58.38
+ },
+ "TW": {
+  "name": "Taiwan",
+  "lat": 25.03,
+  "lon": 121.57
+ },
+ "KR": {
+  "name": "South Korea",
+  "lat": 37.57,
+  "lon": 126.98
+ },
+ "KP": {
+  "name": "North Korea",
+  "lat": 39.02,
+  "lon": 125.75
+ },
+ "SU": {
+  "name": "Soviet Union",
+  "lat": 55.75,
+  "lon": 37.62
+ },
+ "PK": {
+  "name": "Pakistan",
+  "lat": 33.69,
+  "lon": 73.04
+ },
+ "GR": {
+  "name": "Greece",
+  "lat": 37.98,
+  "lon": 23.73
+ },
+ "TR": {
+  "name": "Turkey",
+  "lat": 39.93,
+  "lon": 32.86
+ },
+ "UA": {
+  "name": "Ukraine",
+  "lat": 50.45,
+  "lon": 30.52
+ },
+ "IL": {
+  "name": "Israel",
+  "lat": 31.77,
+  "lon": 35.22
+ },
+ "PS": {
+  "name": "Palestine",
+  "lat": 31.9,
+  "lon": 35.2
+ },
+ "AM": {
+  "name": "Armenia",
+  "lat": 40.18,
+  "lon": 44.51
+ },
+ "IR": {
+  "name": "Iran",
+  "lat": 35.69,
+  "lon": 51.39
+ },
+ "ER": {
+  "name": "Eritrea",
+  "lat": 15.34,
+  "lon": 38.93
+ },
+ "ET": {
+  "name": "Ethiopia",
+  "lat": 9.03,
+  "lon": 38.74
+ },
+ "CU": {
+  "name": "Cuba",
+  "lat": 23.11,
+  "lon": -82.37
+ },
+ "VN": {
+  "name": "Vietnam",
+  "lat": 21.03,
+  "lon": 105.85
+ },
+ "PL": {
+  "name": "Poland",
+  "lat": 52.23,
+  "lon": 21.01
+ },
+ "CY-GC": {
+  "name": "Cyprus (Greek Cypriot)",
+  "lat": 35.17,
+  "lon": 33.36
+ },
+ "CY-TC": {
+  "name": "Northern Cyprus (Turkish Cypriot)",
+  "lat": 35.19,
+  "lon": 33.36
+ }
+}
