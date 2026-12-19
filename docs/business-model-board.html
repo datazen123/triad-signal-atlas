@@ -15,17 +15,25 @@ h2{font-size:1.15rem;margin:18px 0 6px}
 h3{font-size:.95rem;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .sub{color:var(--mut);font-size:.9rem;margin:0 0 10px}
 /* Tab bar: always fits the viewport (no horizontal scroll), icon over a short label */
-.tabbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px 0;background:linear-gradient(var(--bg) 85%,transparent)}
+.tabbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 0;background:linear-gradient(var(--bg) 85%,transparent)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--s1);color:var(--mut);border-radius:12px;padding:7px 2px;font-size:.66rem;line-height:1;cursor:pointer;min-height:48px}
 .tab b{font-size:1.1rem;font-weight:400}
 .tab.on{background:var(--mint);color:#06211a;border-color:var(--mint);font-weight:600}
-@media(min-width:560px){.tab{flex-direction:row;gap:6px;font-size:.85rem;padding:9px 6px}.tab b{font-size:1rem}}
+@media(min-width:560px){.tabbar{grid-template-columns:repeat(8,minmax(0,1fr))}.tab{flex-direction:row;gap:6px;font-size:.8rem;padding:9px 4px}.tab b{font-size:1rem}}
+.tab{position:relative}.tab .dot{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--s1)}
+.stage{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin:10px 0}.stage .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--s2);color:var(--mint);border:2px solid var(--mint)}
+.gate{display:inline-block;background:#4a3a10;color:#ffe4a1;border-radius:8px;padding:3px 8px;font-size:.75rem;margin-top:6px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--mint);flex:0 0 auto}.q .d{color:var(--mut);font-size:.82rem}.q.done label{text-decoration:line-through;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.upd{border-left:3px solid var(--gold);padding-left:10px;margin:10px 0}.upd time{color:var(--mut);font-size:.75rem}
 /* Feature matrix: fits 360px — short headers + marks only on phones, full labels on wide screens */
 .mx th span,.mx td .note{display:none}
 .mx th abbr{text-decoration:none;border:0}
 .mx td:first-child{white-space:normal;max-width:132px;font-size:.78rem}
 .mx th,.mx td{padding:7px 3px}
 @media(min-width:560px){.mx th span{display:inline}.mx th abbr{display:none}.mx td .note{display:inline;color:var(--mut);font-weight:400}.mx td:first-child{max-width:none;font-size:inherit}.mx th,.mx td{padding:8px 6px}}
+.tbl.txt{overflow-x:hidden}.tbl.txt th:first-child,.tbl.txt td:first-child{position:static}
+.tbl.txt th,.tbl.txt td{white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}.tbl.txt td:first-child{font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.75rem;color:var(--mut);margin:8px 2px 0}
 @media(min-width:560px){.legend{display:none}}
 section{display:none}section.on{display:block}
@@ -76,6 +84,8 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
   <button class="tab" data-t="gtm"><b>🧲</b>Go-to-market</button>
   <button class="tab" data-t="fit"><b>🧩</b>Our fit</button>
   <button class="tab" data-t="paths"><b>🚀</b>Paths</button>
+  <button class="tab" data-t="play"><b>📘</b>Playbook</button>
+  <button class="tab" data-t="upd"><b>🆕</b>Updates</button>
 </nav>
 
 <!-- ============ LANDSCAPE ============ -->
@@ -305,6 +315,52 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
     </ul>
   </div>
 
+
+  <h3 id="buyers">Who pays whom · documented deals <span class="pill pG">researched 2026-12-19</span></h3>
+  <div class="tbl txt"><table>
+    <thead><tr><th>Seller</th><th>Buyer</th><th>What · when</th><th>Buyer's stated reason</th></tr></thead>
+    <tbody>
+      <tr><td>NewsGuard</td><td>Microsoft</td><td>Edge, MSN, Bing, Search Coach; library programme sponsor · since 2018</td><td>source-reliability tools, digital literacy, evidence for EU disinformation code reports</td></tr>
+      <tr><td>NewsGuard</td><td>Publicis Groupe (also investor)</td><td>RANS inclusion/exclusion lists + HealthGuard · May 2021</td><td>stop ads funding misinformation; restore revenue to quality news that keyword blocklists cut off</td></tr>
+      <tr><td>NewsGuard</td><td>IPG, PubMatic, TripleLift, GumGum, Meltwater, Teads (2026)</td><td>data feeds into ad buying / SSP floors</td><td>brand suitability beyond keyword blocking</td></tr>
+      <tr><td>Ad Fontes</td><td>The Trade Desk, Index Exchange, Viant, Channel Factory, Basis, Pixability, Comscore, Sightly</td><td>segments + API in the Data Platform; Comscore reach data added Oct 2022</td><td>real-time signals inside the DSP/SSP they already use</td></tr>
+      <tr><td>Ad Fontes</td><td>Scripps News</td><td>agreed to have its content rated · Apr 2024</td><td>a publisher buying proof of quality</td></tr>
+      <tr><td>Ad Fontes</td><td>Ground News</td><td>pays for ratings (Otero to CJR, 2025)</td><td>an aggregator licensing instead of building</td></tr>
+      <tr><td>AllSides</td><td>30–40 newsrooms</td><td>Media Bias Audits + Balance Certification</td><td>show audiences the outlet is balanced</td></tr>
+      <tr><td>AllSides</td><td>Poynter-Koch fellowship, Charles Koch Foundation</td><td>50% of a fellow's salary for a year; grants</td><td>philanthropy, not purchase</td></tr>
+      <tr><td>Tangle</td><td>readers + direct-sold ads</td><td>2025: $4.15M — 85% subs ($59/yr), 15% ads ($500k); 12 staff</td><td>one trusted daily read</td></tr>
+      <tr><td>Verity</td><td>nobody</td><td>donor-funded (Future of Life Institute); partner Metaculus</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two" style="margin-top:10px">
+    <div class="card"><b>What each buyer type asks for</b><ul>
+      <li><b>Ad agencies:</b> inclusion/exclusion lists, "integrity beyond keywords", revenue back to quality news</li>
+      <li><b>Ad-tech / platforms:</b> real-time signals in the DSP/SSP, an API, annual contracts; Ad Fontes Pro from $250/month, value-tiered</li>
+      <li><b>Tech platforms (Microsoft):</b> trust UX for users + evidence for regulators</li>
+      <li><b>Publishers:</b> a badge or rating they can show readers and advertisers</li>
+      <li><b>Aggregators (Ground News):</b> licensed inputs rather than building their own</li>
+      <li><b>Schools, libraries, governments:</b> no first-hand buyer quotes or prices found; the only public-sector link is Microsoft sponsoring NewsGuard's library programme — slow path, verify before investing time</li></ul></div>
+    <div class="card"><b>⚠ The 2025–26 turn</b><ul>
+      <li>Jun 2025: FTC order on the Omnicom–IPG merger bars denying ad dollars over political viewpoint; NewsGuard says it barred Omnicom from using its ratings</li>
+      <li>Feb 2026: NewsGuard sues the FTC over a demand for all documents since 2018, incl. subscriber lists; FTC later withdrew it</li>
+      <li>Apr 2026: Dentsu, Publicis, WPP agree to end "uniform brand-safety standards" built on vendors like NewsGuard</li>
+      <li><b>Read-out:</b> viewpoint ratings sold to ad buyers became a legal liability, and that revenue sits with a handful of holding companies. <b>Factual provenance</b> — the official figure, the paper, the treaty, with its source — carries none of that risk. That is our lane</li></ul>
+      <p class="src">Unconfirmed this pass (do not cite): Ad Fontes–Meta/Newsela, AllSides–Newsweek, Ground News–Straight Arrow licensing, NewsGuard AI-lab or US-government contracts.</p></div>
+  </div>
+  <details><summary>Sources (10)</summary><ul class="src">
+    <li><a href="https://www.newsguardtech.com/insights/how-microsoft-uses-newsguard-to-support-its-trusted-transparent-technology/">NewsGuard · How Microsoft uses NewsGuard</a></li>
+    <li><a href="https://www.pharmalive.com/newsguard-publicis-groupe-partner-to-combat-misinformation-and-disinformation-on-behalf-of-advertising-clients/">PharmaLive · NewsGuard–Publicis (2021)</a></li>
+    <li><a href="https://www.cbinsights.com/company/newsguard/customers">CB Insights · NewsGuard customers</a></li>
+    <li><a href="https://adfontesmedia.com/press-releases/">Ad Fontes · Press releases (partners)</a></li>
+    <li><a href="https://www.adexchanger.com/brand-safety/ad-fontes-raises-4-2-million-to-confront-misinformation-and-bias-in-media/">AdExchanger · Ad Fontes $4.2M</a></li>
+    <li><a href="https://adfontesmedia.com/?p=91858">Ad Fontes · B2B pricing</a></li>
+    <li><a href="https://www.allsides.com/blog/allsides-biased-about-our-biases-partners-and-funding">AllSides · Partners and funding</a></li>
+    <li><a href="https://pressgazette.co.uk/newsletters/politics-newsletter-makes-nearly-4m-in-subs-despite-giving-most-content-away/">Press Gazette · Tangle 2025 revenue</a></li>
+    <li><a href="https://www.ftc.gov/news-events/news/press-releases/2025/06/ftc-prevents-anticompetitive-coordination-global-advertising-merger">FTC · Omnicom–IPG order (Jun 2025)</a></li>
+    <li><a href="https://www.newsguardtech.com/press/why-weve-just-sued-the-government/">NewsGuard · Why we've just sued the government (Feb 2026)</a></li>
+    <li><a href="https://www.mediapost.com/publications/article/414325/ftc-dentsu-publicis-wpp-to-discontinue-brand-s.html">MediaPost · Dentsu, Publicis, WPP consent order (Apr 2026)</a></li>
+  </ul></details>
+
   <div class="card">
     <h3>So for Common Ground</h3>
     <ul>
@@ -372,7 +428,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 <section id="paths">
   <h2>Break it up: 5 products inside one atlas</h2>
   <p class="sub">Each panel of today's page already maps to a product with a proven payer.</p>
-  <div class="tbl"><table>
+  <div class="tbl txt"><table>
     <thead><tr><th>Today's panel</th><th>Product</th><th>Who pays · proof</th><th>Cost to ship</th></tr></thead>
     <tbody>
       <tr><td>Sources + Search</td><td><b>Record Check</b> browser ext.</td><td>readers · Ground/NewsGuard ext.</td><td>low</td></tr>
@@ -460,9 +516,172 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
   </details>
 </section>
 
+
+<!-- ============ PLAYBOOK ============ -->
+<section id="play">
+  <h2>Playbook · two people, zero budget, highest odds</h2>
+  <p class="sub">Built from the five case studies. Each stage has a gate: numbers we must hit before spending time on the next. We revise it together as the Updates tab grows.</p>
+
+  <div class="card">
+    <h3>Them vs us</h3>
+    <div class="tbl txt"><table>
+      <thead><tr><th></th><th>They had</th><th>We have</th></tr></thead>
+      <tbody>
+        <tr><td>Founders</td><td>media execs, patent attorney, journalist, ex-NASA</td><td>systems engineer + AI agents, 20 yrs defence/commercial, KR·ZH·JA</td></tr>
+        <tr><td>Money</td><td>$6M seed · $4.2M A · $1M RegCF · $0 (Tangle)</td><td>$0 · near-zero run cost</td></tr>
+        <tr><td>Workforce</td><td>rating panels, writers, sponsorship team</td><td>zero-token pipeline, review loop, agents</td></tr>
+        <tr><td>Asset</td><td>ratings of outlets</td><td>primary record of 7 powers, verified URLs</td></tr>
+        <tr><td>Time to first $</td><td>8–14 months each</td><td>same clock — plan for it</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3>11 lessons → our move</h3>
+  <div class="two">
+    <div class="card"><b>1 · Free artifact that spreads</b><div class="sub">Otero's chart, Saul's email, Ground's app</div>→ nightly auto-generated <b>record cards</b> (image + alt text) per pair: "US–CN trade: $X, ↓Y% since 2018 · 1,204 co-authored papers"</div>
+    <div class="card"><b>2 · Answering inbound is the MVP</b><div class="sub">Otero: LinkedIn replies became the company</div>→ one public inbox + a "request a record card" form; every ask logged as a GitHub issue; answer within 24 h</div>
+    <div class="card"><b>3 · First customer = distributor</b><div class="sub">Microsoft, Publicis, Living Room Conversations, 1440</div>→ give geopolitics creators and newsletters a free embeddable chart with attribution; one of them becomes the first paying API user</div>
+    <div class="card"><b>4 · Survey before paywall</b><div class="sub">Saul: 20–30% said yes → 20% converted day one</div>→ no price until 5k free users <i>and</i> a survey ≥ 20% "would pay"</div>
+    <div class="card"><b>5 · 14 months of free</b><div class="sub">Ground's own words</div>→ budget 12 months of free; measure retention, not revenue</div>
+    <div class="card"><b>6 · Borrow, don't build</b><div class="sub">Ground borrowed three rating systems</div>→ we show AllSides ratings (CC BY-NC, attributed) in the free extension; licence only if we go commercial with them</div>
+    <div class="card"><b>7 · Sell the system, not the site</b><div class="sub">AllSides: 72% from services</div>→ the atlas pipeline itself (collectors, verification, review loop) is a product for newsrooms and schools</div>
+    <div class="card"><b>8 · Fans fund you when VCs won't</b><div class="sub">Indiegogo, WeFunder RegCF</div>→ crowdfund only after 10k fans; until then, grants with a fiscal sponsor (Tangle's route)</div>
+    <div class="card"><b>9 · Buy attention across the spectrum</b><div class="sub">Ground: 1,862 creator deals / half-year</div>→ we can't pay; so we <i>supply</i> creators: free charts, data, quotes, "source: Common Ground" — reverse sponsorship</div>
+    <div class="card"><b>10 · One channel can be switched off</b><div class="sub">NewsGuard vs FTC 2025–26; three holding companies ended uniform brand-safety standards</div>→ never &gt;40% of revenue from one buyer type; keep readers + institutions + data</div>
+    <div class="card"><b>11 · Don't sell opinions about outlets</b><div class="sub">Viewpoint ratings became a legal liability in 2025–26</div>→ sell factual provenance: the figure, the paper, the treaty, with its source. No ideology claim to litigate</div>
+  </div>
+
+  <h3>Stages and gates</h3>
+  <div class="card">
+    <div class="stage"><div class="n">0</div><div><b>Spread engine</b> · weeks 1–4<ul>
+      <li>Agent builds record cards nightly from the pipeline (zero tokens: templates + data)</li>
+      <li>Auto-post to X, Bluesky, LinkedIn, Reddit r/geopolitics; one weekly digest email</li>
+      <li>Inbound inbox + request form; every ask → issue</li></ul>
+      <span class="gate">Gate → 1,000 visitors/wk · 3 unsolicited asks · 1 repost by a 100k+ account</span></div></div>
+    <div class="stage"><div class="n">1</div><div><b>Record Check extension</b> · months 1–3<ul>
+      <li>On any article about the 7 powers: side panel with the 3 numbers behind it, source links, cooperation counter</li>
+      <li>Beyond competitors: primary data · non-English sources · "has this number moved since the claim" · one-tap share card · zero tracking</li>
+      <li>Chrome first; Safari when 1k installs</li></ul>
+      <span class="gate">Gate → 1,000 installs · 30% weekly active · survey ≥ 20% would pay</span></div></div>
+    <div class="stage"><div class="n">2</div><div><b>Distributors</b> · months 3–6<ul>
+      <li>Free embed widget for 10 newsletters/creators; first paid API user</li>
+      <li>Grant applications with a fiscal sponsor; first school/university pilot (Korea–Japan–Taiwan corridor)</li>
+      <li>First part-time curator paid from grant or API</li></ul>
+      <span class="gate">Gate → 1 paying distributor · 1 grant decision · 10k free users</span></div></div>
+    <div class="stage"><div class="n">3</div><div><b>Monetise on 3 legs</b> · months 6–12<ul>
+      <li>Pro extension $30/yr · Data licence tiers (Ad Fontes shape) · Institutions (AllSides shape)</li>
+      <li>Crowdfund from fans once 10k+; advisors from IR academia</li></ul>
+      <span class="gate">Gate → $10k/month, no leg &gt; 40%</span></div></div>
+  </div>
+
+  <h3>What runs itself vs what stays human</h3>
+  <div class="two">
+    <div class="card"><b>🤖 Agentic / zero-token</b><ul>
+      <li>Data collection, validation, self-healing (exists)</li>
+      <li>Record-card images + alt text from templates</li>
+      <li>Posting, digest email, reply drafts for inbound</li>
+      <li>Extension story↔data matching (keyword map + synonyms file)</li>
+      <li>Review digests, search-gap triage, weekly revise PRs (exists)</li>
+      <li>Grant-deadline tracker, CRM of distributor leads</li></ul></div>
+    <div class="card"><b>🧑 Human (you + me, then a curator)</b><ul>
+      <li>Verification of every curated entry — the trust core</li>
+      <li>Choosing what a record card <i>claims</i></li>
+      <li>Distributor conversations, pilots, pricing</li>
+      <li>Grant narratives, fiscal-sponsor relationship</li>
+      <li>Hiring the first curator; advisor relationships</li></ul></div>
+  </div>
+
+  <h3>Talent, as we go</h3>
+  <div class="card"><ul>
+    <li><b>Hire 1 (month 3–6):</b> part-time curator/verifier — IR grad student or retired analyst; paid per verified entry from first grant/API revenue</li>
+    <li><b>Advisors (free):</b> 2–3 academics in Korea/Japan/Taiwan IR; one newsletter operator; one ex-ad-agency brand-safety person for the data-licence path</li>
+    <li><b>Recruiting funnel:</b> the review widget + GitHub issues already show who cares; invite the top 5 contributors</li>
+    <li><b>Skip for now:</b> sales team, writers, rating panels — the case studies show these are the costs that kept AllSides unprofitable</li></ul></div>
+
+
+  <h3>Funding ladder · $0 → $10k/month <span class="pill pG">researched 2026-12-19</span></h3>
+  <div class="card">
+    <div class="svgbox" style="padding:4px"><svg viewBox="0 0 360 170">
+      <g font-size="8.5" fill="#e8eef5">
+      <rect x="6" y="130" width="54" height="30" rx="7" fill="#121923" stroke="#243040"/><text x="33" y="143" text-anchor="middle">$0 ship</text><text x="33" y="154" text-anchor="middle" fill="#8fa1b5" font-size="7">free + private</text>
+      <rect x="64" y="110" width="54" height="50" rx="7" fill="#121923" stroke="#243040"/><text x="91" y="124" text-anchor="middle">KPF 언론진흥</text><text x="91" y="136" text-anchor="middle" fill="#8fa1b5" font-size="7">≤ ₩30M · Mar–Apr</text><text x="91" y="148" text-anchor="middle" fill="#8fa1b5" font-size="7">pre-founders OK</text>
+      <rect x="122" y="92" width="54" height="68" rx="7" fill="#121923" stroke="#243040"/><text x="149" y="106" text-anchor="middle">RJI fellowship</text><text x="149" y="118" text-anchor="middle" fill="#8fa1b5" font-size="7">$75–100k · 8 mo</text><text x="149" y="130" text-anchor="middle" fill="#8fa1b5" font-size="7">open-source tools</text><text x="149" y="142" text-anchor="middle" fill="#8fa1b5" font-size="7">deadline ~Feb</text>
+      <rect x="180" y="76" width="54" height="84" rx="7" fill="#121923" stroke="#243040"/><text x="207" y="90" text-anchor="middle">fiscal sponsor</text><text x="207" y="102" text-anchor="middle" fill="#8fa1b5" font-size="7">LION / INN list</text><text x="207" y="114" text-anchor="middle" fill="#8fa1b5" font-size="7">tax-deductible gifts</text><text x="207" y="126" text-anchor="middle" fill="#8fa1b5" font-size="7">unlocks US grants</text>
+      <rect x="238" y="58" width="54" height="102" rx="7" fill="#121923" stroke="#243040"/><text x="265" y="72" text-anchor="middle">Pro $3–5/mo</text><text x="265" y="84" text-anchor="middle" fill="#8fa1b5" font-size="7">NewsGuard price</text><text x="265" y="96" text-anchor="middle" fill="#8fa1b5" font-size="7">330 subs = $1k</text><text x="265" y="108" text-anchor="middle" fill="#8fa1b5" font-size="7">2–3k subs = $10k</text>
+      <rect x="296" y="36" width="58" height="124" rx="7" fill="#15423a" stroke="#5fd3a8"/><text x="325" y="50" text-anchor="middle" fill="#aef0d5">Reg CF crowd</text><text x="325" y="62" text-anchor="middle" fill="#aef0d5" font-size="7">Ad Fontes $343k '21</text><text x="325" y="74" text-anchor="middle" fill="#aef0d5" font-size="7">AllSides $682k '26</text><text x="325" y="86" text-anchor="middle" fill="#aef0d5" font-size="7">736 investors</text><text x="325" y="98" text-anchor="middle" fill="#aef0d5" font-size="7">only with traction</text>
+      </g></svg></div>
+    <ul>
+      <li><b>Ad Fontes:</b> Indiegogo 2018 (goal $50k) → Wefunder $343k at $5M (2021) → $226k at $8.2M (2022) → Reg D $1.6M + $3.6M → Series A $4.2M (Jul 2023, Aion Ventures). Five years of small rounds before the "big" one</li>
+      <li><b>AllSides:</b> first public raise only in 2026 — $682k from 736 investors on Wefunder, 14 years after founding</li>
+      <li><b>Ground News:</b> Canadian IRAP wage support $72k (2020); Velocity incubator since 2015; equity backers undisclosed</li>
+      <li><b>Tangle:</b> fiscal sponsor Journalism Funding Partners (501c3) → tax-deductible donations; a foundation "planning grant" paid for the lawyers</li>
+      <li><b>Verity:</b> $3.25M general-support grant from the Future of Life Institute (2024) — founder network, not repeatable</li>
+      <li>Not verified this pass: Knight, Newmark, Mozilla, Omidyar, Democracy Fund, Taiwan/Japan programmes — queued for the next update</li>
+    </ul>
+    <details><summary>Sources (9)</summary><ul class="src">
+      <li><a href="https://kingscrowd.com/ad-fontes-media-on-wefunder-2022/">KingsCrowd · Ad Fontes rounds</a></li>
+      <li><a href="https://adfontesmedia.com/ad-fontes-media-raises-4-2-million-funding/">Ad Fontes · $4.2M Series A</a></li>
+      <li><a href="https://wefunder.com/allsides">Wefunder · AllSides</a></li>
+      <li><a href="https://search.open.canada.ca/grants/record/nrc-cnrc%2C172-2020-2021-Q3-961326%2Ccurrent">Open Canada · IRAP grant to Snapwise</a></li>
+      <li><a href="https://www.readtangle.com/otherposts/case-for-support/">Tangle · Case for support (fiscal sponsor)</a></li>
+      <li><a href="https://lionpublishers.com/here-are-9-organizations-that-will-fiscally-sponsor-news-businesses/">LION · 9 fiscal sponsors for news businesses</a></li>
+      <li><a href="https://futureoflife.org/grant/improve-the-news-foundation/">FLI · $3.25M grant to Improve the News</a></li>
+      <li><a href="https://www.venturesquare.net/announcement/1046626">VentureSquare · 한국언론진흥재단 2026 미디어 스타트업 지원</a></li>
+      <li><a href="https://rjionline.org/news/introducing-the-2026-2027-rji-fellows/">RJI · 2026–27 fellows</a></li>
+    </ul></details>
+  </div>
+
+  <h3>Extension landscape → what we build differently <span class="pill pG">researched 2026-12-19</span></h3>
+  <div class="two">
+    <div class="card"><b>What exists</b><ul>
+      <li><b>Ground News Bias Checker:</b> ~40k Chrome users, 3.9★. Shows who covers the story + bias/factuality</li>
+      <li><b>NewsGuard:</b> ~$3/month, 2-week trial; was free in Edge 2020, no longer</li>
+      <li><b>The Factual:</b> acquired by Yahoo 2022 (an exit route exists)</li>
+      <li><b>MBFC, Biasly:</b> rating badges only</li></ul>
+      <b>Top complaints (Ground, Firefox 1–2★)</b><ul>
+      <li>Asks for access to <i>all</i> websites, sends visited URLs home</li>
+      <li>Breaks page layouts, spikes CPU</li>
+      <li>Users ask for a whitelist</li></ul></div>
+    <div class="card"><b>Record Check — the brief</b><ul>
+      <li>🔒 Whitelist-only (news domains), all matching <b>on-device</b>, zero URLs sent — the exact opposite of the top complaint</li>
+      <li>📊 Primary figure behind the claim, with its official source link</li>
+      <li>⏱ "Has this number moved since the article?" — time-series from the nightly data</li>
+      <li>🤝 Cooperation counter next to every conflict story</li>
+      <li>🌏 Korean · Chinese · Japanese sources, not only English</li>
+      <li>🖼 One-tap record card to share — the spread engine lives inside the extension</li>
+      <li>🪶 Side panel, never injected into the article — no layout breakage</li>
+      <li>Nobody verified to offer rows 2–5 today</li></ul>
+      <details><summary>Sources (4)</summary><ul class="src">
+        <li><a href="https://chromewebstore.google.com/detail/agleiimpggapjekcdhdjbmegjbbkleie">Chrome Web Store · Ground News Bias Checker</a></li>
+        <li><a href="https://addons.mozilla.org/en-US/firefox/addon/ground-news-bias-checker/reviews/?score=1">Mozilla · Ground News 1★ reviews</a></li>
+        <li><a href="https://onmsft.com/?p=187200">OnMSFT · NewsGuard Edge extension goes paid</a></li>
+        <li><a href="https://www.axios.com/2022/09/06/yahoo-factual-credibility-ratings">Axios · Yahoo acquires The Factual</a></li>
+      </ul></details></div>
+  </div>
+
+  <h3>Questions to settle (tick when decided)</h3>
+  <div class="card" id="qs">
+    <div class="q"><input type="checkbox" id="q1"><div><label for="q1"><b>Who is user #1?</b></label><div class="d">Default: the curious reader who already follows geopolitics creators (Ground's audience). Analysts and journalists come later via the data path.</div></div></div>
+    <div class="q"><input type="checkbox" id="q2"><div><label for="q2"><b>Which pair first?</b></label><div class="d">Default: US–China (largest audience, richest data). Korea-corridor pairs second — your language edge.</div></div></div>
+    <div class="q"><input type="checkbox" id="q3"><div><label for="q3"><b>Entity: for-profit, PBC, or nonprofit + fiscal sponsor?</b></label><div class="d">Default: keep it a project under Datazen; add a fiscal sponsor (Tangle's route) for grants; decide on a PBC at Stage 3.</div></div></div>
+    <div class="q"><input type="checkbox" id="q4"><div><label for="q4"><b>Data licence?</b></label><div class="d">Default: code MIT, curated data CC BY 4.0, excluding © UN Comtrade; commercial API tier is service + freshness, not ownership.</div></div></div>
+    <div class="q"><input type="checkbox" id="q5"><div><label for="q5"><b>Use AllSides ratings in the extension?</b></label><div class="d">Default: yes, non-commercial with attribution; write to them before Stage 3 (they were burned by Ground News doing it unasked).</div></div></div>
+    <div class="q"><input type="checkbox" id="q6"><div><label for="q6"><b>What does "profitable for years" mean in numbers?</b></label><div class="d">Default: $10k/month with no leg over 40%, under 25 h/week of your time.</div></div></div>
+    <div class="q"><input type="checkbox" id="q7"><div><label for="q7"><b>Name and trademark?</b></label><div class="d">Default: check "Common Ground" collisions (AllSides runs a "Bridging Community"; a "Common Ground" news brand may exist) before the extension ships.</div></div></div>
+    <div class="q"><input type="checkbox" id="q8"><div><label for="q8"><b>How much of your 20–30 h/week goes here?</b></label><div class="d">Default: 6 h/week in Stage 0–1 (mostly reviewing agent output), 10 h in Stage 2 (conversations).</div></div></div>
+  </div>
+</section>
+
+<!-- ============ UPDATES ============ -->
+<section id="upd">
+  <h2>Updates</h2>
+  <p class="sub">Every research pass or strategy change lands here first. Tap one to open what changed. Tabs with a ● have changed since your last visit.</p>
+  <div id="updList"></div>
+</section>
+
 <footer>
   <details style="text-align:left">
-    <summary>NEW as of 2026-12-19 10:40 UTC · swipe + fit fixes</summary>
+    <summary>NEW as of 2026-12-19 13:10 UTC · buyers & deals (see 🆕 tab)</summary>
     <ul class="src">
       <li>↔ swiping inside a wide table, the tab row or a map no longer switches tabs (gesture must start outside scrollable areas and be clearly horizontal)</li>
       <li>📱 tab row now fits any phone width — 6 icon tabs, no sideways scroll</li>
@@ -557,6 +776,26 @@ document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[
   const i=tabs.findIndex(t=>t.classList.contains('on'));const n=dx<0?i+1:i-1;if(tabs[n])go(tabs[n].dataset.t);},{passive:true});
 document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
 document.addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.classList.contains('on'));if(e.key==='ArrowRight'&&tabs[i+1])go(tabs[i+1].dataset.t);if(e.key==='ArrowLeft'&&tabs[i-1])go(tabs[i-1].dataset.t);});
+
+ const UPDATES=[
+ {d:"2026-12-19 13:10 UTC",t:"Who pays whom + the FTC turn",tab:"gtm",b:["🏛 10 documented deals: Microsoft, Publicis, Trade Desk, Comscore, Scripps…","🛒 what each buyer type asks for; schools/gov: no fast path found","⚠ 2025–26 FTC orders make viewpoint ratings a liability → provenance is our lane","📘 lesson 11 added to the Playbook"]},
+ {d:"2026-12-19 12:30 UTC",t:"Playbook, funding ladder, extension brief",tab:"play",b:["📘 10 lessons → our move · 🚦 4 stages with gates","💸 funding ladder: KPF ₩30M, RJI $75–100k, fiscal sponsor, $3–5 Pro, Reg CF","🧩 extension landscape: Ground 40k users, top complaints → our privacy-first brief","🤖/🧑 automation map · talent plan · ☑ 8 questions to settle"]},
+ {d:"2026-12-19 10:40 UTC",t:"Swipe + fit fixes",tab:"show",b:["↔ swiping inside tables / tab row no longer flips tabs","📱 tab row and matrix fit 360 px"]},
+ {d:"2026-12-19 10:10 UTC",t:"Go-to-market tab",tab:"gtm",b:["🧲 0→1 stories, funnels, labour vs automation per player"]},
+ {d:"2026-12-19 09:20 UTC",t:"First version",tab:"map",b:["🗺 landscape · 👁 matrix · 💰 money · 🧩 fit · 🚀 paths"]}
+];
+(function(){const L=document.getElementById('updList');
+ L.innerHTML=UPDATES.map((u,i)=>`<div class="card upd"><time>${u.d}</time><div class="k" style="font-size:1.05rem">${u.t}</div><ul>${u.b.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn pri" data-open="${u.tab}">Open ↗</button></div>`).join('');
+ L.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.open)));
+ let seen=null;try{seen=localStorage.getItem('cg.bm.seen')}catch(e){}
+ const latest=UPDATES[0].d;
+ if(seen&&seen!==latest){const changed=new Set(UPDATES.filter(u=>u.d>seen).map(u=>u.tab));changed.add('upd');
+   tabs.forEach(t=>{if(changed.has(t.dataset.t)){const d=document.createElement('i');d.className='dot';t.appendChild(d);}});}
+ try{localStorage.setItem('cg.bm.seen',latest)}catch(e){}
+ document.querySelectorAll('#qs input').forEach(c=>{try{c.checked=localStorage.getItem('cg.bm.'+c.id)==='1'}catch(e){};c.closest('.q').classList.toggle('done',c.checked);
+   c.addEventListener('change',()=>{try{localStorage.setItem('cg.bm.'+c.id,c.checked?'1':'0')}catch(e){};c.closest('.q').classList.toggle('done',c.checked)});});
+})();
+
 const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem('cg.bm.tab')}catch(e){}
 if(h&&document.getElementById(h))go(h);else if(saved&&document.getElementById(saved))go(saved);
 </script>
