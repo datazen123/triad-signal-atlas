@@ -212,3 +212,53 @@ I did not substitute numbers from memory. Options:
 (a) In the Action, download the xlsx, unzip it with `zipfile`, and parse `xl/sharedStrings.xml` + `xl/worksheets/sheet*.xml` with
     `xml.etree` (stdlib only). Table 1 holds destination rows × origin columns, by year.
 (b) Extract the 12 values by hand once into a committed CSV. The data is updated only every few years.
+
+## 11. OpenAlex field grouping + top papers — VERIFIED live 2026-12-19 (sandbox curl + collector run)
+
+`GET https://api.openalex.org/works?filter=authorships.institutions.country_code:US,authorships.institutions.country_code:CN,publication_year:2023-2025&group_by=primary_topic.field.id&per-page=200`
+
+```
+"meta": {"count": 205527, "db_response_time_ms": 7, "page": 1, "per_page": 200, "groups_count": 26, ...}
+"group_by": [{"key": "https://openalex.org/fields/27", "key_display_name": "Medicine", "count": 29418},
+             {"key": "https://openalex.org/fields/22", "key_display_name": "Engineering", "count": 24484},
+             {"key": "https://openalex.org/fields/17", "key_display_name": "Computer Science", "count": 24353}, ...]
+```
+- 26 groups returned, already sorted by count desc ("order": "most works first"). Keys are field URLs; use `key_display_name`.
+
+`...&sort=cited_by_count:desc&per-page=2&select=id,doi,title,publication_year,cited_by_count,primary_topic,open_access,authorships`
+
+- `select=` works with every field above (`results[0]` keys: `authorships, cited_by_count, doi, id, open_access, primary_topic, publication_year, title`).
+- `authorships` for a 7-author paper was 5,839 bytes on its own; **dropped from the collector's select** (the pair key already names the two countries).
+- Sample `results[0]` (authorships removed):
+```
+{"id": "https://openalex.org/W4321232185", "doi": "https://doi.org/10.1007/978-3-031-25066-8_9",
+ "title": "Swin-Unet: Unet-Like Pure Transformer for Medical Image Segmentation", "publication_year": 2023, "cited_by_count": 8548,
+ "primary_topic": {"id": "https://openalex.org/T10052", "display_name": "Medical Image Segmentation Techniques", "score": 0.9819,
+   "subfield": {"id": "https://openalex.org/subfields/1707", "display_name": "Computer Vision and Pattern Recognition"},
+   "field": {"id": "https://openalex.org/fields/17", "display_name": "Computer Science"},
+   "domain": {"id": "https://openalex.org/domains/3", "display_name": "Physical Sciences"}},
+ "open_access": {"is_oa": true, "oa_status": "green", "oa_url": "https://arxiv.org/pdf/2105.05537", "any_repository_has_fulltext": true}}
+```
+- `doi` can be null; fall back to `id` (an https URL) for the paper link. `primary_topic` can be null; guard it.
+- Full collector run (21 pairs): exactly 70 calls, 34 s with 0.3 s pauses, payload 97 KB, validate() clean. `meta.cost_usd` 0.0001 per call is informational.
+
+## 12. CelesTrak GP group lists (gp.php?GROUP=…&FORMAT=csv) — header VERIFIED live via urllib; WebFetch robots-blocked
+
+- WebFetch: `robots_disallowed` for `celestrak.org/NORAD/elements/gp.php` (same as satcat.csv, section 7). urllib with our User-Agent works,
+  but CelesTrak resets connections on quick repeat downloads (`[Errno 104] Connection reset by peer` on the 2nd–3rd hit within a minute).
+  Keep one fetch per group per run and the 0.3 s pause; a failed group is skipped and counted in `purpose_groups_failed`.
+- `GROUP=stations&FORMAT=csv` returned a CSV whose header starts
+  `OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS…`
+  and whose first data row was (17 fields, OMM keyword order):
+  `ISS (ZARYA),1998-067A,2026-12-18T13:05:57.703200,15.49916203,.0006943,51.6317,107.6396,142.0852,218.0627,0,U,25544,999,60033,.73773E-4,.3744E-4,0`
+  `csv.DictReader` gave `{'OBJECT_NAME': 'ISS (ZARYA)', 'OBJECT_ID': '1998-067A', 'NORAD_CAT_ID': '25544'}`, so the full header is the
+  standard OMM set `…,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT`.
+- Docs (`NORAD/documentation/gp-data-formats.php`, fetched 2026-12-18): FORMAT is optional and defaults to CSV since 2026-05-09; {QUERY}
+  values must be uppercase (`GROUP`, `CATNR`, `SPECIAL`…); CSV uses OMM keywords; catalog numbers went 6-digit on 2026-07-11 (CSV is unaffected).
+- GROUP names on `NORAD/elements/` (2026-12-18): special-interest `last-30-days, stations, visual, active, analyst, *-debris`;
+  weather/earth `weather, resource, sar, sarsat, dmc, tdrss, argos, planet, spire`; comms `geo, intelsat, ses, eutelsat, telesat, starlink,
+  oneweb, qianfan, hulianwang, kuiper, iridium-NEXT, orbcomm, globalstar, amateur, satnogs, x-comm, other-comm`; nav `gnss, gps-ops, glo-ops,
+  galileo, beidou, sbas`; science `science, geodetic, engineering, education`; misc `military, radar, cubesat`.
+  The old `nnss` and `musson` navigation groups no longer appear. The collector fetches 35 of these (see `PURPOSE_GROUPS`).
+- An unknown/empty GROUP is believed to return the plain text `No GP data found` (not live-confirmed: the connection was reset); the collector
+  treats any response without a `NORAD_CAT_ID` header as a failed group, which covers that case either way.

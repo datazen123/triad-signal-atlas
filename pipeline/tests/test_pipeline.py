@@ -26,10 +26,31 @@ def J(obj):
     return json.dumps(obj).encode()
 
 
+OA_FIELDS = [(27, "Medicine", 29418), (22, "Engineering", 24484), (17, "Computer Science", 24353), (31, "Physics and Astronomy", 20000),
+             (25, "Materials Science", 18000), (16, "Chemistry", 15000), (13, "Biochemistry, Genetics and Molecular Biology", 12000),
+             (19, "Earth and Planetary Sciences", 5000)]
+
+
 def oa_response(url, **_):
+    """Shapes verified live 2026-12-19 (see API_NOTES.md section 11)."""
     base = 4000 if "CN" in url and "US" in url else 900
-    return J({"meta": {"count": 1, "page": 1, "per_page": 200, "groups_count": 26}, "group_by": [{"key": str(y), "key_display_name": str(y), "count": base + (y - 2000) * 50}
-                                                   for y in range(2000, 2026)]})
+    meta = {"count": 205527, "db_response_time_ms": 7, "page": 1, "per_page": 200, "groups_count": 26}
+    if "group_by=primary_topic.field.id" in url:
+        return J({"meta": meta, "group_by": [{"key": f"https://openalex.org/fields/{i}", "key_display_name": name, "count": n}
+                                             for i, name, n in OA_FIELDS]})
+    if "sort=cited_by_count:desc" in url:
+        results = []
+        for i in range(12):
+            results.append({"id": f"https://openalex.org/W{4321232185 + i}", "doi": f"https://doi.org/10.1000/test.{i}" if i % 3 else None,
+                            "title": f"Paper {i}", "publication_year": 2023 + i % 3, "cited_by_count": 8548 - i * 100,
+                            "primary_topic": {"id": "https://openalex.org/T10052", "display_name": "Medical Image Segmentation Techniques",
+                                              "score": 0.98, "subfield": {"id": "https://openalex.org/subfields/1707", "display_name": "Computer Vision and Pattern Recognition"},
+                                              "field": {"id": "https://openalex.org/fields/17", "display_name": "Computer Science"},
+                                              "domain": {"id": "https://openalex.org/domains/3", "display_name": "Physical Sciences"}},
+                            "open_access": {"is_oa": i % 2 == 0, "oa_status": "green", "oa_url": None, "any_repository_has_fulltext": False}})
+        return J({"meta": dict(meta, per_page=12, groups_count=None), "results": results})
+    return J({"meta": meta, "group_by": [{"key": str(y), "key_display_name": str(y), "count": base + (y - 2000) * 50}
+                                         for y in range(2000, 2026)]})
 
 
 def nobel_response(url, **_):
@@ -71,7 +92,26 @@ def portwatch_response(url, **_):
     return J({"features": feats, "exceededTransferLimit": False})
 
 
+GP_HEADER = ("OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,"
+             "EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT")
+
+
+def gp_group_response(url, **_):
+    """gp.php?GROUP=<g>&FORMAT=csv: OMM keyword columns (documented format; live fetch blocked by robots for WebFetch)."""
+    group = url.split("GROUP=")[1].split("&")[0]
+    if group == "education":
+        raise common.FetchError(url, "HTTP 404", 404)
+    if group == "x-comm":
+        return b"No GP data found"  # CelesTrak's plain-text answer for an empty group
+    ids = {"starlink": range(0, 1200), "beidou": range(1300, 1350), "stations": [25544], "weather": range(1350, 1360)}.get(group, [])
+    rows = [GP_HEADER] + [f"OBJ {i},2022-001A,2026-12-18T00:00:00.000000,15.05,0.0001,53.0,100.0,90.0,270.0,0,U,{i},999,12345,0.0001,0.00001,0"
+                          for i in ids]
+    return "\n".join(rows).encode()
+
+
 def satcat_response(url, **_):
+    if "gp.php?GROUP=" in url:
+        return gp_group_response(url)
     rows = ["OBJECT_NAME,OBJECT_ID,NORAD_CAT_ID,OBJECT_TYPE,OPS_STATUS_CODE,OWNER,LAUNCH_DATE,LAUNCH_SITE,DECAY_DATE,"
             "PERIOD,INCLINATION,APOGEE,PERIGEE,RCS,DATA_STATUS_CODE,ORBIT_CENTER,ORBIT_TYPE",
             "SPUTNIK 1,1957-001B,2,PAY,D,CIS,1957-10-04,TYMSC,1958-01-03,96.10,65.00,1080,64,,,EA,IMP"]
@@ -80,8 +120,8 @@ def satcat_response(url, **_):
     for i in range(300):
         rows.append(f"CN {i},X,{i},PAY,+,PRC,2023-05-01,JSC,,95.1,53.0,550,540,,,EA,ORB")
     rows.append("CN DEB,X,9,DEB,D,PRC,2023-05-01,JSC,,95.1,53.0,550,540,,,EA,ORB")
-    for code in ("GREC", "POR", "ESA"):
-        rows.append(f"{code} SAT,X,1,PAY,+,{code},2021-01-01,FRGUI,,95.1,53.0,550,540,,,EA,ORB")
+    for n, code in enumerate(("GREC", "POR", "ESA")):
+        rows.append(f"{code} SAT,X,{9000 + n},PAY,+,{code},2021-01-01,FRGUI,,95.1,53.0,550,540,,,EA,ORB")
     rows.append("ISS (ZARYA),1998-067A,25544,PAY,+,ISS,1998-11-20,TYMSC,,92.97,51.63,425,416,399.0524,,EA,ORB")
     return "\n".join(rows).encode()
 
@@ -181,6 +221,38 @@ class CollectorTests(Base):
         p = self.check(openalex_coauthor)
         self.assertEqual(len(p["pairs"]), 21)
         self.assertEqual(p["pairs"]["US-CN"]["2000"], 4000)
+        self.assertEqual(len(p["fields"]), 21)
+        self.assertEqual(len(p["papers"]), 21)
+        self.assertEqual(p["fields"]["US-CN"][0], {"field": "Medicine", "count": 29418})
+        self.assertEqual([f["count"] for f in p["fields"]["US-CN"]], sorted((f["count"] for f in p["fields"]["US-CN"]), reverse=True))
+        top = p["papers"]["US-CN"][0]
+        self.assertEqual(top["title"], "Paper 0")
+        self.assertEqual(top["cited"], 8548)
+        self.assertEqual(top["field"], "Computer Science")
+        self.assertEqual(top["topic"], "Medical Image Segmentation Techniques")
+        self.assertTrue(top["oa"])
+        self.assertEqual(top["url"], "https://openalex.org/W4321232185", "no DOI -> fall back to the OpenAlex id URL")
+        self.assertEqual(p["papers"]["US-CN"][1]["url"], "https://doi.org/10.1000/test.1")
+        self.assertEqual(len(p["papers"]["US-CN"]), 12)
+        y = common.today().year
+        self.assertEqual(p["window"], f"{y - 3}-{y - 1}")
+
+    def test_openalex_call_budget(self):
+        calls = []
+
+        def counting(url, method="GET"):
+            calls.append(url)
+            return oa_response(url)
+        common.set_transport(counting)
+        openalex_coauthor.collect(None)
+        self.assertLessEqual(len(calls), 70)
+        self.assertTrue(all("per-page=12" in u for u in calls if "sort=cited_by_count" in u))
+        self.assertTrue(all("select=" in u and "authorships" not in u.split("select=")[1] for u in calls if "sort=cited_by_count" in u))
+
+    def test_openalex_validate_rejects_missing_papers(self):
+        p = openalex_coauthor.collect(None)
+        p["papers"]["US-CN"] = p["papers"]["US-CN"][:3]
+        self.assertTrue(any("papers" in msg for msg in openalex_coauthor.validate(p, None)))
 
     def test_nobel(self):
         p = self.check(nobel_bridges)
@@ -205,6 +277,27 @@ class CollectorTests(Base):
         self.assertEqual(p["active_payloads"]["JOINT"], 1)
         self.assertEqual(p["active_payloads"]["EU"], 3)  # Greece, Portugal and ESA all count as EU
         self.assertNotIn("RU", p["active_payloads"])  # decayed Sputnik is not active
+        # purpose: joined to GROUP lists on NORAD_CAT_ID
+        self.assertEqual(p["purpose"]["US"]["communications"], 1200)  # starlink ids 0..1199
+        self.assertEqual(p["purpose"]["US"]["navigation"], 50)         # beidou ids 1300..1349
+        self.assertEqual(p["purpose"]["US"]["earth-observation"], 10)
+        self.assertEqual(p["purpose"]["US"]["other"], 1500 - 1200 - 50 - 10)
+        self.assertEqual(p["purpose"]["CN"], {"communications": 300})  # fixture CN rows share ids 0..299
+        self.assertEqual(p["purpose"]["EU"], {"other": 3})
+        self.assertEqual(sum(p["purpose"]["US"].values()), p["active_payloads"]["US"])
+        self.assertEqual(set(p["purpose"]), {"US", "CN", "RU", "EU", "IN", "JP", "UK"})
+        self.assertEqual(p["purpose_groups_failed"], 2)  # education 404 + x-comm without a header
+        self.assertTrue(any(n.startswith("education") for n in p["purpose_groups_failed_names"]))
+        self.assertEqual(p["purpose_groups_fetched"] + p["purpose_groups_failed"],
+                         sum(len(g) for _, g in celestrak_satcat.PURPOSE_GROUPS))
+        self.assertLessEqual(p["purpose_groups_fetched"] + p["purpose_groups_failed"], 35)
+
+    def test_satcat_validate_flags_empty_purpose(self):
+        p = celestrak_satcat.collect(None)
+        p["purpose"]["US"]["communications"] = 5
+        self.assertTrue(any("communications" in m for m in celestrak_satcat.validate(p, None)))
+        p["purpose_groups_fetched"] = 0
+        self.assertTrue(any("GROUP" in m for m in celestrak_satcat.validate(p, None)))
 
     def test_migrants(self):
         p = self.check(undesa_migrants)
