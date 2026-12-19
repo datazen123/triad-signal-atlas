@@ -219,6 +219,7 @@ table.mx td.self{background:transparent}
 .health-wrap{overflow-x:auto}
 footer .updates{font-size:12px}footer .updates summary{cursor:pointer;font-family:var(--f-mono);color:var(--faint)}footer .updates ul{margin:6px 0 0;padding-left:18px}
 footer{color:var(--faint);font-size:13px;max-width:78ch;display:grid;gap:8px}
+/*__EXTRA_CSS__*/
 
 /* Peace Lab */
 .lab{grid-template-columns:minmax(0,1fr) 400px}
@@ -354,7 +355,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <details class="about"><summary>About this build</summary><div class="status-line" id="statusLine"></div></details>
   </header>
   <nav class="tabbar" aria-label="Sections">
-    <div class="row" id="tabs"><a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-cat">Catalog</a><a href="#sec-health">Data health</a></div>
+    <div class="row" id="tabs"><a href="#sec-peace">Peace Lab</a><a href="#sec-sky">Sources</a><a href="#sec-ch">Channels</a><a href="#sec-web">Powers web</a><a href="#sec-bridges">Bridges</a><a href="#sec-divides" id="navDiv" hidden>Across divides</a><a href="#sec-pulse">Live pulse</a><a href="#sec-ladder">Evidence ladder</a><a href="#sec-cal">Calendar</a><a href="#sec-health">Data health</a></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </nav>
   <div class="panels" id="panels">
@@ -388,12 +389,15 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
 
   <section id="sec-sky" aria-labelledby="h-sky">
     <div class="sec-head">
-      <h2 id="h-sky">The source constellation</h2>
-      <p>Seven pillars, one per power. Each level is a topic. A star sits near the powers it covers; brighter means harder evidence.</p><p class="howto"><span>✥ drag to turn</span><span>✦ hover for evidence</span><span>● tap: details below</span></p>
+      <h2 id="h-sky">Sources</h2>
+      <p>116 primary sources. Sky: a star sits near the powers it covers. Map: where each publisher sits. List: cards to sort.</p><p class="howto"><span>✦ Sky</span><span>🗺 Map</span><span>☰ List</span><span>⚗ filter by evidence, who, language</span></p>
     </div>
+    <div id="srcTools"></div>
     <div class="chips" id="topicChips" role="group" aria-label="Filter by topic"></div>
-    <div class="legend" id="evLegend" aria-label="Evidence classes"></div>
-    <div class="observatory">
+    <div class="legend" id="evLegend" aria-label="Evidence classes" hidden></div>
+    <div id="srcMapWrap" hidden><div id="srcMap"></div></div>
+    <div id="srcListWrap" hidden><span id="countLine" hidden></span><div class="cat" id="cat"></div></div>
+    <div class="observatory" id="skyWrap">
       <div class="sky">
         <canvas id="sky" role="img" aria-label="Rotatable 3D constellation of data sources"></canvas>
         <div class="sky-ui"><div class="btns" id="skyBtns"></div><span class="hint">Drag to rotate · tap a star</span></div>
@@ -441,13 +445,13 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-bridges" aria-labelledby="h-br">
     <div class="sec-head">
       <h2 id="h-br">Bridges: people between powers</h2>
-      <p>People who carried knowledge and trust across borders. Rows: where they came from. Columns: where they worked.</p><p class="howto"><span>◫ pick a measure</span><span>▦ tap a cell</span><span>👤 see who</span></p>
+      <p>People who carried knowledge and trust across borders. Lines run from where they came from to where they worked.</p><p class="howto"><span>◫ pick a measure</span><span>— tap a line or a cell</span><span>👤 see who</span></p>
     </div>
     <div class="index-strip" id="indexStrip"></div>
     <div class="chips" id="metricTabs" role="tablist" aria-label="Measure"></div>
     <div class="chips" id="catChips" role="group" aria-label="Field"></div>
     <div class="bridges">
-      <div><div class="mx-wrap"><table class="mx" id="mx"></table></div><p class="mx-note" id="mxNote"></p></div>
+      <div><div id="brMap"></div><div class="mx-wrap" style="margin-top:12px"><table class="mx" id="mx"></table></div><p class="mx-note" id="mxNote"></p></div>
       <div><h3 id="pairTitle" style="font-size:20px;margin-bottom:10px"></h3><div class="people-list" id="peopleList"></div></div>
     </div>
   </section>
@@ -457,7 +461,8 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
       <h2 id="h-div">Bridges across divides</h2>
       <p id="divAbout"></p>
     </div>
-    <div class="chips" id="divPairs" role="group" aria-label="Filter by pair"></div>
+    <div id="divMap"></div>
+    <div class="chips" id="divPairs" role="group" aria-label="Filter by pair" style="margin-top:12px"></div>
     <div class="stories" id="divStories"></div>
   </section>
 
@@ -480,12 +485,6 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <div class="cadence" id="cadence"></div>
   </section>
 
-  <section id="sec-cat" aria-labelledby="h-cat">
-    <div class="sec-head"><h2 id="h-cat">Source catalog</h2><p>Every star in the constellation, with what to watch and how each is biased. The topic filter above applies here too.</p></div>
-    <div class="toolbar"><input id="q" type="search" placeholder="Search sources, e.g. uranium, satellite, Arctic" aria-label="Search sources"><span class="count-line" id="countLine"></span></div>
-    <div class="cat" id="cat"></div>
-  </section>
-
   <section id="sec-health" aria-labelledby="h-health">
     <div class="sec-head"><h2 id="h-health">Data health</h2><p>Data refreshes daily with no AI in the loop.</p><p class="howto"><span>↻ retries</span><span>⇆ backup endpoints</span><span>🗄 keeps last good</span><span>🕸 archives dead links</span><span>✉ emails if stuck</span></p></div>
     <div id="health"></div>
@@ -496,7 +495,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <span>Method: triangulate. Compare each side's readout of the same meeting, compare what trading partners report about each other, and check claims against physical traces.</span>
     <span>"Bridges" covers documented, sourced contributions only. Inclusion records a specific cross-border act. It is not an endorsement of a person's wider record; caveats are on each card. Birthplaces follow the source, and the card notes when a place is now in another country.</span>
     <span id="footBuild"></span>
-    <details class="updates"><summary>NEW as of 2026-12-19 05:10 UTC</summary><ul><li>🫧 Tapping a star or a peace point no longer opens a pop-up over the shape; the details panel updates, with a small "↓ details below" pill when that panel is off-screen</li><li>🇺🇳 Trade table now carries the "Source: UN Comtrade" credit and record count; use self-assessed as free under the UN re-dissemination policy</li><li>👆 Sections are now swipeable panels with tabs (← → keys too)</li><li>✂ Every lead cut under 200 characters, with a glyph how-to strip</li><li>👍👎 One-tap review on every panel feeds the copy loop</li><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
+    <details class="updates"><summary>NEW as of 2026-12-19 12:00 UTC</summary><ul><li>🗺 World maps: Sources (where publishers sit), Across divides (lines between sides), Bridges (from → to)</li><li>☰ Catalog merged into Sources as a List view with filters and sort</li><li>🔎 Site-wide search as you type (press /)</li><li>📖 Story view for each divide story; paper cards per research pair</li><li>↻ Numbers refresh in the background without losing your place</li><li>🫧 Tapping a star or a peace point no longer opens a pop-up over the shape; the details panel updates, with a small "↓ details below" pill when that panel is off-screen</li><li>🇺🇳 Trade table now carries the "Source: UN Comtrade" credit and record count; use self-assessed as free under the UN re-dissemination policy</li><li>👆 Sections are now swipeable panels with tabs (← → keys too)</li><li>✂ Every lead cut under 200 characters, with a glyph how-to strip</li><li>👍👎 One-tap review on every panel feeds the copy loop</li><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
   </footer>
 </div>
 <svg id="lead" hidden aria-hidden="true"><line id="leadLine" stroke="rgba(159,230,214,.45)" stroke-width="1" stroke-dasharray="3 4"/><circle id="leadDot" r="3" fill="none" stroke="rgba(159,230,214,.45)"/></svg>
@@ -831,7 +830,7 @@ function renderCat(){ const rows=S.filter(matches).sort((a,b)=>'ABCDEF'.indexOf(
   $('#countLine').textContent=`${rows.length} of ${S.length} sources`;
   $('#cat').innerHTML=rows.map(s=>`<div class="row"><div class="nm"><a href="${esc(healed[s.url]||s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${healed[s.url]?'<span class="arch">archived copy</span>':''}<span class="pub">${esc(s.pub)}</span></div><div class="w">${esc(s.watch)}<div class="cv">${esc(s.cav)}</div></div><div class="sidecol"><span class="ev" style="background:${EV[s.ev].hex}">${s.ev} · ${EV[s.ev].name}</span>${covHTML(s.cov)}<span class="pub">${esc(s.cad)}</span><button class="locate" data-id="${s.id}">Show in sky</button></div></div>`).join('')||'<p style="color:var(--muted);padding:16px 0">No sources match that search. Try a broader word.</p>';
   $('#cat').querySelectorAll('.locate').forEach(b=>b.onclick=()=>{select(b.dataset.id);goTo('sec-sky');}); }
-$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderCat();});
+
 
 /* ---------- health ---------- */
 function renderHealth(){ const H=A.health||{}; const cs=H.collectors||{}; const names=Object.keys(cs);
@@ -1472,7 +1471,7 @@ function renderDeck(){ if(!DECK.length) return; const d=DECK[deckI];
   q('#dkSave').onclick=()=>{ const v=q('#dkTxt').value; say($('#deck'),'#dkSt',savedMsg(jadd('deck',null,v.trim()?`${d.title}\n${d.setup}\n\n${v}`:''))); renderTabsOnly(); }; }
 
 /* ---------- Bridges across divides (optional: data/curated/bridges.json; hidden when empty) ---------- */
-const pairKey=b=>b.pair.join('–');
+let pairKey=b=>b.pair.join("–");
 const CONF_B={ok:['ok','sourced',''],check:['pending','check source','Check source: details not yet fully verified against the source.'],unconfirmed:['fail','unconfirmed','Unconfirmed: treat as a lead, not a fact.']};
 const confOf=c=>CONF_B[c]||CONF_B.unconfirmed;
 const srcB=b=>(b.src||[]).map(x=>`<span>${link(x.url,x.label)}${x.lang?`<span class="lang">${esc(x.lang)}</span>`:''}</span>`).join('');
@@ -1526,5 +1525,6 @@ $('#statusLine').innerHTML=`<span>Built ${fmtDate(A.built_at)}</span>${A.live_ur
 $('#footBuild').textContent=`Snapshot built ${A.built_at||'—'}.`;
 renderChips(); renderCat(); renderDyad(); select(selected); renderBridges(); renderPulse(); renderHealth(); setYear(NOW_YEAR,true);
 renderLensChips(); renderLab(); renderDivides(); if(typeof renderDeck==='function') renderDeck();
+/*__EXTRA_JS__*/
 (function loop(){ const b=LAB.breath; if(b&&b.end&&performance.now()>=b.end) endBreath(true); peace.frame(); sky.frame(); web.frame(); requestAnimationFrame(loop); })();
 </script>

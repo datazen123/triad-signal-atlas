@@ -40,7 +40,8 @@ BRIDGE_CONF = {"ok", "check", "unconfirmed"}
 def repo_urls():
     repo = os.environ.get("GITHUB_REPOSITORY", "datazen123/triad-signal-atlas")
     owner, name = repo.split("/", 1)
-    return f"https://{owner}.github.io/{name}/", f"https://github.com/{repo}"
+    live = os.environ.get("ATLAS_LIVE_URL", "https://common-ground-atlas.pages.dev/")
+    return live, f"https://github.com/{repo}"
 
 
 def _text(v) -> str:
@@ -114,7 +115,7 @@ def compose() -> dict:
     for e in health.get("collectors", {}).values():
         e.pop("trace", None)  # stack traces belong in the issue, not on the public page
     live_url, repo_url = repo_urls()
-    return {
+    out = {
         "name": TITLE,
         "built_at": now_iso(),
         "live_url": live_url,
@@ -128,11 +129,77 @@ def compose() -> dict:
         "peace": read_json(CURATED / "peace.json", {}) or {},
         "bridges": load_bridges(),
         "links": {"healed": links.get("healed", {}), "counts": links.get("counts", {})},
+        "geo": read_json(CURATED / "geo.json", {}) or {},
+        "worldmap": read_json(CURATED / "worldmap.json"),
+        "synonyms": read_json(SYNONYMS, {}) or {},
+        "version": version_hash(),
     }
+    out["index"] = build_index(out)
+    return out
+
+
+EXTRA_CSS = ROOT / "template" / "extra.css"
+EXTRA_JS = ROOT / "template" / "extra.js"
+SYNONYMS = CURATED / "synonyms.json"
+DATA_OUT = ROOT / "site" / "data.json"
+
+
+def _words(*parts):
+    import re as _re
+    out = []
+    for p in parts:
+        if isinstance(p, (list, tuple)):
+            p = " ".join(str(x) for x in p)
+        out += _re.findall(r"[a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+", str(p or "").lower())
+    return sorted(set(out))
+
+
+def build_index(d: dict) -> list:
+    """One entry per searchable thing: k kind, key card key, t title, s subtitle, tt title words, tx text words, p panel."""
+    idx = []
+    for s in d["sources"]:
+        idx.append({"k": "src", "key": f"src:{s['id']}", "t": s["name"], "s": f"{s.get('pub','')} · {s.get('watch','')}", "p": "sec-sky",
+                    "tt": _words(s["name"], s.get("pub")), "tx": _words(s.get("watch"), s.get("cav"), s.get("topics"), s.get("cov"), s.get("hq"), s.get("cat")), "boost": 1})
+    for c in d["channels"]:
+        idx.append({"k": "ch", "key": f"ch:{c['id']}", "t": c.get("title", ""), "s": f"{c.get('dyad','')} · {c.get('status','')} · {c.get('desc','')}", "p": "sec-ch",
+                    "tt": _words(c.get("title")), "tx": _words(c.get("desc"), c.get("dyad"), c.get("status"), c.get("note"))})
+    for pj in d["projects"]:
+        idx.append({"k": "project", "key": f"project:{pj['id']}", "t": pj["name"], "s": pj.get("achieved", ""), "p": "sec-web",
+                    "tt": _words(pj["name"]), "tx": _words(pj.get("achieved"), pj.get("domain"), pj.get("members"), pj.get("caveat"))})
+    for pe in d["people"]:
+        idx.append({"k": "person", "key": f"person:{pe['id']}", "t": pe["name"], "s": pe.get("did", ""), "p": "sec-web",
+                    "tt": _words(pe["name"], pe.get("native")), "tx": _words(pe.get("did"), pe.get("cat"), pe.get("from"), pe.get("to"), pe.get("years"))})
+    for n in (d.get("peace") or {}).get("nodes", []):
+        idx.append({"k": "peace", "key": f"peace:{n['id']}", "t": n["name"], "s": n.get("what", ""), "p": "sec-peace",
+                    "tt": _words(n["name"]), "tx": _words(n.get("what"), n.get("why"), n.get("mvp"), n.get("q"), n.get("tags"), n.get("domain"), n.get("src"))})
+    for b in (d.get("bridges") or {}).get("stories", []):
+        idx.append({"k": "bridge", "key": f"bridge:{b['id']}", "t": b["title"], "s": f"{' – '.join(b.get('sides') or b['pair'])} · {b.get('year','')}", "p": "sec-divides",
+                    "tt": _words(b["title"], b.get("sides"), b.get("pair")), "tx": _words(b.get("what"), b.get("why_it_matters"), b.get("who"), b.get("kind"), b.get("year"))})
+    for w in (d.get("peace") or {}).get("words", []):
+        idx.append({"k": "word", "key": f"word:{w.get('lang','')}", "t": f"{w.get('w','')} · {w.get('lang','')}", "s": w.get("lit", ""), "p": "sec-peace",
+                    "tt": _words(w.get("w"), w.get("rom"), w.get("lang")), "tx": _words(w.get("lit"))})
+    for pid, title, blurb in [("sec-peace", "Peace Lab", "75 approaches to peace, playable"), ("sec-sky", "Sources", "116 primary sources on a sky, a map, a list"),
+                              ("sec-ch", "Channels", "who still talks to whom"), ("sec-web", "Powers web", "joint projects and bridge people over time"),
+                              ("sec-bridges", "Bridges", "people between powers, matrix and map"), ("sec-divides", "Across divides", "moments people reached across a divide"),
+                              ("sec-pulse", "Live pulse", "research, trade, satellites, shipping, export controls"), ("sec-ladder", "Evidence ladder", "how hard each kind of evidence is to fake"),
+                              ("sec-cal", "Release calendar", "when the big datasets come out"), ("sec-health", "Data health", "pipeline status")]:
+        idx.append({"k": "panel", "key": f"panel:{pid}", "t": title, "s": blurb, "p": pid, "tt": _words(title), "tx": _words(blurb), "boost": .5})
+    return idx
+
+
+def version_hash() -> str:
+    import hashlib
+    h = hashlib.sha1()
+    for f in (TEMPLATE, EXTRA_CSS, EXTRA_JS):
+        if f.exists():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:10]
 
 
 def render(data: dict) -> str:
     tpl = TEMPLATE.read_text(encoding="utf-8")
+    tpl = tpl.replace("/*__EXTRA_CSS__*/", EXTRA_CSS.read_text(encoding="utf-8") if EXTRA_CSS.exists() else "")
+    tpl = tpl.replace("/*__EXTRA_JS__*/", EXTRA_JS.read_text(encoding="utf-8") if EXTRA_JS.exists() else "")
     if tpl.count(PLACEHOLDER) != 1:
         raise SystemExit("template must contain the data placeholder exactly once")
     if NAME_MARK not in tpl:
@@ -201,6 +268,8 @@ def main() -> int:
     page = wrap(html, data["live_url"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
+    DATA_OUT.write_text(json.dumps({"built_at": data["built_at"], "version": data["version"], "live": data["live"], "health": data["health"], "links": data["links"]},
+                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT_ARTIFACT.write_text(html, encoding="utf-8")
     (OUT.parent / ".nojekyll").write_text("")
     print(f"built {OUT.relative_to(ROOT)} ({len(page.encode()) // 1024} KB) and {OUT_ARTIFACT.relative_to(ROOT)} (unwrapped), "

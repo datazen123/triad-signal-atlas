@@ -6,7 +6,7 @@ Common Ground Atlas (formerly Triad Signal Atlas) is an evidence board on how th
 The display name lives in one place: `ATLAS_NAME` in `pipeline/common.py`. `build.py` replaces every `__ATLAS_NAME__` in the template with it, and `notify.py` uses it in alerts. The repo, the Pages URL, the user agent and the localStorage keys keep their old `triad`/`peacelab` names on purpose, so links and saved journals keep working. Everything is one self-contained HTML page (`site/index.html`) built from `template/atlas.html` plus JSON data. A zero-token pipeline (GitHub Actions + standard-library Python) keeps it updated. The owner is Data (Alex Kim), GitHub `datazen123`.
 
 The page is also published as a claude.ai artifact, which is a static snapshot: https://claude.ai/artifact/3gN2WL2M1QJLGAS7r1Wqr9
-The auto-updating version is live at https://datazen123.github.io/triad-signal-atlas/
+The one live, auto-updating version is https://common-ground-atlas.pages.dev/ (Cloudflare Pages, deploys `site/` from `main`); https://datazen123.github.io/triad-signal-atlas/ is the GitHub Pages mirror of the same build. Never keep a separate demo copy (UX_CHECKS U7).
 
 ## Owner's standing preferences
 - Use primary, official sources: governments, intergovernmental bodies, universities, academies, peer-reviewed journals, the project's own site. Avoid SEO blogs, AI content farms and "power blogger" sites.
@@ -58,6 +58,12 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
 ## Version control
 - Every user-visible change: entry in `CHANGELOG.md`, commit on `main`, the commit hash written next to the version (tag pushes are blocked from the cloud session; tags can be added from a local checkout with `git tag -a vX.Y.Z <hash> && git push --tags`). Data refreshes by the bot are not versioned.
 - UX rules learned from reviews live in `loop/UX_CHECKS.md`; check them before merging any PR.
+
+## v1.4 layout additions
+- `template/extra.css` / `template/extra.js` are inlined by `build.py` at `/*__EXTRA_CSS__*/` and `/*__EXTRA_JS__*/`: WorldMap component (equirectangular SVG, `data/curated/worldmap.json` land path + `geo.json` coordinates), Sources view tabs/filters, map-first Across divides, Bridges map, pulse paper cards, story overlay, search, background refresh.
+- `build.py` also writes `site/data.json` (live + health + links + version); the page polls it (20 min, and on tab focus) and re-renders only the live panels.
+- Search index is built in `build_index()`; synonyms in `data/curated/synonyms.json`.
+- Sources carry `cat`, `hq`, `lang` (see `docs/` and the agent notes in git history).
 
 ## Conventions
 - After editing the template or data, run `python pipeline/build.py`, then syntax-check the embedded script before committing:
