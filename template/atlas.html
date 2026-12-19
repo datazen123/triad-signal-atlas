@@ -40,6 +40,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .tabbar a.on{background:var(--ink);color:var(--void);border-color:var(--ink)}
 .dots{display:flex;gap:5px;justify-content:center}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--mint,#9fe6d6);width:16px;border-radius:3px}
+.selcard{display:grid;gap:8px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--rule)}.selcard h4{margin:0;font-family:var(--f-display);font-size:18px}.selcard p{margin:0;font-size:14px}.selcard .muted{color:var(--muted);font-size:13px}.selcard .links{display:grid;gap:4px;font-size:13px}
+.nudge{position:fixed;z-index:45;transform:translateX(-50%);max-width:min(78vw,360px);font:500 12px var(--f-mono);color:var(--void);background:var(--mint,#9fe6d6);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 6px 18px #0008;animation:nudgein .25s ease-out;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nudge span{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes nudgein{from{opacity:0}to{opacity:1}}@keyframes bob{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.nudge,.nudge span{animation:none}}
 .review{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--f-mono);font-size:12px;color:var(--faint)}
 .review a,.review button{font:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer}
 .review a:hover,.review button:hover{color:var(--ink);border-color:var(--muted)}
@@ -384,7 +389,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-sky" aria-labelledby="h-sky">
     <div class="sec-head">
       <h2 id="h-sky">The source constellation</h2>
-      <p>Seven pillars, one per power. Each level is a topic. A star sits near the powers it covers; brighter means harder evidence.</p><p class="howto"><span>✥ drag to turn</span><span>✦ hover for evidence</span><span>⊕ tap to pin</span></p>
+      <p>Seven pillars, one per power. Each level is a topic. A star sits near the powers it covers; brighter means harder evidence.</p><p class="howto"><span>✥ drag to turn</span><span>✦ hover for evidence</span><span>● tap: details below</span></p>
     </div>
     <div class="chips" id="topicChips" role="group" aria-label="Filter by topic"></div>
     <div class="legend" id="evLegend" aria-label="Evidence classes"></div>
@@ -414,7 +419,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
   <section id="sec-web" aria-labelledby="h-web">
     <div class="sec-head">
       <h2 id="h-web">The powers web</h2>
-      <p>Above the ring: joint projects, higher when more powers join. Below: people who crossed borders. Across: co-authored papers.</p><p class="howto"><span>▶ play the years</span><span>◁▷ scrub</span><span>● tap a node</span></p>
+      <p>Above the ring: joint projects, higher when more powers join. Below: people who crossed borders. Across: co-authored papers.</p><p class="howto"><span>▶ play the years</span><span>◁▷ scrub</span><span>● tap: details beside</span></p>
     </div>
     <div class="timebar">
       <button class="btn" id="play" aria-pressed="false">▶ Play</button>
@@ -491,7 +496,7 @@ mark.ld{background:rgba(255,110,90,.3)} mark.un{background:rgba(242,193,78,.32)}
     <span>Method: triangulate. Compare each side's readout of the same meeting, compare what trading partners report about each other, and check claims against physical traces.</span>
     <span>"Bridges" covers documented, sourced contributions only. Inclusion records a specific cross-border act. It is not an endorsement of a person's wider record; caveats are on each card. Birthplaces follow the source, and the card notes when a place is now in another country.</span>
     <span id="footBuild"></span>
-    <details class="updates"><summary>NEW as of 2026-12-19 02:10 UTC</summary><ul><li>🇺🇳 Trade table now carries the "Source: UN Comtrade" credit and record count; use self-assessed as free under the UN re-dissemination policy</li><li>👆 Sections are now swipeable panels with tabs (← → keys too)</li><li>✂ Every lead cut under 200 characters, with a glyph how-to strip</li><li>👍👎 One-tap review on every panel feeds the copy loop</li><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
+    <details class="updates"><summary>NEW as of 2026-12-19 05:10 UTC</summary><ul><li>🫧 Tapping a star or a peace point no longer opens a pop-up over the shape; the details panel updates, with a small "↓ details below" pill when that panel is off-screen</li><li>🇺🇳 Trade table now carries the "Source: UN Comtrade" credit and record count; use self-assessed as free under the UN re-dissemination policy</li><li>👆 Sections are now swipeable panels with tabs (← → keys too)</li><li>✂ Every lead cut under 200 characters, with a glyph how-to strip</li><li>👍👎 One-tap review on every panel feeds the copy loop</li><li>🐢 Peace Lab auto-rotate slowed to about a third</li><li>🪧 Hover card now sits beside the 3D structure, joined by a faint dotted leader</li><li>🖼 Share preview image for links (Dec 16)</li></ul></details>
   </footer>
 </div>
 <svg id="lead" hidden aria-hidden="true"><line id="leadLine" stroke="rgba(159,230,214,.45)" stroke-width="1" stroke-dasharray="3 4"/><circle id="leadDot" r="3" fill="none" stroke="rgba(159,230,214,.45)"/></svg>
@@ -548,6 +553,19 @@ function drawLead(x,y){ if(!lead||card.hidden) return; const r=card.getBoundingC
   const ex=x<r.left?r.left:x>r.right?r.right:x, ey=y<r.top?r.top:y>r.bottom?r.bottom:y;
   leadSvg.hidden=false; leadLine.setAttribute('x1',x);leadLine.setAttribute('y1',y);leadLine.setAttribute('x2',ex);leadLine.setAttribute('y2',ey);leadDot.setAttribute('cx',x);leadDot.setAttribute('cy',y); }
 function clearLead(){ lead=null; leadSvg.hidden=true; }
+/* Tap on a 3D view whose details live in a side panel: no pop-up. If that panel is off-screen, a small pill at the foot of the canvas points to it. */
+let nudgeT=null;
+function clearNudge(){ document.querySelectorAll('.nudge').forEach(n=>n.remove()); clearTimeout(nudgeT); if(lead&&lead.nudge) clearLead(); }
+function nudge(orbit,it){ clearNudge(); const panel=document.querySelector(orbit.panel); if(!panel) return;
+  const pr=panel.getBoundingClientRect(); const seen=pr.top<innerHeight-120&&pr.bottom>0; if(seen) return;
+  const host=orbit.canvas.parentElement; const el=document.createElement('button'); el.className='nudge'; el.type='button';
+  const name=(cardFor(it.key)||'').replace(/<[^>]+>/g,' ').trim().split(/\s{2,}|\n/)[0].slice(0,48);
+  el.innerHTML=`<span>↓</span> details below${name?` · ${esc(name)}`:''}`;
+  el.onclick=()=>{ clearNudge(); panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); };
+  document.body.appendChild(el); lead={canvas:orbit.canvas,key:it.key,orbit,nudge:true,el}; placeNudge(); 
+  nudgeT=setTimeout(clearNudge,6000); }
+function placeNudge(){ if(!lead||!lead.nudge) return; const r=lead.canvas.getBoundingClientRect(); const top=Math.min(r.bottom-56, innerHeight-64); lead.el.style.left=(r.left+r.width/2)+'px'; lead.el.style.top=Math.max(r.top+8,top)+'px'; }
+addEventListener('scroll',()=>{ placeNudge(); const n=document.querySelector('.nudge'); if(!n||!lead) return; const panel=document.querySelector(lead.orbit.panel); if(panel&&panel.getBoundingClientRect().top<innerHeight-120) clearNudge(); },{passive:true});
 let pinY=0;
 function showCard(html,x,y,pin,anchor){ clearTimeout(hideT); pinned=!!pin; pinY=scrollY;
   card.innerHTML=html+(pin?'<button class="x" aria-label="Close evidence card">×</button>':''); card.hidden=false;
@@ -582,14 +600,14 @@ function cardFor(key){ const [kind,id]=key.split(':');
 
 /* ---------- 3D orbit engine ---------- */
 class Orbit{
-  constructor(canvas,o){ Object.assign(this,{canvas,ctx:canvas.getContext('2d'),yaw:o.yaw??.6,pitch:o.pitch??.3,zoom:1,dist:o.dist??6,k:o.k??1.55,y0:o.y0??16,spin:!reduce,draw:o.draw,onPick:o.onPick,items:[],hover:null,W:0,H:0,visible:true});
+  constructor(canvas,o){ Object.assign(this,{canvas,panel:o.panel||null,ctx:canvas.getContext('2d'),yaw:o.yaw??.6,pitch:o.pitch??.3,zoom:1,dist:o.dist??6,k:o.k??1.55,y0:o.y0??16,spin:!reduce,draw:o.draw,onPick:o.onPick,items:[],hover:null,W:0,H:0,visible:true});
     this.home={yaw:this.yaw,pitch:this.pitch};
     const c=canvas;
     c.addEventListener('pointerdown',e=>{this.drag=true;this.moved=0;this.lx=e.clientX;this.ly=e.clientY;c.setPointerCapture(e.pointerId);c.classList.add('dragging');});
     c.addEventListener('pointermove',e=>{ if(this.drag){const dx=e.clientX-this.lx,dy=e.clientY-this.ly;this.moved+=Math.abs(dx)+Math.abs(dy);this.yaw+=dx*.008;if(e.pointerType==='mouse')this.pitch=clamp(this.pitch+dy*.006,-1.1,1.3);this.lx=e.clientX;this.ly=e.clientY;}
-      else if(e.pointerType==='mouse'){const it=this.hit(e);this.hover=it?it.key:null;c.style.cursor=it?'pointer':'grab';
+      else if(e.pointerType==='mouse'){const it=this.hit(e);this.hover=it?it.key:null;this.canvas.style.cursor=it?'pointer':'grab';c.style.cursor=it?'pointer':'grab';
         if(it&&!pinned){ if(!(lead&&lead.key===it.key&&!card.hidden)){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,false,{canvas:c,key:it.key,orbit:this});} } else if(!it) softHide();}});
-    c.addEventListener('pointerup',e=>{this.drag=false;c.classList.remove('dragging');if(this.moved<6){const it=this.hit(e);if(it){const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,true,{canvas:c,key:it.key,orbit:this});this.onPick&&this.onPick(it);}else hideCard();}});
+    c.addEventListener('pointerup',e=>{this.drag=false;c.classList.remove('dragging');if(this.moved<6){const it=this.hit(e);if(it){ if(this.panel){ hideCard(); this.onPick&&this.onPick(it); nudge(this,it); } else { const h=cardFor(it.key);if(h)showCard(h,e.clientX,e.clientY,true,{canvas:c,key:it.key,orbit:this});this.onPick&&this.onPick(it);} }else{hideCard();clearNudge();}}});
     c.addEventListener('pointerleave',()=>{this.hover=null;softHide();});
     new ResizeObserver(()=>this.resize()).observe(c);
     new IntersectionObserver(es=>{this.visible=es[0].isIntersecting;}).observe(c);
@@ -600,7 +618,7 @@ class Orbit{
   proj(p){const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw);const x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;const cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);const y=p.y*cp-z*sp,z2=p.y*sp+z*cp;const s=this.fit/(this.dist-z2);return {x:this.W/2+x*s,y:this.H/2-y*s+this.y0,z:z2,sc:s/(this.fit/this.dist)};}
   hit(e){const r=this.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=22;for(const it of this.items){const d=Math.hypot(it.x-x,it.y-y);if(d<bd){bd=d;best=it;}}return best;}
   frame(){ if(!this.visible||!this.W) return; if(this.spin&&!this.drag) this.yaw+=.0007; this.ctx.clearRect(0,0,this.W,this.H); this.items=[]; this.stars(); this.draw(this);
-    if(lead&&lead.orbit===this&&!card.hidden){ const it=this.items.find(i=>i.key===lead.key); if(it){ const r=this.canvas.getBoundingClientRect(); drawLead(r.left+it.x,r.top+it.y); } } }
+    if(lead&&lead.orbit===this&&(!card.hidden||lead.nudge)){ const it=this.items.find(i=>i.key===lead.key); if(it){ const r=this.canvas.getBoundingClientRect(); if(lead.nudge){ const pr=lead.el.getBoundingClientRect(); leadSvg.hidden=false; leadLine.setAttribute('x1',r.left+it.x);leadLine.setAttribute('y1',r.top+it.y);leadLine.setAttribute('x2',(pr.left+pr.right)/2);leadLine.setAttribute('y2',pr.top);leadDot.setAttribute('cx',r.left+it.x);leadDot.setAttribute('cy',r.top+it.y); } else drawLead(r.left+it.x,r.top+it.y); } } }
   stars(){const c=this.ctx;for(let i=0;i<110;i++){c.fillStyle=`rgba(200,215,255,${.08+hash('a'+i)*.18})`;c.fillRect(hash('x'+i)*this.W,hash('y'+i)*this.H,1.2,1.2);}}
   line(a,b,col,w){const c=this.ctx;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
   controls(box){ const mk=(t,f,lab)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;if(lab)b.setAttribute('aria-label',lab);b.onclick=f;box.appendChild(b);return b;};
@@ -633,7 +651,7 @@ const sky=new Orbit($('#sky'),{draw(o){
     c.fillStyle=e.hex;c.beginPath();c.arc(n.x,n.y,r,0,7);c.fill();
     if(sel||hov){c.strokeStyle='#e7ebf5';c.lineWidth=1.2;c.beginPath();c.arc(n.x,n.y,r+5,0,7);c.stroke();}
     c.globalAlpha=1; if(on) o.items.push({x:n.x,y:n.y,key:'src:'+s.id});});
-},onPick(it){select(it.key.split(':')[1]);},pitch:.5});
+},onPick(it){select(it.key.split(':')[1]);},pitch:.5,panel:'#detail'});
 sky.controls($('#skyBtns'));
 $('#evLegend').innerHTML=Object.entries(EV).map(([k,e])=>`<span><i class="dot" style="background:${e.hex}"></i>${k} ${e.name.toLowerCase()}</span>`).join('');
 function select(id){ selected=id; const s=S.find(x=>x.id===id); if(!s) return; const e=EV[s.ev];
@@ -707,18 +725,20 @@ const web=new Orbit($('#web'),{yaw:.2,pitch:.42,k:1.25,y0:0,draw(o){
   POWERS.map(p=>({p,...o.proj(ring[p.k])})).sort((a,b)=>a.z-b.z).forEach(n=>{const r=9*n.sc;const g=c.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3);g.addColorStop(0,n.p.hex+'aa');g.addColorStop(1,n.p.hex+'00');c.fillStyle=g;c.beginPath();c.arc(n.x,n.y,r*3,0,7);c.fill();
     c.fillStyle=n.p.hex;c.beginPath();c.arc(n.x,n.y,r,0,7);c.fill();c.font='700 13px "Bricolage Grotesque",sans-serif';c.textAlign='center';c.fillStyle='#e7ebf5';c.fillText(n.p.name,n.x,n.y-r-8);o.items.push({x:n.x,y:n.y,key:'power:'+n.p.k});});
   if(o.counts!==nJ+'/'+nP){o.counts=nJ+'/'+nP;renderWebSide(nJ,nP);}
-}});
+},onPick(it){ WEB.sel=it.key; web.counts=null; },panel:'#webSide'});
 web.controls($('#webBtns'));
 function renderWebSide(nJ,nP){
   const vis=PROJECTS.filter(p=>WEB.layers.projects&&inYear(p.span)).sort((a,b)=>b.members.length-a.members.length);
   const ppl=PEOPLE.filter(x=>WEB.layers.people&&inYear(x.span));
   let top='';if(OA&&WEB.layers.coauthor){let best=null;for(let i=0;i<POWERS.length;i++)for(let j=i+1;j<POWERS.length;j++){const v=coauthorFor(POWERS[i].k,POWERS[j].k);if(v&&(!best||v>best[2]))best=[POWERS[i].k,POWERS[j].k,v];}if(best)top=`<div class="stat"><b>${big(best[2])}</b><span>papers ${best[0]}–${best[1]}</span></div>`;}
-  $('#webSide').innerHTML=`<div class="eyebrow">${WEB.all?'All years':'In '+WEB.year}</div>
+  const selHTML=WEB.sel&&cardFor(WEB.sel)?`<div class="selcard">${cardFor(WEB.sel)}<button class="locate" data-clear>clear</button></div>`:'';
+  $('#webSide').innerHTML=selHTML+`<div class="eyebrow">${WEB.all?'All years':'In '+WEB.year}</div>
    <div class="stat-row"><div class="stat"><b>${nJ}</b><span>joint projects</span></div><div class="stat"><b>${nP}</b><span>bridge people</span></div>${top}</div>
    ${!OA?'<p class="mono" style="font-size:12px;color:var(--muted)">Co-authorship lines appear after the first automated data run.</p>':''}
    <div class="visible-list">${vis.map(p=>`<button data-card="project:${p.id}" data-pin="project:${p.id}"><i class="dot" style="background:${DOMAINS[p.domain]}"></i>${esc(p.name)} <span class="mono" style="color:var(--faint);font-size:11px">${p.members.length} powers</span></button>`).join('')}
    ${ppl.slice(0,40).map(x=>`<button data-card="person:${x.id}" data-pin="person:${x.id}"><i class="dot" style="background:${CATS[x.cat]}"></i>${esc(x.name)} <span class="mono" style="color:var(--faint);font-size:11px">${x.from}→${(x.to||[]).join(',')}</span></button>`).join('')}</div>`;
-  $('#webSide').querySelectorAll('[data-pin]').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();showCard(cardFor(b.dataset.pin),r.left,r.bottom,true);});
+  $('#webSide').querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{WEB.sel=b.dataset.pin;web.counts=null;});
+  const clr=$('#webSide [data-clear]'); if(clr) clr.onclick=()=>{WEB.sel=null;web.counts=null;};
 }
 $('#layerChips').innerHTML=[['projects','Joint projects'],['people','Bridge people'],['coauthor','Co-authored papers']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="true">${l}</button>`).join('');
 $('#layerChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{WEB.layers[b.dataset.k]=!WEB.layers[b.dataset.k];b.setAttribute('aria-pressed',WEB.layers[b.dataset.k]);web.counts=null;});
@@ -925,7 +945,7 @@ const peace=new Orbit($("#peace"),{yaw:.5,pitch:.28,k:1.5,y0:0,draw(o){
       c.font='600 12px "IBM Plex Sans",sans-serif'; c.textAlign='center'; c.fillStyle='#e7ebf5'; c.fillText(n.name.length>36?n.name.slice(0,35)+'…':n.name,q.x,q.y-r-8); }
     o.items.push({x:q.x,y:q.y,key:'peace:'+n.id}); });
   overlay(now); domeFrame(o,now);
-},onPick(it){ selectPeace(it.key.split(':')[1]); }});
+},onPick(it){ selectPeace(it.key.split(':')[1]); },panel:'#labPanel'});
 peace.controls($('#peaceBtns'));
 
 /* ---------- Peace Lab: the dome ----------

@@ -55,6 +55,10 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
 - Layout experiment L1 (swipe panels vs long scroll) is logged in STYLE.md; reviews carry a `layout: better|worse` vote.
 - The page is a panel deck: `#panels > section`, one shown at a time; `goTo(id)` switches; swipe, ← →, tabs and `#hash` all work.
 
+## Version control
+- Every user-visible change: entry in `CHANGELOG.md`, commit on `main`, annotated tag `vX.Y.Z` pushed. Data refreshes by the bot are not versioned.
+- UX rules learned from reviews live in `loop/UX_CHECKS.md`; check them before merging any PR.
+
 ## Conventions
 - After editing the template or data, run `python pipeline/build.py`, then syntax-check the embedded script before committing:
 
