@@ -56,7 +56,7 @@ The auto-updating version is live at https://datazen123.github.io/triad-signal-a
 - The page is a panel deck: `#panels > section`, one shown at a time; `goTo(id)` switches; swipe, ← →, tabs and `#hash` all work.
 
 ## Version control
-- Every user-visible change: entry in `CHANGELOG.md`, commit on `main`, annotated tag `vX.Y.Z` pushed. Data refreshes by the bot are not versioned.
+- Every user-visible change: entry in `CHANGELOG.md`, commit on `main`, the commit hash written next to the version (tag pushes are blocked from the cloud session; tags can be added from a local checkout with `git tag -a vX.Y.Z <hash> && git push --tags`). Data refreshes by the bot are not versioned.
 - UX rules learned from reviews live in `loop/UX_CHECKS.md`; check them before merging any PR.
 
 ## Conventions
