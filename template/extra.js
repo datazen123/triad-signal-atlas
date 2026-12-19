@@ -20,9 +20,9 @@ class WorldMap{
   /* points: [{code|lat,lon, r, color, key, label, dim}] — points sharing a place spiral out so none hide another */
   render({points=[],arcs=[],labels=[]}={}){
     const seen={}; const P=points.map(p=>{const g=p.lat!=null?p:geoOf(p.code); if(!g) return null; const k=`${g.lat.toFixed(1)},${g.lon.toFixed(1)}`; const n=seen[k]=(seen[k]||0)+1; let [x,y]=PX(g.lon,g.lat); if(n>1){const a=n*2.4,rr=4+Math.sqrt(n)*3.2; x+=Math.cos(a)*rr; y+=Math.sin(a)*rr;} return {...p,x,y}; }).filter(Boolean);
-    this.svg.querySelector('.pts').innerHTML=P.map(p=>`<circle class="pt ${p.dim?'dim':''}" data-key="${esc(p.key||'')}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r||3}" fill="${p.color||'#9fe6d6'}" stroke="#0a0f1e" stroke-width=".8"><title>${esc(p.title||'')}</title></circle>`).join('');
+    this.svg.querySelector('.pts').innerHTML=P.map(p=>`<circle class="pt ${p.dim?'dim':''}" data-key="${esc(p.key||'')}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r||3}" fill="${p.color||'#9fe6d6'}" stroke="#0a0f1e" stroke-width=".8"></circle>`).join('');
     this.svg.querySelector('.arcs').innerHTML=arcs.map(a=>{const ga=a.a.lat!=null?a.a:geoOf(a.a), gb=a.b.lat!=null?a.b:geoOf(a.b); if(!ga||!gb) return ''; const [x1,y1]=PX(ga.lon,ga.lat),[x2,y2]=PX(gb.lon,gb.lat); const d=Math.hypot(x2-x1,y2-y1); const cx=(x1+x2)/2, cy=(y1+y2)/2-Math.min(90,d*.28);
-      return `<path class="arc ${a.dim?'dim':''}" data-key="${esc(a.key||'')}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${a.color||'#9fe6d6'}" stroke-width="${a.w||1.2}" stroke-opacity="${a.op||.7}"><title>${esc(a.title||'')}</title></path>`;}).join('');
+      return `<path class="arc ${a.dim?'dim':''}" data-key="${esc(a.key||'')}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${a.color||'#9fe6d6'}" stroke-width="${a.w||1.2}" stroke-opacity="${a.op||.7}"></path>`;}).join('');
     const maxL=this.host.clientWidth<560?6:14; this.svg.querySelector('.lbls').innerHTML=labels.slice(0,maxL).map(l=>{const g=l.lat!=null?l:geoOf(l.code); if(!g) return ''; const [x,y]=PX(g.lon,g.lat); return `<text class="lbl" x="${(x+6).toFixed(1)}" y="${(y-5).toFixed(1)}">${esc(l.text)}</text>`;}).join('');
   }
 }

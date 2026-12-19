@@ -61,7 +61,7 @@ class DisplayNameTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("GITHUB_REPOSITORY", None)
             live, repo = build.repo_urls()
-        self.assertEqual(live, "https://datazen123.github.io/triad-signal-atlas/")
+        self.assertEqual(live, "https://common-ground-atlas.pages.dev/")  # one live deployment (UX_CHECKS U7)
         self.assertEqual(repo, "https://github.com/datazen123/triad-signal-atlas")
 
 
