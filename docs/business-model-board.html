@@ -71,6 +71,32 @@ summary{cursor:pointer;color:var(--mut);font-size:.85rem}
 .pick{cursor:pointer;transition:transform .15s}
 .pick:active{transform:scale(.97)}
 .sel{outline:2px solid var(--mint)}
+
+/* Podcast: listen line + mini player (hidden unless playing) */
+.listen{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px}
+.listen .btn{padding:8px 12px;font-size:.85rem}
+.lsub{color:var(--mut);font-size:.78rem}
+.h2row{display:flex;align-items:center;gap:8px}.h2row h2{flex:1}
+.pbtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--mint);font-size:.95rem;cursor:pointer;display:grid;place-items:center}
+.pbtn.on{background:var(--mint);color:#06211a;border-color:var(--mint)}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(18,25,35,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .25s}
+#player.show{transform:none}
+.pline{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:860px;margin:0 auto}
+.pline .t{flex:1;min-width:0;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pline .tm{color:var(--mut);font-size:.72rem;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.pbar{height:3px;background:var(--s2)}.pbar i{display:block;height:100%;background:var(--mint);width:0}
+.pbody{display:none;max-width:860px;margin:0 auto;padding:4px 12px 14px;max-height:62vh;overflow-y:auto}
+.follow{max-height:28vh}
+#player.open .pbody{display:block}
+.pctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.pctl .btn{padding:8px 12px;font-size:.85rem}
+.follow{max-height:34vh;overflow-y:auto;font-size:.9rem;line-height:1.55;color:var(--mut);background:var(--s1);border-radius:12px;padding:10px 12px}
+.follow span{display:inline}.follow span.cur{color:var(--tx);background:rgba(95,211,168,.15);border-radius:4px}
+.plist{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.plist button{text-align:left;border:1px solid var(--line);background:var(--s1);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:.82rem;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.plist button.cur{border-color:var(--mint);color:var(--mint)}
+body.hasplayer .wrap{padding-bottom:120px}
+
 footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 </style>
 </head>
@@ -87,10 +113,11 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
   <button class="tab" data-t="play"><b>📘</b>Playbook</button>
   <button class="tab" data-t="upd"><b>🆕</b>Updates</button>
 </nav>
+<div class="listen"><button class="btn pri" id="listenAll">🎧 Listen to all</button><span class="lsub" id="listenSub">8 parts · 18 min · one narrator</span></div>
 
 <!-- ============ LANDSCAPE ============ -->
 <section id="map" class="on">
-  <h2>Six players, two axes</h2>
+  <div class="h2row"><h2>Six players, two axes</h2><button class="pbtn" data-play="p1" title="Listen to this part">▶</button></div>
   <p class="sub">Tap a dot. ↔ who pays · ↕ what the product is made of.</p>
   <div class="svgbox">
     <svg viewBox="0 0 360 300" id="land" aria-label="Landscape map">
@@ -134,7 +161,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ WHAT THEY SHOW ============ -->
 <section id="show">
-  <h2>What each one puts on screen</h2>
+  <div class="h2row"><h2>What each one puts on screen</h2><button class="pbtn" data-play="p2" title="Listen to this part">▶</button></div>
   <p class="sub">✓ core · ◐ partial · — none. Last column is us today.</p>
   <div class="tbl mx"><table>
     <thead><tr><th>Shows…</th><th><abbr>GN</abbr><span>Ground</span></th><th><abbr>AS</abbr><span>AllSides</span></th><th><abbr>AF</abbr><span>Ad Fontes</span></th><th><abbr>TG</abbr><span>Tangle</span></th><th><abbr>VT</abbr><span>Verity</span></th><th><abbr>CG</abbr><span>CG Atlas</span></th></tr></thead>
@@ -168,7 +195,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ MONEY ============ -->
 <section id="money">
-  <h2>How the money comes in</h2>
+  <div class="h2row"><h2>How the money comes in</h2><button class="pbtn" data-play="p3" title="Listen to this part">▶</button></div>
   <p class="sub">Public figures only. Tap a card for its sources.</p>
   <div class="grid">
     <div class="card">
@@ -273,7 +300,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ GTM ============ -->
 <section id="gtm">
-  <h2>How they got paid: 0 → 1 → funnel</h2>
+  <div class="h2row"><h2>How they got paid: 0 → 1 → funnel</h2><button class="pbtn" data-play="p4" title="Listen to this part">▶</button></div>
   <p class="sub">Tap a name. Labour bars are my estimate from their public accounts; the facts above each bar are theirs.</p>
   <div class="row" id="gtmPick" style="margin:0 0 10px">
     <button class="btn pri" data-g="af">Ad Fontes</button>
@@ -374,7 +401,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ FIT ============ -->
 <section id="fit">
-  <h2>Where Common Ground Atlas sits</h2>
+  <div class="h2row"><h2>Where Common Ground Atlas sits</h2><button class="pbtn" data-play="p5" title="Listen to this part">▶</button></div>
   <p class="sub">Not a competitor to Ground News. A layer underneath it.</p>
   <div class="svgbox">
     <svg viewBox="0 0 360 230">
@@ -426,7 +453,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ PATHS ============ -->
 <section id="paths">
-  <h2>Break it up: 5 products inside one atlas</h2>
+  <div class="h2row"><h2>Break it up: 5 products inside one atlas</h2><button class="pbtn" data-play="p6" title="Listen to this part">▶</button></div>
   <p class="sub">Each panel of today's page already maps to a product with a proven payer.</p>
   <div class="tbl txt"><table>
     <thead><tr><th>Today's panel</th><th>Product</th><th>Who pays · proof</th><th>Cost to ship</th></tr></thead>
@@ -519,7 +546,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ PLAYBOOK ============ -->
 <section id="play">
-  <h2>Playbook · two people, zero budget, highest odds</h2>
+  <div class="h2row"><h2>Playbook · two people, zero budget, highest odds</h2><button class="pbtn" data-play="p7" title="Listen to this part">▶</button></div>
   <p class="sub">Built from the five case studies. Each stage has a gate: numbers we must hit before spending time on the next. We revise it together as the Updates tab grows.</p>
 
   <div class="card">
@@ -674,14 +701,14 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
 
 <!-- ============ UPDATES ============ -->
 <section id="upd">
-  <h2>Updates</h2>
+  <div class="h2row"><h2>Updates</h2><button class="pbtn" data-play="p8" title="Listen to this part">▶</button></div>
   <p class="sub">Every research pass or strategy change lands here first. Tap one to open what changed. Tabs with a ● have changed since your last visit.</p>
   <div id="updList"></div>
 </section>
 
 <footer>
   <details style="text-align:left">
-    <summary>NEW as of 2026-12-19 13:10 UTC · buyers & deals (see 🆕 tab)</summary>
+    <summary>NEW as of 2026-12-19 14:00 UTC · podcast built in (see 🆕 tab)</summary>
     <ul class="src">
       <li>↔ swiping inside a wide table, the tab row or a map no longer switches tabs (gesture must start outside scrollable areas and be clearly horizontal)</li>
       <li>📱 tab row now fits any phone width — 6 icon tabs, no sideways scroll</li>
@@ -695,6 +722,29 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;margin-top:20px}
     </ul>
   </details>
 </footer>
+</div>
+
+<div id="player" aria-label="Podcast player">
+  <div class="pbar"><i id="pprog"></i></div>
+  <div class="pline">
+    <button class="pbtn on" id="pplay">▶</button>
+    <div class="t" id="ptitle">—</div>
+    <span class="tm" id="ptime">0:00</span>
+    <button class="pbtn" id="pexp" title="Expand">⌃</button>
+  </div>
+  <div class="pbody">
+    <div class="pctl">
+      <button class="btn" id="pprev">⏮ Prev</button>
+      <button class="btn" id="pback">↺ 15s</button>
+      <button class="btn" id="pfwd">↻ 30s</button>
+      <button class="btn" id="pnext">Next ⏭</button>
+      <button class="btn" id="pspeed">1×</button>
+      <button class="btn" id="pgoto">Open tab ↗</button>
+    </div>
+    <div class="follow" id="pfollow"></div>
+    <div class="plist" id="plist"></div>
+  </div>
+  <audio id="paud" preload="none"></audio>
 </div>
 
 <script>
@@ -777,7 +827,8 @@ document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[
 document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
 document.addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.classList.contains('on'));if(e.key==='ArrowRight'&&tabs[i+1])go(tabs[i+1].dataset.t);if(e.key==='ArrowLeft'&&tabs[i-1])go(tabs[i-1].dataset.t);});
 
- const UPDATES=[
+  const UPDATES=[
+ {d:"2026-12-19 14:00 UTC",t:"Podcast built in",tab:"map",b:["🎧 Listen to all: 8 parts, 18 min, one narrator; ▶ on every tab","🔒 keeps playing with the phone locked; lock-screen controls","↩ resumes where you left off; auto-advances; follow-along text"]},
  {d:"2026-12-19 13:10 UTC",t:"Who pays whom + the FTC turn",tab:"gtm",b:["🏛 10 documented deals: Microsoft, Publicis, Trade Desk, Comscore, Scripps…","🛒 what each buyer type asks for; schools/gov: no fast path found","⚠ 2025–26 FTC orders make viewpoint ratings a liability → provenance is our lane","📘 lesson 11 added to the Playbook"]},
  {d:"2026-12-19 12:30 UTC",t:"Playbook, funding ladder, extension brief",tab:"play",b:["📘 10 lessons → our move · 🚦 4 stages with gates","💸 funding ladder: KPF ₩30M, RJI $75–100k, fiscal sponsor, $3–5 Pro, Reg CF","🧩 extension landscape: Ground 40k users, top complaints → our privacy-first brief","🤖/🧑 automation map · talent plan · ☑ 8 questions to settle"]},
  {d:"2026-12-19 10:40 UTC",t:"Swipe + fit fixes",tab:"show",b:["↔ swiping inside tables / tab row no longer flips tabs","📱 tab row and matrix fit 360 px"]},
@@ -794,6 +845,59 @@ document.addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.classList.co
  try{localStorage.setItem('cg.bm.seen',latest)}catch(e){}
  document.querySelectorAll('#qs input').forEach(c=>{try{c.checked=localStorage.getItem('cg.bm.'+c.id)==='1'}catch(e){};c.closest('.q').classList.toggle('done',c.checked);
    c.addEventListener('change',()=>{try{localStorage.setItem('cg.bm.'+c.id,c.checked?'1':'0')}catch(e){};c.closest('.q').classList.toggle('done',c.checked)});});
+})();
+
+
+/* ---- Podcast player ---- */
+const PARTS=[{"id": "p1", "tab": "map", "title": "Part 1 · The landscape", "dur": 118, "text": "Common Ground. Business model board. Part one: the landscape.\n\nThere are six players worth studying, and they sit on two axes. Left to right: who pays, readers or businesses. Top to bottom: what the product is made of, ratings and data, or editorial stories.\n\nGround News, founded in 2018 in Kitchener, Canada, by siblings Harleen Kaur, a former NASA engineer, and Sukh Singh. About eighteen people. It aggregates fifty thousand outlets and tags every story left, center or right. It does not rate outlets itself. It borrows the ratings from three other companies: AllSides, Ad Fontes Media, and Media Bias Fact Check. Readers pay. There are no ads.\n\nAllSides, founded in 2012 in Denver. It rates outlets using multipartisan panels and reader surveys, and writes balanced headline roundups. It started as a consumer site, but today most of its money comes from services to schools and newsrooms. It is not yet profitable.\n\nAd Fontes Media, 2018, Colorado. A public benefit corporation. Its Media Bias Chart rates reliability against bias. The chart is the marketing. The product is a data feed sold to advertisers and ad-tech platforms.\n\nNewsGuard, 2018, New York. Trust scores for news sites, licensed to advertisers, platforms and Microsoft. Profitable since 2021.\n\nTangle, 2019, Philadelphia. One story a day, what the left says, what the right says, then the author's take. A paid newsletter making about four million dollars a year.\n\nAnd Verity, from the Improve the News Foundation, Max Tegmark's nonprofit. Facts separated from spins. Free, donor funded.\n\nCommon Ground Atlas sits in a spot none of them occupy: data first, and so far nobody pays. That is the question this board answers."}, {"id": "p2", "tab": "show", "title": "Part 2 · What they show", "dur": 96, "text": "Part two: what each one puts on screen.\n\nAll five commercial players share one habit. They take a story that already happened and show how different outlets framed it. Left, center, right split per story: Ground News, AllSides, Tangle and Verity all do it. Blindspots, stories one side ignores: only Ground News does that well. Outlet factuality: Ground News and Ad Fontes. Who owns the outlet: Ground News and AllSides. A dashboard of your own reading bias: Ground News. Arguments side by side: AllSides, Tangle and Verity. Facts separated from spin: Verity, and partly Tangle.\n\nNow the rows where Common Ground is alone. Primary data: trade figures, research papers, treaties, diplomatic channels. Nobody else shows it. Cooperation evidence, not only conflict: nobody. A world map: only Ground News has a local-news map. A non-US, multi-power view: Common Ground covers seven powers and twenty-one pairs. A peace and solutions layer: only Common Ground.\n\nAnd one row where Common Ground is weakest. Daily cadence, a reason to come back every day. Every competitor has it. Common Ground refreshes its data nightly, but the numbers themselves move monthly or yearly.\n\nThe read-out is simple. They work downstream of the news. Common Ground works upstream. That is the moat, and it is also the problem: there is no story yet, only evidence. The playbook later in this board is about turning evidence into something people return to."}, {"id": "p3", "tab": "money", "title": "Part 3 · How they earn", "dur": 120, "text": "Part three: how the money comes in. Public figures only.\n\nGround News. Subscriptions only, three tiers from about thirty to one hundred dollars a year. About eight million site visits a month in July 2025. Its growth engine is paying creators across the political spectrum to read ad copy. In the first half of 2025 it ran one thousand eight hundred sixty-two YouTube integrations, up two hundred two percent, making it the number one brand sponsor on the platform.\n\nAllSides. In 2022, seventy-two percent of revenue came from client services: schools, newsroom bias audits, licensing. Twenty-three percent from subscriptions and donations. Four percent from ads. Forty newsrooms buy its audits. Still not profitable in 2025.\n\nAd Fontes Media. Licensing from six thousand to seventy-two thousand dollars a year, tiered by the buyer's revenue, with an API for ad decisioning, AI training and filtering. Ten point seven million dollars raised in total.\n\nNewsGuard. Revenue doubled from 2020 to 2021 on licensing deals with advertisers and platforms, and it has been profitable since. Six million dollars raised in 2018.\n\nTangle. About four million dollars a year, eighty-five percent from newsletter subscriptions. Seventy-one thousand paid out of roughly four hundred sixty thousand daily readers, a sixteen percent conversion. Growth plateaued in 2025 and 2026, but it is profitable.\n\nVerity. Five point nine million in revenue in 2023, all donations.\n\nThe pattern. Ratings data gets sold to businesses. Stories get sold to readers. Nobody sells a research platform to anyone. Every consumer player pays for attention: Ground News through creators, Tangle through seven years of daily email. The only fast profit on record came from business-to-business data licensing."}, {"id": "p4", "tab": "gtm", "title": "Part 4 · How they got their first customers", "dur": 222, "text": "Part four: how they got paid. Zero to one, then the funnel.\n\nAd Fontes. In October 2016 a patent attorney, Vanessa Otero, posted a hand-made bias chart to her Facebook friends. It was shared more than twenty thousand times. People from the media industry began messaging her on LinkedIn. She calls answering those messages the MVP. Her first paying users were textbook publishers she never expected. Then media agencies. The core labour is still human: panels of three raters, left, center and right, scoring articles. That labelled data is now training a model.\n\nNewsGuard. Two veteran media executives raised six million dollars; Publicis, an advertising holding company, led the round and announced it. Microsoft signed before the product launched, putting the extension in Edge for free. Within a year, advertisers were buying its inclusion and exclusion lists. By 2021, Publicis, Omnicom and IPG all licensed it.\n\nAllSides. Started as a consumer site. In 2015 and 2016, Joan Blades of Living Room Conversations partnered to launch AllSides for Schools and a nonprofit education fund. Schools became the first institutional buyers. Newsrooms then asked to be measured, which became the audit business.\n\nGround News. Fourteen months of tweaking a free product before marketing to anyone. In their words, their biggest challenge was gaining the first customers. At the January 2020 relaunch they had one thousand paying subscribers. One email to the free list produced ten thousand opens in ten minutes and a wave of upgrades. Ten thousand paying by mid-2020. Then creator sponsorships at scale.\n\nTangle. July 2019, a typo-riddled concept emailed to thirteen friends, then to twelve thousand Twitter followers and an ultimate frisbee community. He surveyed the list: twenty to thirty percent said they would pay. He turned payments on after about eight months, and twenty percent of three thousand readers paid on day one.\n\nThe shared pattern. Nobody cold-called first. Each made something free, it spread, and buyers came inbound. For business sales, the first buyer was a distributor, Microsoft, Publicis, a schools partner, not an end customer. For reader sales, the free list came first and the paywall only after a survey.\n\nWho actually pays them today. Microsoft pays NewsGuard for trust tools in Edge and Bing and for evidence it can show European regulators. Publicis bought inclusion lists to stop ads funding misinformation and to restore revenue to quality news. The Trade Desk, Index Exchange and Comscore integrate Ad Fontes signals into the ad platforms they already run. Scripps News paid to be rated. Thirty to forty newsrooms buy AllSides audits. For schools, libraries and governments, no first-hand buyer quote or price could be found anywhere. The only public-sector link is Microsoft sponsoring NewsGuard's library programme.\n\nAnd a warning. In June 2025 the Federal Trade Commission barred the merged Omnicom and IPG from denying ad dollars over political viewpoint. In February 2026 NewsGuard sued the FTC over a demand for all its documents, including subscriber lists. In April 2026, Dentsu, Publicis and WPP agreed to end uniform brand-safety standards built on vendors like NewsGuard. Viewpoint ratings sold to ad buyers have become a legal liability, concentrated in a handful of holding companies. Factual provenance carries none of that risk."}, {"id": "p5", "tab": "fit", "title": "Part 5 · Where Common Ground fits", "dur": 86, "text": "Part five: where Common Ground Atlas sits.\n\nPicture three layers. At the bottom, the primary record: UN Comtrade trade figures, OpenAlex research papers, the Federal Register, CelesTrak satellite catalogues, treaties, diplomatic channels. In the middle, news outlets write the story; the left, center, right framing happens here. At the top, Ground News, AllSides and Tangle compare those stories.\n\nCommon Ground lives at the bottom. It is not a competitor to Ground News. It is a layer underneath it. And there is a gap: nobody connects the top layer to the bottom. Nobody ships, next to a live story, the sentence: here is what every side is saying, and here is what the record actually shows. That second half is Common Ground's, and it is small enough to ship as a widget.\n\nStrengths against them. Primary data nobody else surfaces. A zero-token pipeline, so the marginal cost is near zero. Seven powers and twenty-one pairs instead of American left and right. Cooperation evidence and a Peace Lab, a positive frame they lack. And every claim has a URL: one hundred sixteen sources, all verified.\n\nWeaknesses against them. No daily reason to return. A research platform has no single job to be done. No audience yet, while they have millions. One person and no marketing budget. And too much on one page for a cold visitor."}, {"id": "p6", "tab": "paths", "title": "Part 6 · Five products, four paths", "dur": 109, "text": "Part six: breaking it up.\n\nEach panel of today's atlas already maps to a product with a proven payer. Sources and Search become Record Check, a browser extension; readers pay, as they do for the Ground News and NewsGuard extensions. Live Pulse becomes Common Ground Data, an API and CSV files; newsletters, AI tools and researchers pay, the way Ad Fontes charges from six thousand dollars a year. Across Divides and Bridges become a weekly brief; readers pay, with Tangle's sixteen percent conversion as the benchmark. The Peace Lab becomes workshops and curriculum; schools and NGOs pay, AllSides' largest revenue line. And the whole atlas could become a consumer app; readers pay thirty to one hundred dollars a year, but it needs marketing money.\n\nFour ways to sequence it. Path A, data first: fastest to revenue, fits a zero-token pipeline and the business sales you already do; the risk is that the raw data is public, so the value is in curation, verification and the pairing structure. Path B, widget first: the cheapest audience test; the same move Ground News and NewsGuard made to get on screen daily. Path C, newsletter first: proven but slow, a writing business where the atlas becomes the backend. Path D, institutions first: steady and relationship-driven, fits the Korea, Japan, Taiwan corridor, but with long sales cycles.\n\nWhat the evidence suggests. Do not build the consumer app first; Ground News needed about two thousand creator deals per half-year to grow. Do run B and A together: the widget proves demand, the data prices it, and both reuse what already exists. Keep the atlas as the research and trust layer everything links back to. Re-decide the interface after sixty days of widget data."}, {"id": "p7", "tab": "play", "title": "Part 7 · The playbook", "dur": 299, "text": "Part seven: the playbook. Two people, zero budget, highest odds.\n\nFirst, be honest about the gap. They had media executives, a patent attorney, a journalist, an ex-NASA engineer, and between zero and six million dollars. We have a systems engineer with twenty years in defence and commercial work, Korean, Chinese and Japanese, AI agents, a zero-token pipeline, and zero dollars. Their time to first dollar was eight to fourteen months each. Plan for the same clock.\n\nEleven lessons, each with our move. One: a free artifact that spreads; ours is nightly auto-generated record cards per pair. Two: answering inbound is the MVP; one public inbox, every ask logged. Three: the first customer is a distributor; give geopolitics creators and newsletters a free embeddable chart; one of them becomes the first paying API user. Four: survey before paywall; no price until five thousand free users and twenty percent say they would pay. Five: budget twelve months of free and measure retention, not revenue. Six: borrow, don't build; show AllSides ratings under their non-commercial licence with attribution. Seven: sell the system, not the site; the pipeline itself is a product for newsrooms and schools. Eight: fans fund you when venture capital won't; crowdfund only after ten thousand fans. Nine: Ground News buys attention from creators; we cannot pay, so we supply creators with free charts and data, reverse sponsorship. Ten: never more than forty percent of revenue from one buyer type. Eleven: don't sell opinions about outlets; sell factual provenance.\n\nFour stages, each with a gate. Stage zero, weeks one to four, the spread engine: agents build record cards nightly and post them; gate is one thousand visitors a week, three unsolicited asks, one repost by a large account. Stage one, months one to three, the Record Check extension: whitelist only, matching on device, zero URLs sent home, the exact inverse of Ground News's worst reviews; the primary figure behind the claim; whether the number has moved since the article; a cooperation counter; Korean, Chinese and Japanese sources; one-tap share card. Gate: one thousand installs, thirty percent weekly active, a survey where twenty percent would pay. Stage two, months three to six, distributors: free embeds for ten newsletters, first paid API user, grant applications through a fiscal sponsor, first part-time curator. Stage three, months six to twelve, three legs: a Pro extension at thirty dollars a year, data licence tiers, institutions. Gate: ten thousand dollars a month with no leg above forty percent.\n\nThe funding ladder, from research. Ship free. Apply to the Korea Press Foundation media startup programme: up to thirty million won, open to pre-founders, applications in March and April. Apply to the RJI fellowship: seventy-five to one hundred thousand dollars for open-source journalism tools, deadline around February. Get a fiscal sponsor, as Tangle did, to unlock tax-deductible gifts and US grants. A Pro tier at three to five dollars a month; about three hundred thirty subscribers is one thousand a month. A regulation crowdfunding round only with traction: Ad Fontes raised three hundred forty-three thousand in 2021; AllSides raised six hundred eighty-two thousand from seven hundred thirty-six investors in 2026.\n\nWhat runs itself: collection, validation, record cards, posting, digest email, story-to-data matching, review digests, grant deadlines. What stays human: verification of every curated entry, what a card claims, distributor conversations, grant narratives, the first hire. That hire, in month three to six, is a part-time curator, paid per verified entry from the first grant or API revenue. Advisors come free from academia in Korea, Japan and Taiwan, one newsletter operator, one former ad-agency brand-safety person.\n\nEight questions to settle, with defaults you can override. User number one: the curious reader who already follows geopolitics creators. First pair: US and China. Entity: stay a project under Datazen, add a fiscal sponsor, decide on a public benefit corporation at stage three. Data licence: code MIT, curated data CC BY 4.0, excluding UN Comtrade. AllSides ratings: yes, non-commercial with attribution, and write to them before stage three. Profitable for years means ten thousand dollars a month, no leg over forty percent, under twenty-five hours a week. Check the name for collisions before the extension ships. And your hours: about six a week in stages zero and one, ten in stage two."}, {"id": "p8", "tab": "upd", "title": "Part 8 · What changed, what's next", "dur": 87, "text": "Part eight: what changed, and what is next.\n\nThis board was built on the nineteenth of December 2026 in five passes. The landscape, matrix, money, fit and paths came first. Then go-to-market: how each founder got the first customer, the funnel today, and how much of the work is human. Then a fix: swiping inside tables and the tab row no longer flips tabs, and everything fits a phone without sideways scrolling. Then the playbook, the funding ladder, the extension brief and the open questions. Finally the documented deals and the 2025 and 2026 regulatory turn.\n\nEvery future research pass lands in the Updates tab first, with the date, what changed, and a button to open it. Tabs that changed since your last visit carry a small dot.\n\nQueued for the next pass. Grant programmes not yet verified: Knight, Craig Newmark, Mozilla, Omidyar, Democracy Fund, and Taiwan and Japan equivalents. Unconfirmed deals that must not be cited until checked: Ad Fontes with Meta and Newsela, AllSides with Newsweek, Ground News licensing to Straight Arrow News, and NewsGuard's AI lab or government contracts.\n\nYour move: open the playbook and tick the eight questions. Whatever you decide becomes the business model document in the repository and the first backlog items for stage zero, the record card spread engine, which is pure pipeline work and costs no tokens.\n\nEnd of the board."}];
+(function(){
+const A=document.getElementById('paud'),P=document.getElementById('player');
+const el=id=>document.getElementById(id);
+let cur=-1,speeds=[1,1.25,1.5,1.75],si=0,queueAll=false;
+const LS={get:k=>{try{return localStorage.getItem('cg.pod.'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('cg.pod.'+k,v)}catch(e){}}};
+function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function sents(txt){return txt.split(/(?<=[.!?])\s+|\n\n/).filter(Boolean)}
+let SEG=[];
+function load(i,autoplay){cur=i;const p=PARTS[i];A.src='board-audio/'+p.id+'.mp3';el('ptitle').textContent=p.title;
+  const ss=sents(p.text),total=ss.reduce((a,x)=>a+x.length,0);let acc=0;SEG=ss.map(x=>{const st=acc/total;acc+=x.length;return {t:x,s:st,e:acc/total}});
+  el('pfollow').innerHTML=SEG.map((g,k)=>`<span data-k="${k}">${g.t} </span>`).join('');
+  [...el('plist').children].forEach((b,k)=>b.classList.toggle('cur',k===i));
+  document.querySelectorAll('.pbtn[data-play]').forEach(b=>b.classList.toggle('on',b.dataset.play===p.id));
+  const pos=parseFloat(LS.get('pos.'+p.id)||'0');A.currentTime=0;A.addEventListener('loadedmetadata',()=>{if(pos>3&&pos<A.duration-5)A.currentTime=pos},{once:true});
+  A.playbackRate=speeds[si];LS.set('last',String(i));
+  P.classList.add('show');document.body.classList.add('hasplayer');
+  if(autoplay)A.play().catch(()=>{});
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:p.title,artist:'Common Ground · Business model board',album:'Playbook podcast'});}
+}
+function playIdx(i){if(i<0||i>=PARTS.length)return;load(i,true)}
+el('listenAll').addEventListener('click',()=>{queueAll=true;const last=parseInt(LS.get('last')||'0');playIdx(isNaN(last)?0:last);P.classList.add('open');});
+document.querySelectorAll('.pbtn[data-play]').forEach(b=>b.addEventListener('click',()=>{const i=PARTS.findIndex(p=>p.id===b.dataset.play);if(cur===i&&!A.paused){A.pause();return}queueAll=false;playIdx(i)}));
+el('pplay').addEventListener('click',()=>{if(cur<0)return;A.paused?A.play():A.pause()});
+el('pprev').addEventListener('click',()=>{A.currentTime>5?A.currentTime=0:playIdx(cur-1)});
+el('pnext').addEventListener('click',()=>playIdx(cur+1));
+el('pback').addEventListener('click',()=>{A.currentTime=Math.max(0,A.currentTime-15)});
+el('pfwd').addEventListener('click',()=>{A.currentTime=Math.min(A.duration||1e9,A.currentTime+30)});
+el('pspeed').addEventListener('click',()=>{si=(si+1)%speeds.length;A.playbackRate=speeds[si];el('pspeed').textContent=speeds[si]+'×'});
+el('pexp').addEventListener('click',()=>{P.classList.toggle('open');el('pexp').textContent=P.classList.contains('open')?'⌄':'⌃'});
+el('ptitle').addEventListener('click',()=>el('pexp').click());
+el('pgoto').addEventListener('click',()=>{if(cur>=0)go(PARTS[cur].tab)});
+el('plist').innerHTML=PARTS.map((p,i)=>`<button data-i="${i}"><span>${p.title}</span><span class="tm">${fmt(p.dur)}</span></button>`).join('');
+[...el('plist').children].forEach(b=>b.addEventListener('click',()=>{queueAll=true;playIdx(+b.dataset.i)}));
+A.addEventListener('play',()=>{el('pplay').textContent='⏸';if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing'});
+A.addEventListener('pause',()=>{el('pplay').textContent='▶';if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused'});
+let lastK=-1;
+A.addEventListener('timeupdate',()=>{const d=A.duration||PARTS[cur]?.dur||1,f=A.currentTime/d;el('pprog').style.width=(f*100)+'%';el('ptime').textContent=fmt(A.currentTime)+' / '+fmt(d);
+  if(Math.floor(A.currentTime)%5===0)LS.set('pos.'+PARTS[cur].id,String(A.currentTime));
+  const k=SEG.findIndex(g=>f>=g.s&&f<g.e);if(k!==lastK&&k>=0){lastK=k;const sp=el('pfollow').querySelectorAll('span');sp.forEach(x=>x.classList.remove('cur'));if(sp[k]){sp[k].classList.add('cur');if(P.classList.contains('open'))sp[k].scrollIntoView({block:'center',behavior:'smooth'})}}
+  if('mediaSession' in navigator&&A.duration){try{navigator.mediaSession.setPositionState({duration:A.duration,playbackRate:A.playbackRate,position:A.currentTime})}catch(e){}}});
+A.addEventListener('ended',()=>{LS.set('pos.'+PARTS[cur].id,'0');if(queueAll&&cur<PARTS.length-1)playIdx(cur+1);else{el('pplay').textContent='▶'}});
+if('mediaSession' in navigator){const ms=navigator.mediaSession;
+  ms.setActionHandler('play',()=>A.play());ms.setActionHandler('pause',()=>A.pause());
+  ms.setActionHandler('previoustrack',()=>el('pprev').click());ms.setActionHandler('nexttrack',()=>el('pnext').click());
+  ms.setActionHandler('seekbackward',()=>el('pback').click());ms.setActionHandler('seekforward',()=>el('pfwd').click());
+  try{ms.setActionHandler('seekto',d=>{if(d.seekTime!=null)A.currentTime=d.seekTime})}catch(e){}}
+// resume hint on the listen line
+const last=parseInt(LS.get('last')||'-1');if(last>=0&&PARTS[last]){const pos=parseFloat(LS.get('pos.'+PARTS[last].id)||'0');if(pos>3)el('listenSub').textContent='Resume · '+PARTS[last].title+' at '+fmt(pos)}
 })();
 
 const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem('cg.bm.tab')}catch(e){}
