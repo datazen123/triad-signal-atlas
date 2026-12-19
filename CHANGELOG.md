@@ -3,7 +3,7 @@
 Versions are git tags, with the commit hash beside each version. Each entry lists what a reader would notice.
 
 ## Unreleased
-- docs: `docs/business-model-board.html` — competitor / business-model board (Ground News, AllSides, Ad Fontes, NewsGuard, Tangle, Verity): go-to-market, documented deals + FTC 2025–26 risk, playbook (11 lessons, 4 gated stages, funding ladder, extension brief, open questions), Updates tab with per-tab change badges; built-in 8-part narrated podcast (`docs/board-audio/`, Piper en_US-lessac, MediaSession lock-screen controls, resume, auto-advance, follow-along text); served as a claude.ai artifact.
+- docs: `docs/business-model-board.html` — competitor / business-model board (Ground News, AllSides, Ad Fontes, NewsGuard, Tangle, Verity): go-to-market, documented deals + FTC 2025–26 risk, playbook (11 lessons, 4 gated stages, funding ladder, extension brief, open questions), Updates tab with per-tab change badges; built-in 8-part narrated podcast (`docs/board-audio/`, Piper en_US-lessac, MediaSession lock-screen controls, resume, auto-advance, follow-along text); Pain → value tab from ~250 reviews (clusters, anchors, Reuters figures, value map, 12-question survey) + part 9; served as a claude.ai artifact.
 - loop: UX_CHECKS U14–U16 (swipe guard for scrollable regions, tab rows and matrices must fit 360 px) from owner feedback on the board.
 
 ## v1.4.0 · 2026-12-19
