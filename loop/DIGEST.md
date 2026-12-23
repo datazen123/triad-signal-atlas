@@ -1,4 +1,4 @@
-# Review digest · 2026-12-22
+# Review digest · 2026-12-23
 
 **0 open** of 0 reviews. Ripe for the revise pass: nothing yet.
 
