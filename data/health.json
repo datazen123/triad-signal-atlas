@@ -1,17 +1,17 @@
 {
- "last_run": "2026-12-23T13:43:05+00:00",
+ "last_run": "2026-12-24T13:54:14+00:00",
  "collectors": {
   "openalex": {
    "title": "Research co-authorship (OpenAlex)",
    "every_days": 7,
    "source_url": "https://openalex.org",
-   "last_attempt": "2026-12-17T03:26:56+00:00",
-   "seconds": 5.4,
+   "last_attempt": "2026-12-24T13:48:03+00:00",
+   "seconds": 41.5,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-17T03:27:01+00:00",
+   "last_success": "2026-12-24T13:48:45+00:00",
    "stale": false
   },
   "nobel": {
@@ -31,13 +31,13 @@
    "title": "US Entity List actions (Federal Register)",
    "every_days": 3,
    "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
-   "last_attempt": "2026-12-21T15:09:04+00:00",
-   "seconds": 0.5,
+   "last_attempt": "2026-12-24T13:48:45+00:00",
+   "seconds": 0.7,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-21T15:09:05+00:00",
+   "last_success": "2026-12-24T13:48:45+00:00",
    "stale": false
   },
   "comtrade": {
@@ -96,13 +96,13 @@
    "title": "Evidence link health",
    "every_days": 7,
    "source_url": "https://archive.org/help/wayback_api.php",
-   "last_attempt": "2026-12-17T03:48:07+00:00",
-   "seconds": 394.9,
+   "last_attempt": "2026-12-24T13:48:45+00:00",
+   "seconds": 328.4,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-17T03:54:42+00:00",
+   "last_success": "2026-12-24T13:54:14+00:00",
    "stale": false
   }
  },

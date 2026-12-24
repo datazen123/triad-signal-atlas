@@ -2,7 +2,7 @@
  "name": "links",
  "title": "Evidence link health",
  "source_url": "https://archive.org/help/wayback_api.php",
- "collected_at": "2026-12-17T03:54:42+00:00",
+ "collected_at": "2026-12-24T13:54:14+00:00",
  "payload": {
   "status": {
    "http://council.gov.ru/events/news/130890/": {
@@ -191,7 +191,7 @@
     "dead_streak": 0
    },
    "https://apps.fas.usda.gov/gats": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -266,7 +266,7 @@
     "dead_streak": 0
    },
    "https://celestrak.org": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -411,13 +411,13 @@
     "dead_streak": 0
    },
    "https://doi.org/10.1038/s41586-021-03344-2": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 503,
     "dead_streak": 0
    },
    "https://doi.org/10.1038/s41586-024-07335-x": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 503,
     "dead_streak": 0
    },
    "https://doi.org/10.1073/pnas.1804840115": {
@@ -666,9 +666,9 @@
     "dead_streak": 0
    },
    "https://futurium.ec.europa.eu/en/node/5315": {
-    "state": "unverifiable",
-    "code": 429,
-    "dead_streak": 0
+    "state": "dead",
+    "code": 404,
+    "dead_streak": 1
    },
    "https://gardnermuseum.emuseum.com/people/1281/okakura-kakuzo": {
     "state": "unverifiable",
@@ -696,8 +696,8 @@
     "dead_streak": 0
    },
    "https://globalizationandhealth.biomedcentral.com/articles/10.1186/s12992-014-0071-y": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 503,
     "dead_streak": 0
    },
    "https://globe.adsbexchange.com": {
@@ -766,7 +766,7 @@
     "dead_streak": 0
    },
    "https://iawn.net/": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -836,7 +836,7 @@
     "dead_streak": 0
    },
    "https://lemelson.mit.edu/resources/vladimir-zworykin": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1111,7 +1111,7 @@
     "dead_streak": 0
    },
    "https://relstud-hist.spbu.ru/en/articles/alekseev-vasily": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1126,7 +1126,7 @@
     "dead_streak": 0
    },
    "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025": {
-    "state": "ok",
+    "state": "unreachable",
     "code": null,
     "dead_streak": 0
    },
@@ -1236,8 +1236,8 @@
     "dead_streak": 0
    },
    "https://unikorea.go.kr/web/eng_unikorea/bbs/bbs_0000000000000034/54268": {
-    "state": "unreachable",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://usbelleii.bnl.gov/": {
@@ -1423,7 +1423,7 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 6
+    "dead_streak": 7
    },
    "https://www.civilnet.am/en/news/691652/": {
     "state": "ok",
@@ -1556,8 +1556,8 @@
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/eeas/press-material_en": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 429,
     "dead_streak": 0
    },
    "https://www.eeas.europa.eu/russia/european-union-and-russian-federation_en": {
@@ -1881,18 +1881,18 @@
     "dead_streak": 0
    },
    "https://www.icrc.org/en/article/historical-timeline-icrc-geneva-conventions-korea": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.icrc.org/en/document/falkland-islands-islas-malvinas-humanitarian-plan-identify-argentine-soldiers-buried-darwin": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.icrc.org/en/document/falklandmalvinas-islands-icrc-presents-argentina-and-united-kingdom-results-humanitarian": {
-    "state": "ok",
-    "code": null,
+    "state": "unverifiable",
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.insurancejournal.com/news/international/2003/12/31/35341.htm": {
@@ -1926,7 +1926,7 @@
     "dead_streak": 0
    },
    "https://www.jcs.mil.kr": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -1981,7 +1981,7 @@
     "dead_streak": 0
    },
    "https://www.levada.ru/en/": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -2067,7 +2067,7 @@
    },
    "https://www.mnd.gov.tw": {
     "state": "unverifiable",
-    "code": 405,
+    "code": 403,
     "dead_streak": 0
    },
    "https://www.mod.go.jp/j/approach/exchange/area/2023/pdf/20230331_chn-j.pdf": {
@@ -2191,8 +2191,8 @@
     "dead_streak": 0
    },
    "https://www.nature.com/nature-index": {
-    "state": "ok",
-    "code": null,
+    "state": "error",
+    "code": 503,
     "dead_streak": 0
    },
    "https://www.news.cn": {
@@ -2336,18 +2336,18 @@
     "dead_streak": 0
    },
    "https://www.orientalstudies.ru/eng/images/pdf/a_popova_2014.pdf": {
-    "state": "unreachable",
-    "code": null,
-    "dead_streak": 0
-   },
-   "https://www.osce.org/fsc/86597": {
     "state": "ok",
     "code": null,
     "dead_streak": 0
    },
+   "https://www.osce.org/fsc/86597": {
+    "state": "unverifiable",
+    "code": 403,
+    "dead_streak": 0
+   },
    "https://www.peaceagreements.org/agreements/2097/": {
-    "state": "error",
-    "code": 503,
+    "state": "ok",
+    "code": null,
     "dead_streak": 0
    },
    "https://www.peaceparks.org/": {
@@ -2596,7 +2596,7 @@
     "dead_streak": 0
    },
    "https://www.unddr.org/": {
-    "state": "unreachable",
+    "state": "ok",
     "code": null,
     "dead_streak": 0
    },
@@ -2723,7 +2723,7 @@
    "https://www.worldjournal.com/wj/story/121220/8884050": {
     "state": "dead",
     "code": 404,
-    "dead_streak": 9
+    "dead_streak": 10
    },
    "https://www.wto.org": {
     "state": "ok",
@@ -2747,11 +2747,11 @@
    "https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html": "https://web.archive.org/web/20250823125427/https://www.city.sendai.jp/koryu/foreignlanguage/cn/sendai/rojin.html"
   },
   "counts": {
-   "ok": 441,
-   "unverifiable": 73,
-   "error": 11,
-   "unreachable": 20,
-   "dead": 2
+   "ok": 439,
+   "unverifiable": 78,
+   "error": 14,
+   "unreachable": 13,
+   "dead": 3
   },
   "checked": 547
  }
