@@ -2,16 +2,16 @@
  "name": "satcat",
  "title": "Satellites in orbit (CelesTrak SATCAT)",
  "source_url": "https://celestrak.org/satcat/search.php",
- "collected_at": "2026-12-18T12:39:48+00:00",
+ "collected_at": "2026-12-25T13:41:46+00:00",
  "payload": {
   "active_payloads": {
-   "US": 13269,
+   "US": 13322,
    "EU": 609,
    "UK": 732,
    "JP": 154,
    "RU": 411,
    "JOINT": 5,
-   "CN": 1647,
+   "CN": 1660,
    "IN": 80
   },
   "payloads_launched": {
@@ -26,7 +26,7 @@
     "2023": 2225,
     "2024": 2234,
     "2025": 3703,
-    "2026": 3094
+    "2026": 3162
    },
    "IN": {
     "2016": 12,
@@ -65,7 +65,7 @@
     "2023": 216,
     "2024": 265,
     "2025": 370,
-    "2026": 484
+    "2026": 499
    },
    "RU": {
     "2016": 14,
@@ -105,6 +105,64 @@
     "2025": 7,
     "2026": 40
    }
-  }
+  },
+  "purpose": {
+   "US": {
+    "communications": 11764,
+    "other": 1118,
+    "earth-observation": 265,
+    "military": 98,
+    "science": 41,
+    "navigation": 33,
+    "stations": 3
+   },
+   "CN": {
+    "other": 919,
+    "communications": 621,
+    "earth-observation": 72,
+    "navigation": 37,
+    "stations": 6,
+    "science": 5
+   },
+   "RU": {
+    "other": 331,
+    "navigation": 30,
+    "communications": 26,
+    "earth-observation": 14,
+    "stations": 5,
+    "science": 3,
+    "military": 2
+   },
+   "EU": {
+    "other": 377,
+    "earth-observation": 89,
+    "communications": 87,
+    "navigation": 37,
+    "science": 19
+   },
+   "IN": {
+    "other": 26,
+    "earth-observation": 24,
+    "communications": 17,
+    "navigation": 11,
+    "science": 2
+   },
+   "JP": {
+    "other": 91,
+    "earth-observation": 35,
+    "communications": 17,
+    "science": 6,
+    "navigation": 5
+   },
+   "UK": {
+    "communications": 692,
+    "other": 32,
+    "earth-observation": 7,
+    "science": 1
+   }
+  },
+  "purpose_groups_fetched": 35,
+  "purpose_groups_failed": 0,
+  "purpose_groups_failed_names": []
  }
 }
