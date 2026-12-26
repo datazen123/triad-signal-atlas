@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-25T13:41:46+00:00",
+ "last_run": "2026-12-26T12:57:27+00:00",
  "collectors": {
   "openalex": {
    "title": "Research co-authorship (OpenAlex)",
@@ -57,13 +57,13 @@
    "title": "Chokepoint ship transits (IMF PortWatch)",
    "every_days": 7,
    "source_url": "https://portwatch.imf.org",
-   "last_attempt": "2026-12-19T04:05:21+00:00",
-   "seconds": 0.4,
+   "last_attempt": "2026-12-26T12:57:26+00:00",
+   "seconds": 1.0,
    "status": "ok",
    "error": null,
    "trace": null,
    "consecutive_failures": 0,
-   "last_success": "2026-12-19T04:05:22+00:00",
+   "last_success": "2026-12-26T12:57:27+00:00",
    "stale": false
   },
   "satcat": {
